@@ -321,7 +321,7 @@ export interface ParamDef<T extends UnionType> {
 	 * }),
 	 * ```
 	 *
-	 * @see [Crawling guide](https://docs.superhuman.com/packs/build/latest/guides/blocks/sync-tables/indexing/crawling/)
+	 * @see [Crawling guide](https://docs.superhuman.com/packs/build/latest/connectors/features/sync-tables/indexing/crawling/)
 	 */
 	crawlStrategy?: CrawlStrategy;
 	/**
@@ -2827,7 +2827,7 @@ export interface ObjectSchema<K extends string, L extends string> extends Object
  * Multiple attribution nodes can be rendered all together, for example to have
  * attribution that contains both text and a logo image.
  *
- * @see [Structuring data with schemas - Data attribution](https://docs.superhuman.com/packs/build/latest/guides/advanced/schemas/#attribution)
+ * @see [Structuring data with schemas - Data attribution](https://docs.superhuman.com/packs/build/latest/connectors/features/schemas/#attribution)
  */
 export declare enum AttributionNodeType {
 	/**
@@ -3188,7 +3188,7 @@ export interface ResponseHandlerTemplate<T extends Schema> {
  * ```
  *
  * @see
- * - [Handling errors - User-visible errors](https://docs.superhuman.com/packs/build/latest/guides/advanced/errors/#user-visible-errors)
+ * - [Handling errors - User-visible errors](https://docs.superhuman.com/packs/build/latest/connectors/features/errors/#user-visible-errors)
  */
 export declare class UserVisibleError extends Error {
 	/** @hidden */
@@ -3283,7 +3283,7 @@ export interface StatusCodeErrorResponse {
  * }
  * ```
  *
- * @see [Fetching remote data - Errors](https://docs.superhuman.com/packs/build/latest/guides/basics/fetcher/#errors)
+ * @see [Fetching remote data - Errors](https://docs.superhuman.com/packs/build/latest/connectors/features/fetcher/#errors)
  */
 export declare class StatusCodeError extends Error {
 	/**
@@ -3343,7 +3343,7 @@ export declare class StatusCodeError extends Error {
  * ```
  *
  * @see
- * - [Guide: Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/oauth2/#triggering-a-prompt)
+ * - [Guide: Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/oauth2/#triggering-a-prompt)
  */
 export declare class MissingScopesError extends Error {
 	/**
@@ -3709,14 +3709,14 @@ export interface SyncFormulaResult<K extends string, L extends string, SchemaT e
 	 *
 	 * This is ignored if there is also a {@link continuation} on this object.
 	 *
-	 * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/guides/blocks/sync-tables/indexing/incremental/)
+	 * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/connectors/features/sync-tables/indexing/incremental/)
 	 */
 	completion?: SyncCompletionMetadataResult<NonNullable<ContextT["sync"]["previousCompletion"]>["incrementalContinuation"]>;
 	/**
 	 * The IDs of the rows that have been deleted, as discovered during an incremental sync. The IDs provided should match
 	 * the values in the {@link ObjectSchemaDefinition#idProperty} field of the schema.
 	 *
-	 * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/guides/blocks/sync-tables/indexing/incremental/#deleted-records)
+	 * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/connectors/features/sync-tables/indexing/incremental/#deleted-records)
 	 */
 	deletedRowIds?: string[];
 	/**
@@ -4530,7 +4530,7 @@ export interface DynamicSyncTableOptions<K extends string, L extends string, Par
  * * Normalizing the schema definition to conform to recommended syntax.
  * * Wrapping the execute formula to normalize return values to match the normalized schema.
  *
- * See [Normalization](https://docs.superhuman.com/packs/build/latest/guides/advanced/schemas/#normalization) for more information about schema normalization.
+ * See [Normalization](https://docs.superhuman.com/packs/build/latest/connectors/features/schemas/#normalization) for more information about schema normalization.
  */
 export declare function makeSyncTable<K extends string, L extends string, ParamDefsT extends ParamDefs, SchemaDefT extends ObjectSchemaDefinition<K, L>, SchemaT extends SchemaDefT & {
 	identity?: Identity;
@@ -4772,8 +4772,8 @@ declare enum PackCategory {
 /**
  * Authentication types supported by Connectors.
  *
- * @see [Authenticating with other services](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/)
- * @see [Authentication samples](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/)
+ * @see [Authenticating with other services](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/)
+ * @see [Authentication examples](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/)
  */
 export declare enum AuthenticationType {
 	/**
@@ -5056,8 +5056,8 @@ export interface BaseAuthentication {
  * });
  * ```
  *
- * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/#simple-tokens)
- * @see [Authentication samples - Authorization header](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#authorization-header)
+ * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/#simple-tokens)
+ * @see [Authentication examples - Authorization header](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#authorization-header)
  */
 export interface HeaderBearerTokenAuthentication extends BaseAuthentication {
 	/** Identifies this as HeaderBearerToken authentication. */
@@ -5080,8 +5080,8 @@ export interface HeaderBearerTokenAuthentication extends BaseAuthentication {
  * });
  * ```
  *
- * @see [Authenticating with other services - Superhuman Docs API token](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/#superhuman-docs-api-token)
- * @see [Authentication samples - Superhuman Docs API token](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#superhuman-docs-api-token)
+ * @see [Authenticating with other services - Superhuman Docs API token](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/#superhuman-docs-api-token)
+ * @see [Authentication examples - Superhuman Docs API token](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#superhuman-docs-api-token)
  */
 export interface CodaApiBearerTokenAuthentication extends BaseAuthentication {
 	/** Identifies this as CodaApiHeaderBearerToken authentication. */
@@ -5109,8 +5109,8 @@ export interface CodaApiBearerTokenAuthentication extends BaseAuthentication {
  * });
  * ```
  *
- * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/#simple-tokens)
- * @see [Authentication samples - Custom header](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#custom-header)
+ * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/#simple-tokens)
+ * @see [Authentication examples - Custom header](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#custom-header)
  */
 export interface CustomHeaderTokenAuthentication extends BaseAuthentication {
 	/** Identifies this as CustomHeaderToken authentication. */
@@ -5180,8 +5180,8 @@ export interface MultiHeaderTokenAuthentication extends BaseAuthentication {
  * });
  * ```
  *
- * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/#simple-tokens)
- * @see [Authentication samples - Query parameters](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#query-parameter)
+ * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/#simple-tokens)
+ * @see [Authentication examples - Query parameters](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#query-parameter)
  */
 export interface QueryParamTokenAuthentication extends BaseAuthentication {
 	/** Identifies this as QueryParamToken authentication. */
@@ -5209,8 +5209,8 @@ export interface QueryParamTokenAuthentication extends BaseAuthentication {
  * });
  * ```
  *
- * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/#simple-tokens)
- * @see [Authentication samples - Multiple query parameters](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#multiple-query-parameters)
+ * @see [Authenticating with other services - Simple tokens](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/#simple-tokens)
+ * @see [Authentication examples - Multiple query parameters](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#multiple-query-parameters)
  */
 export interface MultiQueryParamTokenAuthentication extends BaseAuthentication {
 	/** Identifies this as MultiQueryParamToken authentication. */
@@ -5370,8 +5370,8 @@ export interface BaseOAuth2CodeAuthentication extends BaseOAuthAuthentication {
  * });
  * ```
  *
- * @see [Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/oauth2/)
- * @see [Authentication samples - OAuth2](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#oauth2)
+ * @see [Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/oauth2/)
+ * @see [Authentication examples - OAuth2](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#oauth2)
  */
 export interface OAuth2StaticCodeAuthentication extends BaseOAuth2CodeAuthentication {
 	/**
@@ -5425,8 +5425,8 @@ export interface OAuth2DynamicCodeAuthentication extends BaseOAuth2CodeAuthentic
  * When `useDynamicClientRegistration` is `true`, `authorizationUrl` and `tokenUrl` become optional
  * as they are automatically discovered using the connector's declared MCP servers and network domains.
  *
- * @see [Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/oauth2/)
- * @see [Authentication samples - OAuth2](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#oauth2)
+ * @see [Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/oauth2/)
+ * @see [Authentication examples - OAuth2](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#oauth2)
  */
 export type OAuth2Authentication = OAuth2StaticCodeAuthentication | OAuth2DynamicCodeAuthentication;
 /**
@@ -5519,8 +5519,8 @@ export declare enum TokenExchangeCredentialsLocation {
  * });
  * ```
  *
- * @see [Authenticating with other services - Username and password](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/#username-and-password)
- * @see [Authentication samples - Username and password](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#username-and-password)
+ * @see [Authenticating with other services - Username and password](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/#username-and-password)
+ * @see [Authentication examples - Username and password](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#username-and-password)
  * @see [Wikipedia - Basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication)
  */
 export interface WebBasicAuthentication extends BaseAuthentication {
@@ -5617,8 +5617,8 @@ export interface CustomAuthParameter {
  * {% endraw %}
  * ```
  *
- * @see [Authenticating with other services - Custom tokens](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/#custom-tokens)
- * @see [Authentication samples - Custom tokens](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/#custom-tokens)
+ * @see [Authenticating with other services - Custom tokens](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/#custom-tokens)
+ * @see [Authentication examples - Custom tokens](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/#custom-tokens)
  */
 export interface CustomAuthentication extends BaseAuthentication {
 	/** Identifies this as Custom authentication. */
@@ -5975,7 +5975,8 @@ export interface ConnectorTool extends BaseTool<ToolType.Pack> {
 	/**
 	 * Use this connector's endpoints for while-writing suggestions. Defaults to false.
 	 * Does not change which formulas are available as model tools.
-	 * @hidden Experimental early access for internal users and approved external developers; the shape may change.
+	 * Only available to a limited set of partners.
+	 * @beta
 	 */
 	useSuggestions?: boolean;
 }
@@ -6364,9 +6365,10 @@ export interface SkillEntrypoints {
 	defaultChat?: SkillEntrypointConfig;
 }
 /**
- * A suggested prompt that appears as a button when an agent is opened in chat.
+ * A suggested prompt that appears as a button when an agent or connector is opened in chat.
  * These are static prompts defined in the pack manifest that provide quick access to common actions.
- * An agent adds them with `addSuggestedPrompt()` on the agent builder.
+ * An agent or connector adds them with `addSuggestedAction()`, which also takes the `contextual` flag.
+ * `addSuggestedPrompt()` still works and is deprecated.
  *
  * @example
  * ```ts
@@ -6386,6 +6388,30 @@ export interface SuggestedPrompt {
 	prompt: string;
 }
 /**
+ * A suggested action: a suggested prompt that can also be marked as needing on-screen content.
+ * An agent or a connector adds one with `addSuggestedAction()` on its builder.
+ *
+ * @example
+ * ```ts
+ * agent.addSuggestedAction({
+ *   name: "explainText",
+ *   displayName: "Explain this",
+ *   prompt: "Explain the highlighted text in plain language",
+ *   contextual: true
+ * });
+ * ```
+ *
+ * @hidden In early access, live in production but the shape may change.
+ */
+export interface SuggestedAction extends SuggestedPrompt {
+	/**
+	 * Set to true for an action that needs on-screen content. It shows in the sidebar and the inline
+	 * menu for highlighted text, and not in Go Home. When absent or false, it shows as a starter
+	 * button when the agent is opened in chat, including on Go Home.
+	 */
+	contextual?: boolean;
+}
+/**
  * The definition of an agent.
  */
 export interface AgentDefinition {
@@ -6393,6 +6419,11 @@ export interface AgentDefinition {
 	 * Instructions guide what the agent does. Required for all agents.
 	 */
 	instructions: string;
+	/**
+	 * Optional instructions for what the agent should do or ask on a user's first run after install.
+	 * Up to 4,000 characters.
+	 */
+	firstRunSetup?: string;
 	/**
 	 * The products and sources this agent can use, such as Docs, Mail, web search, or connectors.
 	 * If this list is empty, none are configured. Go's built-in platform features remain available to the LLM.
@@ -6488,7 +6519,8 @@ export interface AgentToolsDef {
 		/**
 		 * Use this connector's endpoints for while-writing suggestions. Defaults to false.
 		 * Formula selection is unchanged.
-		 * @hidden Experimental early access for internal users and approved external developers; the shape may change.
+		 * Only available to a limited set of partners.
+		 * @beta
 		 */
 		useSuggestions?: boolean;
 		/**
@@ -6989,10 +7021,11 @@ export interface ComponentVersionDefinition {
 	 */
 	skillEntrypoints?: SkillEntrypoints;
 	/**
-	 * Static suggested prompts that appear when the agent is opened in chat. Set them with
-	 * `addSuggestedPrompt()` on an agent. Connectors no longer use this field.
+	 * Static suggested actions that appear when the agent is opened in chat. Set them with
+	 * `addSuggestedAction()` on an agent or a connector.
+	 * @deprecated Use `addSuggestedAction()` instead. The builder still serializes `suggestedPrompts`.
 	 */
-	suggestedPrompts?: SuggestedPrompt[];
+	suggestedPrompts?: SuggestedAction[];
 	/**
 	 * Definitions of MCP servers that this pack can connect to.
 	 */
@@ -7075,14 +7108,16 @@ export declare enum HttpStatusCode {
 }
 /**
  * The implementation used to produce suggestions.
- * @hidden Experimental early access; the shape may change.
+ * Only available to a limited set of partners.
+ * @beta
  */
 export declare enum SuggestionProviderType {
 	Endpoint = "endpoint"
 }
 /**
  * An authenticated HTTP checker invoked directly while the user writes.
- * @hidden Experimental early access; the shape may change.
+ * Only available to a limited set of partners.
+ * @beta
  */
 export interface EndpointSuggestionProvider {
 	/** The provider implementation. */
@@ -7094,7 +7129,8 @@ export interface EndpointSuggestionProvider {
 }
 /**
  * A checker declared by this connector.
- * @hidden Experimental early access; the shape may change.
+ * Only available to a limited set of partners.
+ * @beta
  */
 export type SuggestionProvider = EndpointSuggestionProvider;
 /**
@@ -7192,11 +7228,11 @@ export declare class ConnectorDefinitionBuilder extends BaseDefinitionBuilder im
 	 */
 	benchInitializationSkill?: PartialSkillDef;
 	/**
-	 * See {@link ComponentVersionDefinition.suggestedPrompts}.
+	 * See {@link ComponentVersionDefinition.suggestedPrompts}. Set via `addSuggestedAction`.
 	 * @hidden
-	 * @deprecated No longer used, now that agents are connectors.
+	 * @deprecated Use `addSuggestedAction()` instead.
 	 */
-	suggestedPrompts: SuggestedPrompt[];
+	suggestedPrompts: SuggestedAction[];
 	/**
 	 * See {@link ComponentVersionDefinition.networkDomains}.
 	 */
@@ -7340,7 +7376,8 @@ export declare class ConnectorDefinitionBuilder extends BaseDefinitionBuilder im
 	addSkill(skill: Skill): this;
 	/**
 	 * Declares a provider of suggestions while the user writes.
-	 * @hidden Experimental early access for internal users and approved external developers; the shape may change.
+	 * Only available to a limited set of partners.
+	 * @beta
 	 */
 	addSuggestionProvider(provider: SuggestionProvider): this;
 	/**
@@ -7419,20 +7456,27 @@ export declare class ConnectorDefinitionBuilder extends BaseDefinitionBuilder im
 	 */
 	setSkillEntrypoints(entrypoints: SkillEntrypoints): this;
 	/**
-	 * Adds a suggested prompt that appears as a button when the agent is opened in chat.
+	 * Adds a suggested action: a starter prompt that shows as a button when someone opens this connector in chat.
+	 * A connector can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
+	 * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
 	 *
 	 * @example
 	 * ```
-	 * connector.addSuggestedPrompt({
-	 *   name: "TicketStatus",
-	 *   displayName: "Check ticket status",
-	 *   prompt: `
-	 *     Show me the status of all open support tickets.
-	 *   `,
+	 * connector.addSuggestedAction({
+	 *   name: "ExplainText",
+	 *   displayName: "Explain this",
+	 *   prompt: "Explain the highlighted text in plain language",
+	 *   contextual: true,
 	 * });
 	 * ```
 	 *
-	 * @deprecated No longer used, now that agents are connectors.
+	 * @hidden In early access, live in production but the shape may change.
+	 */
+	addSuggestedAction(action: SuggestedAction): this;
+	/**
+	 * Adds a suggested prompt that appears as a button when the agent is opened in chat.
+	 *
+	 * @deprecated Use `addSuggestedAction`.
 	 */
 	addSuggestedPrompt(prompt: SuggestedPrompt): this;
 	private _wrapAuthenticationFunctions;
@@ -7513,9 +7557,10 @@ export declare class AgentDefinitionBuilder extends BaseDefinitionBuilder {
 	 */
 	readonly agent: DeepReadonly<Partial<AgentDefinition>>;
 	/**
-	 * See {@link ComponentVersionDefinition.suggestedPrompts}. Set via {@link addSuggestedPrompt}.
+	 * See {@link ComponentVersionDefinition.suggestedPrompts}. Set via `addSuggestedAction`.
+	 * @deprecated Use `addSuggestedAction()` instead.
 	 */
-	readonly suggestedPrompts?: DeepReadonly<SuggestedPrompt[]>;
+	readonly suggestedPrompts?: DeepReadonly<SuggestedAction[]>;
 	/**
 	 * See {@link ComponentVersionDefinition.defaultRoutines}. Set via {@link addDefaultRoutine}.
 	 * Mail triggers here name their event `mailEventType`, as in an uploaded pack.
@@ -7563,16 +7608,27 @@ export declare class AgentDefinitionBuilder extends BaseDefinitionBuilder {
 	 */
 	setTools({ docs, mail, webSearch, connectors }: AgentToolsDef): this;
 	/**
-	 * Adds a starter prompt that shows as a button when someone opens this agent in chat. An agent can have up to 3.
+	 * Adds a suggested action: a starter prompt that shows as a button when someone opens this agent in chat.
+	 * An agent can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
+	 * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
 	 *
 	 * @example
 	 * ```
-	 * agent.addSuggestedPrompt({
-	 *   name: 'ticketStatus',
-	 *   displayName: 'Check ticket status',
-	 *   prompt: 'Show me the status of all open support tickets',
+	 * agent.addSuggestedAction({
+	 *   name: 'explainText',
+	 *   displayName: 'Explain this',
+	 *   prompt: 'Explain the highlighted text in plain language',
+	 *   contextual: true,
 	 * });
 	 * ```
+	 *
+	 * @hidden In early access, live in production but the shape may change.
+	 */
+	addSuggestedAction(action: SuggestedAction): this;
+	/**
+	 * Adds a starter prompt that shows as a button when someone opens this agent in chat. An agent can have up to 3.
+	 *
+	 * @deprecated Use `addSuggestedAction`.
 	 */
 	addSuggestedPrompt(prompt: SuggestedPrompt): this;
 }
@@ -7608,11 +7664,11 @@ export interface FormatMetadata extends Omit<Format, "matchers"> {
  */
 export type SkillMetadata = Omit<Skill, "prompt">;
 /**
- * An agent definition without its instructions, for the browser-facing metadata.
+ * An agent definition without its instructions or first-run setup, for the browser-facing metadata.
  * @internal
  * @hidden
  */
-export type AgentMetadata = Omit<AgentDefinition, "instructions">;
+export type AgentMetadata = Omit<AgentDefinition, "instructions" | "firstRunSetup">;
 /** @hidden */
 export type PostSetupMetadata = Omit<PostSetup, "getOptions" | "getOptionsFormula"> & {
 	getOptions?: MetadataFormulaMetadata;

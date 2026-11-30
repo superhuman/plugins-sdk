@@ -25,8 +25,10 @@ connector.addFormula({
     // This API returns direct SVG code used to generate the avatar.
     let svg = resp.body;
 
-    let url = await context.temporaryBlobStorage
-                      .storeBlob(svg, "image/svg+xml");
+    let url = await context.temporaryBlobStorage.storeBlob(
+      svg,
+      "image/svg+xml",
+    );
     return url;
   },
 });

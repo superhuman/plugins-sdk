@@ -60,11 +60,11 @@ export interface FormatMetadata extends Omit<Format, 'matchers'> {
  */
 export type SkillMetadata = Omit<Skill, 'prompt'>;
 /**
- * An agent definition without its instructions, for the browser-facing metadata.
+ * An agent definition without its instructions or first-run setup, for the browser-facing metadata.
  * @internal
  * @hidden
  */
-export type AgentMetadata = Omit<AgentDefinition, 'instructions'>;
+export type AgentMetadata = Omit<AgentDefinition, 'instructions' | 'firstRunSetup'>;
 /** @hidden */
 export type PostSetupMetadata = Omit<PostSetup, 'getOptions' | 'getOptionsFormula'> & {
     getOptions?: MetadataFormulaMetadata;

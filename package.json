@@ -4,9 +4,9 @@
   "license": "MIT",
   "engines": {
     "node": ">=22.0.0",
-    "pnpm": "10.28.2"
+    "pnpm": "12.12.1"
   },
-  "packageManager": "pnpm@10.28.2",
+  "packageManager": "pnpm@12.12.1",
   "main": "dist/index.js",
   "bin": {
     "packs": "dist/cli/index.js",
@@ -133,68 +133,5 @@
   },
   "overrides": {
     "tmp": "0.2.7"
-  },
-  "pnpm": {
-    "overrides": {
-      "@types/estree": "1.0.8",
-      "@humanfs/node@>=0.16.0 <0.16.8": "0.16.8",
-      "@isaacs/brace-expansion@<=5.0.0": "5.0.1",
-      "@octokit/plugin-paginate-rest@>=9.3.0-beta.1 <11.4.1": "11.4.1",
-      "ajv@<6.14.0": "6.14.0",
-      "ajv@>=7.0.0-alpha.0 <8.18.0": "8.18.0",
-      "bn.js@<4.12.3": "4.12.3",
-      "bn.js@>=5.0.0 <5.2.3": "5.2.3",
-      "body-parser@>=1.0.0 <1.20.6": "1.20.6",
-      "brace-expansion@<1.1.21": "1.1.21",
-      "brace-expansion@>=2.0.0 <2.1.7": "2.1.7",
-      "brace-expansion@>=3.0.0 <5.0.12": "5.0.12",
-      "cipher-base@<1.0.5": "1.0.5",
-      "diff@>=4.0.0 <4.0.4": "4.0.4",
-      "diff@>=5.0.0 <5.2.2": "5.2.2",
-      "fast-xml-parser@>=5.0.0 <5.3.8": "5.7.0",
-      "fast-uri@>=3.0.0 <3.1.8": "3.1.8",
-      "flatted@>=3.0.0 <3.4.2": "3.4.2",
-      "form-data@>=4.0.0 <4.0.6": "4.0.6",
-      "glob@>=11.0.0 <11.1.0": "11.1.0",
-      "get-uri@6>basic-ftp": "6.2.1",
-      "ip-address@>=10.0.0 <10.7.1": "10.7.1",
-      "lodash@>=4.0.0 <=4.17.22": "4.18.1",
-      "linkify-it@>=5.0.0 <5.0.2": "5.0.2",
-      "markdown-it@>=13.0.0 <14.3.2": "14.3.2",
-      "minimatch@<3.1.4": "3.1.4",
-      "minimatch@>=5.0.0 <5.1.8": "5.1.8",
-      "minimatch@>=9.0.0 <9.0.7": "9.0.7",
-      "minimatch@>=10.0.0 <10.2.3": "10.2.3",
-      "path-to-regexp@>=8.0.0 <8.4.0": "8.4.0",
-      "picomatch@>=2.0.0 <2.3.2": "2.3.2",
-      "picomatch@>=4.0.0 <4.0.4": "4.0.4",
-      "qs@>=2.2.5 <6.16.0": "6.16.0",
-      "serialize-javascript@<=7.0.2": "7.0.5",
-      "shell-quote@<1.9.0": "1.9.0",
-      "socks@>=2.8.3 <2.8.10": "2.8.10",
-      "tar-fs@<2.1.4": "2.1.4",
-      "tmp@<0.2.7": "0.2.7",
-      "undici@>=7.0.0 <7.29.1": "7.29.1",
-      "webpack@>=5.49.0 <5.104.1": "5.104.1",
-      "yaml@>=2.0.0 <2.8.3": "2.8.3"
-    },
-    "packageExtensions": {
-      "isolated-vm": {
-        "devDependencies": {
-          "node-gyp": "*"
-        }
-      }
-    },
-    "patchedDependencies": {
-      "jsonpath-plus@10.4.0": "patches/jsonpath-plus@10.4.0.patch"
-    },
-    "ignoredBuiltDependencies": [
-      "aws-sdk",
-      "esbuild",
-      "sharp"
-    ],
-    "onlyBuiltDependencies": [
-      "isolated-vm"
-    ]
   }
 }

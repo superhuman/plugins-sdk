@@ -20,6 +20,7 @@ export declare const Limits: {
     BuildingBlockDescription: number;
     ColumnMatcherRegex: number;
     ConditionLength: number;
+    FirstRunSetupLength: number;
     KeywordLength: number;
     MailFilterAddressValue: number;
     MailFilterTextValue: number;

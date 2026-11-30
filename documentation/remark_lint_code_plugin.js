@@ -91,11 +91,14 @@ function lintSnippets(items) {
         fs.mkdirSync(folder);
         const snippet = path.join(folder, 'snippet.ts');
         fs.writeFileSync(snippet, fixCode(item.code));
-        fs.writeFileSync(path.join(folder, 'tsconfig.json'), JSON.stringify({
-          extends: path.relative(folder, path.join(sdkRoot, 'tsconfig.json')),
-          include: ['snippet.ts'],
-          exclude: [],
-        }));
+        fs.writeFileSync(
+          path.join(folder, 'tsconfig.json'),
+          JSON.stringify({
+            extends: path.relative(folder, path.join(sdkRoot, 'tsconfig.json')),
+            include: ['snippet.ts'],
+            exclude: [],
+          }),
+        );
         byPath.set(path.resolve(snippet), item);
         return snippet;
       });
@@ -107,15 +110,16 @@ function lintSnippets(items) {
 function runOxlint(files, config, cwd) {
   let output;
   try {
-    output = execFileSync(oxlintBin, [
-      '--config', path.join(sdkRoot, config),
-      '--disable-nested-config', '--type-aware', '--format', 'json', ...files,
-    ], {
-      cwd,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-      maxBuffer: 32 * 1024 * 1024,
-    });
+    output = execFileSync(
+      oxlintBin,
+      ['--config', path.join(sdkRoot, config), '--disable-nested-config', '--type-aware', '--format', 'json', ...files],
+      {
+        cwd,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        maxBuffer: 32 * 1024 * 1024,
+      },
+    );
   } catch (error) {
     if (error.status !== 1 || !error.stdout) throw error;
     output = error.stdout;
@@ -149,10 +153,9 @@ function applyDiagnostics(diagnostics, byPath, cwd) {
 }
 
 function isSourceStyle(file) {
-  return [
-    'docs/development/testing.md',
-    'docs/development/libraries.md',
-  ].some(relative => path.resolve(file.path) === path.join(sdkRoot, relative));
+  return ['docs/development/testing.md', 'docs/development/libraries.md'].some(
+    relative => path.resolve(file.path) === path.join(sdkRoot, relative),
+  );
 }
 
 function skipped(node) {

@@ -120,7 +120,7 @@ You can change which version is used at any time.
     {{screenshot("images/pmt_settings.png", "Changing the version installed in a doc from the Pack maker tools settings")}}
 
     !!! warning "Don't use latest version for published docs"
-        The **Latest Version** option is useful while developing and testing, but you must switch to **Latest Release** before you can publish a doc or convert it to a template — and once a doc is published or turned into a template you won't be able to change the version at all. Using **Latest Release** also ensures you don't break your doc as you change your Pack, and that users get the same behavior when they copy it.
+        The **Latest Version** option is useful while developing and testing, but you must switch to **Latest Release** before you can publish a doc or convert it to a template, because once a doc is published or turned into a template you won't be able to change the version at all. Using **Latest Release** also ensures you don't break your doc as you change your Pack, and that users get the same behavior when they copy it.
 
 
 [semver]: https://semver.org/

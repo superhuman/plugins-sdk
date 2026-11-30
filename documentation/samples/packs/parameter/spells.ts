@@ -41,7 +41,11 @@ connector.addSyncTable({
         autocomplete: async function (context, search) {
           let schools = await getMagicSchools(context);
           return sdk.autocompleteSearchObjects(
-            search, schools, "name", "index");
+            search,
+            schools,
+            "name",
+            "index",
+          );
         },
       }),
     ],

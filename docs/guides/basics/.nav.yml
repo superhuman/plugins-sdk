@@ -1,6 +1,0 @@
-append_unmatched: true
-nav:
-  - authentication
-  - data-types.md
-  - fetcher.md
-  - parameters

@@ -24,5 +24,5 @@ as they are automatically discovered using the connector's declared MCP servers 
 
 ## See
 
- - [Authenticating using OAuth]({{ config.site_url }}guides/basics/authentication/oauth2/)
- - [Authentication samples - OAuth2]({{ config.site_url }}samples/topic/authentication/#oauth2)
+ - [Authenticating using OAuth]({{ config.site_url }}connectors/features/authentication/oauth2/)
+ - [Authentication examples - OAuth2]({{ config.site_url }}connectors/examples/feature/authentication/#oauth2)

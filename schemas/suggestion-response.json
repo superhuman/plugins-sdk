@@ -48,15 +48,16 @@
               "explanation",
               "startOffset",
               "endOffset"
-            ],
-            "additionalProperties": false
+            ]
           }
+        },
+        "unavailable": {
+          "not": {}
         }
       },
       "required": [
         "suggestions"
-      ],
-      "additionalProperties": false
+      ]
     },
     {
       "type": "object",
@@ -78,8 +79,7 @@
       "required": [
         "suggestions",
         "unavailable"
-      ],
-      "additionalProperties": false
+      ]
     }
   ]
 }

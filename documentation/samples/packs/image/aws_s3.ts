@@ -26,7 +26,7 @@ connector.addFormula({
   ],
   resultType: sdk.ValueType.String,
   isAction: true,
-  execute: async function ([fileUrl, name, path="/"], context) {
+  execute: async function ([fileUrl, name, path = "/"], context) {
     // Fetch the file contents.
     let response = await context.fetcher.fetch({
       method: "GET",

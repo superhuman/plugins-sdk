@@ -23,8 +23,8 @@ We've also worked to make it easier for legacy Packs to be upgraded to agents, w
 - [Invocation source][invocation_source] - Determine if your sync table is being run in Superhuman Go vs Superhuman Docs, to adjust the logic, etc.
 
 
-[mcp]: ../../guides/blocks/mcp.md
+[mcp]: ../../connectors/features/mcp.md
 [agent_logs]: ../../development/logging.md
-[parameter_validation]: ../../guides/basics/parameters/index.md#validation
+[parameter_validation]: ../../connectors/features/parameters/index.md#validation
 [suggested_values]: ../../support/migration/superhuman-go.md#alternate-suggested-parameter-values
 [invocation_source]: ../../support/migration/superhuman-go.md#source-application-detection

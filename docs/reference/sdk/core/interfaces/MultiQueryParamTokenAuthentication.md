@@ -29,8 +29,8 @@ connector.setUserAuthentication({
 
 ## See
 
- - [Authenticating with other services - Simple tokens]({{ config.site_url }}guides/basics/authentication/#simple-tokens)
- - [Authentication samples - Multiple query parameters]({{ config.site_url }}samples/topic/authentication/#multiple-query-parameters)
+ - [Authenticating with other services - Simple tokens]({{ config.site_url }}connectors/features/authentication/#simple-tokens)
+ - [Authentication examples - Multiple query parameters]({{ config.site_url }}connectors/examples/feature/authentication/#multiple-query-parameters)
 
 ## Extends
 

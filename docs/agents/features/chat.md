@@ -1,6 +1,7 @@
 ---
 nav: Chat
 description: Shape how your agent responds in chat.
+cSpell:words: strikethrough
 ---
 
 # Customize the chat experience
@@ -12,13 +13,155 @@ Chat is useful for working through a task with several steps or following up on 
 
 ## Formatting
 
-Agents format replies as Markdown. Go renders a subset of [CommonMark][markdown_spec], with a few differences:
+Chat replies can contain rich text, formatted as Markdown. See the table below for the formatting options supported.
 
-- Heading levels 4 through 6 share the same visual size.
-- HTML tags are not supported, and are shown as plain text.
+<table markdown>
+<thead>
+<tr><th>Formatting</th><th>Syntax</th><th>Notes</th></tr>
+</thead>
+<tbody markdown>
+<tr markdown>
+<td>Bold</td>
+<td markdown class="nowrap">
+`**text**` or `__text__`
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Italic</td>
+<td markdown class="nowrap">
+`*text*` or `_text_`
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Bold and italic</td>
+<td markdown class="nowrap">
+`***text***`
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Inline code</td>
+<td markdown class="nowrap">
+`` `code` ``
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Fenced code block</td>
+<td markdown class="nowrap">
+````
+```
+const answer = 42;
+```
+````
+</td>
+<td>Put an optional language after the opening fence.</td>
+</tr>
+<tr markdown>
+<td>Heading</td>
+<td markdown class="nowrap">
+`#` through `######`
+</td>
+<td>Levels 4–6 share the same visual size.</td>
+</tr>
+<tr markdown>
+<td>Paragraph</td>
+<td markdown class="nowrap">
+Blank line between blocks
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Blockquote</td>
+<td markdown class="nowrap">
+`> quoted text`
+</td>
+<td>Renders as regular body text.</td>
+</tr>
+<tr markdown>
+<td>Horizontal rule</td>
+<td markdown class="nowrap">
+`---`, `***`, or `___` on its own line
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Strikethrough</td>
+<td markdown class="nowrap">
+`~~text~~`
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Unordered list</td>
+<td markdown class="nowrap">
+`- item` or `* item`
+</td>
+<td>Indent child items to nest them.</td>
+</tr>
+<tr markdown>
+<td>Ordered list</td>
+<td markdown class="nowrap">
+`1. item`
+</td>
+<td>Indent child items to nest them.</td>
+</tr>
+<tr markdown>
+<td>Task list</td>
+<td markdown class="nowrap">
+`- [ ] open` or `- [x] done`
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Table</td>
+<td markdown class="nowrap">
+```
+| A   | B   |
+| --- | --- |
+| 1   | 2   |
+```
+</td>
+<td></td>
+</tr>
+<tr markdown>
+<td>Link</td>
+<td markdown class="nowrap">
+`[label](https://example.com)`
+</td>
+<td markdown>
+Only `https` URLs supported.
+</td>
+</tr>
+<tr markdown>
+<td>Autolink</td>
+<td markdown class="nowrap">
+`https://example.com`
+</td>
+<td markdown>
+Only `https` URLs supported.
+</td>
+</tr>
+<tr markdown>
+<td>Image</td>
+<td markdown class="nowrap">
+`![alt](https://example.com/img.png)`
+</td>
+<td markdown>
+See the [images](#images) section below for restrictions.
+</td>
+</tr>
+</tbody>
+</table>
+
+HTML tags are not supported and appear as plain text.
 
 
 ## Images
+
+For security reasons, images will only be rendered if they were returned by a connector or use data URIs (starts with the `data:` scheme). See the connector [Images guide][connector_images] for more information.
 
 Images shown in chat are scaled and cropped to fit into a small square area. Overlay buttons are added to allow the user to quickly copy or download the image.
 
@@ -46,4 +189,4 @@ agent.addSuggestedPrompt({
 ```
 
 
-[markdown_spec]: https://spec.commonmark.org/current/
+[connector_images]: ../../connectors/features/images.md#chat

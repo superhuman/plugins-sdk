@@ -3,7 +3,7 @@ import type {SuggestionRequest} from './suggestion_types';
 import type {SuggestionResponse} from './suggestion_types';
 import {z} from 'zod';
 
-const SuggestionContentSchema = z.strictObject({
+const SuggestionContentSchema = z.object({
   original: z.string(),
   title: z.string(),
   explanation: z.string(),
@@ -32,11 +32,11 @@ const SuggestionSchema = SuggestionContentSchema.extend({
 } satisfies {[K in keyof Suggestion]-?: z.ZodType<Suggestion[K]>});
 
 // Runtime constraints and published JSON Schemas for the public payload types.
-const SuggestionEndpointRequestSchema = z.strictObject({
+const SuggestionEndpointRequestSchema = z.object({
   text: z.string().describe('The exact, complete text to check, without trimming or Unicode normalization.'),
   dirtyRanges: z
     .array(
-      z.strictObject({
+      z.object({
         startOffset: z.number().int().nonnegative(),
         endOffset: z.number().int().nonnegative(),
       }),
@@ -61,10 +61,13 @@ const SuggestionEndpointRequestSchema = z.strictObject({
 } satisfies {[K in keyof SuggestionRequest]-?: z.ZodType<SuggestionRequest[K]>});
 
 const SuggestionEndpointResponseSchema = z.union([
-  z.strictObject({
+  z.object({
     suggestions: z.array(SuggestionSchema).max(500),
-  } satisfies {[K in keyof Omit<SuggestionResponse, 'unavailable'>]-?: z.ZodType<SuggestionResponse[K]>}),
-  z.strictObject({
+    // Keep `unavailable` forbidden on the success branch so malformed or contradictory
+    // unavailable responses cannot match as an unknown property.
+    unavailable: z.never().optional(),
+  } satisfies {[K in keyof Required<SuggestionResponse>]: z.ZodType<unknown>}),
+  z.object({
     suggestions: z.array(z.unknown()).length(0),
     unavailable: z
       .string()

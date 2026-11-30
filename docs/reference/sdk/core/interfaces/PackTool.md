@@ -48,3 +48,19 @@ The type identifier for this tool.
 #### Inherited from
 
 [`ConnectorTool`](ConnectorTool.md).[`type`](ConnectorTool.md#type)
+
+***
+
+### ~~useSuggestions?~~
+
+> `optional` **useSuggestions**: `boolean`
+
+**`Beta`**
+
+Use this connector's endpoints for while-writing suggestions. Defaults to false.
+Does not change which formulas are available as model tools.
+Only available to a limited set of partners.
+
+#### Inherited from
+
+[`ConnectorTool`](ConnectorTool.md).[`useSuggestions`](ConnectorTool.md#usesuggestions)

@@ -95,10 +95,10 @@
   --origin-lightgreen-0: #00e0ac;
   --origin-transparent-0: rgba(255, 255, 255, 0);
   --origin-yellowgreen-0: #d5ff00;
-  --origin-elevation-base-low: 0px 0px 2px 0px rgb(7.8431% 7.8431% 7.451% / 0.12),
-    0px 1px 8px 0px rgb(7.8431% 7.8431% 7.451% / 0.12);
-  --origin-elevation-base-high: 0px 0px 2px 0px rgb(7.8431% 7.8431% 7.451% / 0.12),
-    0px 6px 24px 0px rgb(7.8431% 7.8431% 7.451% / 0.12);
+  --origin-elevation-base-low:
+    0px 0px 2px 0px rgb(7.8431% 7.8431% 7.451% / 0.12), 0px 1px 8px 0px rgb(7.8431% 7.8431% 7.451% / 0.12);
+  --origin-elevation-base-high:
+    0px 0px 2px 0px rgb(7.8431% 7.8431% 7.451% / 0.12), 0px 6px 24px 0px rgb(7.8431% 7.8431% 7.451% / 0.12);
   --origin-color-red-contrast-low: #cd0037; /** Use in Tag */
   --origin-color-red-contrast-high: #cd0037; /** Use in Tag */
   --origin-color-red-contrast-lower: #fedbdb; /** Use in Tag */
@@ -403,23 +403,30 @@
   --origin-text-size-small: 14px;
   --origin-text-size-medium: 16px;
   --origin-text-size-xsmall: 12px;
-  --origin-font-family-mono-default: 'Super Mono VF', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
-    'DejaVu Sans Mono', monospace;
-  --origin-font-family-sans-default: 'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  --origin-font-family-mono-default:
+    'Super Mono VF', ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  --origin-font-family-sans-default:
+    'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue',
+    sans-serif;
   --origin-font-family-serif-default: 'Super Serif VF', Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
-  --origin-font-family-heading-large: 'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-  --origin-font-family-heading-small: 'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-  --origin-font-family-heading-medium: 'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-  --origin-font-family-heading-xlarge: 'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-  --origin-font-family-heading-xsmall: 'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
-  --origin-font-family-heading-xxsmall: 'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  --origin-font-family-heading-large:
+    'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue',
+    sans-serif;
+  --origin-font-family-heading-small:
+    'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue',
+    sans-serif;
+  --origin-font-family-heading-medium:
+    'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue',
+    sans-serif;
+  --origin-font-family-heading-xlarge:
+    'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue',
+    sans-serif;
+  --origin-font-family-heading-xsmall:
+    'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue',
+    sans-serif;
+  --origin-font-family-heading-xxsmall:
+    'Super Sans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue',
+    sans-serif;
   --origin-font-weight-bold: 770;
   --origin-font-weight-light: 280;
   --origin-font-weight-medium: 600;

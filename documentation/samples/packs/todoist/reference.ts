@@ -29,7 +29,9 @@ const ProjectSchema = sdk.makeObjectSchema({
 // Projects sync table. The second parameter must match the identityName field
 // of the sync table being referenced.
 const ProjectReferenceSchema = sdk.makeReferenceSchemaFromObjectSchema(
-  ProjectSchema, "Project");
+  ProjectSchema,
+  "Project",
+);
 
 // A schema defining the data in the Tasks sync table.
 const TaskSchema = sdk.makeObjectSchema({

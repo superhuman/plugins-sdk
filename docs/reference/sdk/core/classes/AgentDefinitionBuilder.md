@@ -40,6 +40,13 @@ Creates an agent builder. Use [newAgent](../functions/newAgent.md) instead of ca
 
 See [ComponentVersionDefinition.agent](../interfaces/ComponentVersionDefinition.md#agent). Set via [setInstructions](#setinstructions) and [setTools](#settools).
 
+#### firstRunSetup?
+
+> `readonly` `optional` **firstRunSetup**: `string`
+
+Optional instructions for what the agent should do or ask on a user's first run after install.
+Up to 4,000 characters.
+
 #### instructions?
 
 > `readonly` `optional` **instructions**: `string`
@@ -48,7 +55,7 @@ Instructions guide what the agent does. Required for all agents.
 
 #### tools?
 
-> `readonly` `optional` **tools**: readonly (\{ `type`: `CodaDocsAndTables`; \} \| \{ `type`: `MailAndCalendar`; \} \| \{ `allowedDomains?`: readonly `string`[]; `type`: [`WebSearch`](../enumerations/ToolType.md#websearch); \} \| \{ `formulas?`: readonly `object`[]; `mcpTools?`: readonly `object`[]; `packId`: `number`; `type`: [`Pack`](../enumerations/ToolType.md#pack); \})[]
+> `readonly` `optional` **tools**: readonly (\{ `type`: `CodaDocsAndTables`; \} \| \{ `type`: `MailAndCalendar`; \} \| \{ `allowedDomains?`: readonly `string`[]; `type`: [`WebSearch`](../enumerations/ToolType.md#websearch); \} \| \{ `formulas?`: readonly `object`[]; `mcpTools?`: readonly `object`[]; `packId`: `number`; `type`: [`Pack`](../enumerations/ToolType.md#pack); `useSuggestions?`: `boolean`; \})[]
 
 The products and sources this agent can use, such as Docs, Mail, web search, or connectors.
 If this list is empty, none are configured. Go's built-in platform features remain available to the LLM.
@@ -64,11 +71,15 @@ Mail triggers here name their event `mailEventType`, as in an uploaded pack.
 
 ***
 
-### suggestedPrompts?
+### ~~suggestedPrompts?~~
 
 > `readonly` `optional` **suggestedPrompts**: readonly `object`[]
 
-See [ComponentVersionDefinition.suggestedPrompts](../interfaces/ComponentVersionDefinition.md#suggestedprompts). Set via [addSuggestedPrompt](#addsuggestedprompt).
+See [ComponentVersionDefinition.suggestedPrompts](../interfaces/ComponentVersionDefinition.md#suggestedprompts). Set via `addSuggestedAction`.
+
+#### Deprecated
+
+Use `addSuggestedAction()` instead.
 
 ***
 
@@ -115,21 +126,15 @@ agent.addDefaultRoutine({
 
 ***
 
-### addSuggestedPrompt()
+### ~~addSuggestedPrompt()~~
 
 > **addSuggestedPrompt**(`prompt`): `this`
 
 Adds a starter prompt that shows as a button when someone opens this agent in chat. An agent can have up to 3.
 
-#### Example
+#### Deprecated
 
-```
-agent.addSuggestedPrompt({
-  name: 'ticketStatus',
-  displayName: 'Check ticket status',
-  prompt: 'Show me the status of all open support tickets',
-});
-```
+Use `addSuggestedAction`.
 
 #### Parameters
 

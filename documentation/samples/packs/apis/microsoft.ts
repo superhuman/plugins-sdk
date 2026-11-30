@@ -12,10 +12,7 @@ connector.setUserAuthentication({
 
   // oxlint-disable-next-line stylistic/max-len
   // Learn more: https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-permissions-and-consent
-  scopes: [
-    "offline_access",
-    "user.read",
-  ],
+  scopes: ["offline_access", "user.read"],
 
   // Enable PKCE (optional but recommended).
   useProofKeyForCodeExchange: true,

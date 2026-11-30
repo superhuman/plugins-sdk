@@ -28,6 +28,7 @@ import type {PartialSkillDef} from './types';
 import type {Schema} from './schema';
 import type {Skill} from './types';
 import type {SkillEntrypoints} from './types';
+import type {SuggestedAction} from './types';
 import type {SuggestedPrompt} from './types';
 import type {SuggestionProvider} from './types';
 import type {SyncExecutionContext} from './api_types';
@@ -101,6 +102,15 @@ export function newAgent(): AgentDefinitionBuilder {
   return new AgentDefinitionBuilder();
 }
 
+const MaxSuggestedActions = 3;
+
+function appendSuggestedAction(existing: readonly SuggestedAction[], action: SuggestedAction): SuggestedAction[] {
+  if (existing.length >= MaxSuggestedActions) {
+    throw new Error(`An agent or connector can have at most ${MaxSuggestedActions} suggested actions.`);
+  }
+  return [...existing, action];
+}
+
 /**
  * Fields and methods shared by {@link ConnectorDefinitionBuilder} and {@link AgentDefinitionBuilder}.
  *
@@ -170,11 +180,11 @@ export class ConnectorDefinitionBuilder extends BaseDefinitionBuilder implements
    */
   benchInitializationSkill?: PartialSkillDef;
   /**
-   * See {@link ComponentVersionDefinition.suggestedPrompts}.
+   * See {@link ComponentVersionDefinition.suggestedPrompts}. Set via `addSuggestedAction`.
    * @hidden
-   * @deprecated No longer used, now that agents are connectors.
+   * @deprecated Use `addSuggestedAction()` instead.
    */
-  suggestedPrompts: SuggestedPrompt[];
+  suggestedPrompts: SuggestedAction[];
   /**
    * See {@link ComponentVersionDefinition.networkDomains}.
    */
@@ -407,7 +417,8 @@ export class ConnectorDefinitionBuilder extends BaseDefinitionBuilder implements
 
   /**
    * Declares a provider of suggestions while the user writes.
-   * @hidden Experimental early access for internal users and approved external developers; the shape may change.
+   * Only available to a limited set of partners.
+   * @beta
    */
   addSuggestionProvider(provider: SuggestionProvider): this {
     (this.suggestionProviders ??= []).push(provider);
@@ -505,24 +516,34 @@ export class ConnectorDefinitionBuilder extends BaseDefinitionBuilder implements
   }
 
   /**
-   * Adds a suggested prompt that appears as a button when the agent is opened in chat.
+   * Adds a suggested action: a starter prompt that shows as a button when someone opens this connector in chat.
+   * A connector can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
+   * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
    *
    * @example
    * ```
-   * connector.addSuggestedPrompt({
-   *   name: "TicketStatus",
-   *   displayName: "Check ticket status",
-   *   prompt: `
-   *     Show me the status of all open support tickets.
-   *   `,
+   * connector.addSuggestedAction({
+   *   name: "ExplainText",
+   *   displayName: "Explain this",
+   *   prompt: "Explain the highlighted text in plain language",
+   *   contextual: true,
    * });
    * ```
    *
-   * @deprecated No longer used, now that agents are connectors.
+   * @hidden In early access, live in production but the shape may change.
+   */
+  addSuggestedAction(action: SuggestedAction): this {
+    this.suggestedPrompts = appendSuggestedAction(this.suggestedPrompts, action);
+    return this;
+  }
+
+  /**
+   * Adds a suggested prompt that appears as a button when the agent is opened in chat.
+   *
+   * @deprecated Use `addSuggestedAction`.
    */
   addSuggestedPrompt(prompt: SuggestedPrompt): this {
-    this.suggestedPrompts.push(prompt);
-    return this;
+    return this.addSuggestedAction(prompt);
   }
 
   private _wrapAuthenticationFunctions(authentication: AllowedAuthenticationDef): AllowedAuthentication {
@@ -716,7 +737,7 @@ function routineMetadata({trigger, ...routine}: AgentRoutineDefinition): AgentRo
 
 interface AgentBuilderState {
   agent: Partial<AgentDefinition>;
-  suggestedPrompts?: SuggestedPrompt[];
+  suggestedPrompts?: SuggestedAction[];
   defaultRoutines?: AgentRoutineMetadata[];
 }
 
@@ -736,9 +757,10 @@ export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
    */
   declare readonly agent: DeepReadonly<Partial<AgentDefinition>>;
   /**
-   * See {@link ComponentVersionDefinition.suggestedPrompts}. Set via {@link addSuggestedPrompt}.
+   * See {@link ComponentVersionDefinition.suggestedPrompts}. Set via `addSuggestedAction`.
+   * @deprecated Use `addSuggestedAction()` instead.
    */
-  declare readonly suggestedPrompts?: DeepReadonly<SuggestedPrompt[]>;
+  declare readonly suggestedPrompts?: DeepReadonly<SuggestedAction[]>;
   /**
    * See {@link ComponentVersionDefinition.defaultRoutines}. Set via {@link addDefaultRoutine}.
    * Mail triggers here name their event `mailEventType`, as in an uploaded pack.
@@ -849,20 +871,34 @@ export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
   }
 
   /**
-   * Adds a starter prompt that shows as a button when someone opens this agent in chat. An agent can have up to 3.
+   * Adds a suggested action: a starter prompt that shows as a button when someone opens this agent in chat.
+   * An agent can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
+   * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
    *
    * @example
    * ```
-   * agent.addSuggestedPrompt({
-   *   name: 'ticketStatus',
-   *   displayName: 'Check ticket status',
-   *   prompt: 'Show me the status of all open support tickets',
+   * agent.addSuggestedAction({
+   *   name: 'explainText',
+   *   displayName: 'Explain this',
+   *   prompt: 'Explain the highlighted text in plain language',
+   *   contextual: true,
    * });
    * ```
+   *
+   * @hidden In early access, live in production but the shape may change.
+   */
+  addSuggestedAction(action: SuggestedAction): this {
+    const state = stateOf(this);
+    state.suggestedPrompts = frozenCopy<SuggestedAction[]>(appendSuggestedAction(state.suggestedPrompts ?? [], action));
+    return this;
+  }
+
+  /**
+   * Adds a starter prompt that shows as a button when someone opens this agent in chat. An agent can have up to 3.
+   *
+   * @deprecated Use `addSuggestedAction`.
    */
   addSuggestedPrompt(prompt: SuggestedPrompt): this {
-    const state = stateOf(this);
-    state.suggestedPrompts = frozenCopy<SuggestedPrompt[]>([...(state.suggestedPrompts ?? []), prompt]);
-    return this;
+    return this.addSuggestedAction(prompt);
   }
 }

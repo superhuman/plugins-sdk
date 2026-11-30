@@ -87,8 +87,10 @@ connector.addSyncTable({
   },
 });
 
-async function updateTask(context: sdk.ExecutionContext,
-  update: sdk.GenericSyncUpdate): Promise<any> {
+async function updateTask(
+  context: sdk.ExecutionContext,
+  update: sdk.GenericSyncUpdate,
+): Promise<any> {
   let { previousValue, newValue } = update;
   let taskId = newValue.id;
 

@@ -4,10 +4,12 @@ import {ReflectionKind} from 'typedoc';
 export function load(app) {
   app.renderer.on(MarkdownPageEvent.BEGIN, page => {
     // Customize the frontmatter.
-    if (!page.model) {return;}
+    if (!page.model) {
+      return;
+    }
     const {kind, name} = page.model;
     let nav = name;
-    let title = `${ReflectionKind.singularString(kind)}: ${name}`
+    let title = `${ReflectionKind.singularString(kind)}: ${name}`;
     const status = page.model.isDeprecated() ? 'deprecated' : undefined;
     if (kind === ReflectionKind.Module) {
       nav = 'Overview';
@@ -27,6 +29,7 @@ export function load(app) {
     // Replace absolute links with relative ones.
     page.contents = page.contents?.replaceAll(
       'https://docs.superhuman.com/packs/build/latest/',
-      '{{ config.site_url }}');
+      '{{ config.site_url }}',
+    );
   });
 }

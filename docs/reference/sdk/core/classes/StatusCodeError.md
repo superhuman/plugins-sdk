@@ -45,7 +45,7 @@ try {
 
 ## See
 
-[Fetching remote data - Errors]({{ config.site_url }}guides/basics/fetcher/#errors)
+[Fetching remote data - Errors]({{ config.site_url }}connectors/features/fetcher/#errors)
 
 ## Extends
 

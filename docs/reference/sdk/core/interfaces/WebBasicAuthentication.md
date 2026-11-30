@@ -23,8 +23,8 @@ connector.setUserAuthentication({
 
 ## See
 
- - [Authenticating with other services - Username and password]({{ config.site_url }}guides/basics/authentication/#username-and-password)
- - [Authentication samples - Username and password]({{ config.site_url }}samples/topic/authentication/#username-and-password)
+ - [Authenticating with other services - Username and password]({{ config.site_url }}connectors/features/authentication/#username-and-password)
+ - [Authentication examples - Username and password]({{ config.site_url }}connectors/examples/feature/authentication/#username-and-password)
  - [Wikipedia - Basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication)
 
 ## Extends

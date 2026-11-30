@@ -1,0 +1,19 @@
+title: Features
+append_unmatched: true
+nav:
+  - mcp.md
+  - formulas.md
+  - cards.md
+  - actions.md
+  - column-formats.md
+  - sync-tables
+  - authentication
+  - fetcher.md
+  - parameters
+  - data-types.md
+  - schemas.md
+  - caching.md
+  - errors.md
+  - images.md
+  - timezones.md
+  - embeds.md

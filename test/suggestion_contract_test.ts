@@ -68,9 +68,9 @@ describe('suggestion JSON Schemas', () => {
     }
   });
 
-  it('accepts exact request text without a protocol version', () => {
+  it('accepts exact request text and unknown request fields', () => {
     assert.deepEqual(request.parse({text: '😀 Repeated. Repeated.\n'}), {text: '😀 Repeated. Repeated.\n'});
-    assert.isFalse(request.safeParse({text: 'Text', protocolVersion: 1}).success);
+    assert.deepEqual(request.parse({text: 'Text', protocolVersion: 1}), {text: 'Text', protocolVersion: 1});
   });
 
   it('accepts dirty ranges and suggestion history without requiring historical text in the snapshot', () => {
@@ -107,7 +107,7 @@ describe('suggestion JSON Schemas', () => {
     }
   });
 
-  it('rejects invalid dirty offsets and history fields outside the public contract', () => {
+  it('rejects invalid dirty offsets and invalid history fields while allowing unknown fields', () => {
     for (const offset of [-1, 0.5, Number.MAX_SAFE_INTEGER + 1]) {
       for (const field of ['startOffset', 'endOffset']) {
         assert.isFalse(
@@ -115,18 +115,24 @@ describe('suggestion JSON Schemas', () => {
         );
       }
     }
+    assert.deepEqual(request.parse({text: 'Text', dirtyRanges: [{startOffset: 0, endOffset: 1, source: 'paste'}]}), {
+      text: 'Text',
+      dirtyRanges: [{startOffset: 0, endOffset: 1, source: 'paste'}],
+    });
     for (const field of ['currentSuggestions', 'acceptedSuggestions', 'dismissedSuggestions']) {
       const history = {original: 'Earlier', title: 'Title', explanation: 'Why'};
       assert.isFalse(request.safeParse({text: 'Text', [field]: [{...history, replacement: null}]}).success);
-      assert.isFalse(request.safeParse({text: 'Text', [field]: [{...history, startOffset: 0}]}).success);
-      assert.isFalse(request.safeParse({text: 'Text', [field]: [{...history, extras: {secret: 'private'}}]}).success);
+      assert.isTrue(request.safeParse({text: 'Text', [field]: [{...history, startOffset: 0}]}).success);
+      assert.isTrue(request.safeParse({text: 'Text', [field]: [{...history, futureField: 'v2'}]}).success);
     }
   });
 
-  it('publishes closed unavailable responses as standalone JSON', () => {
+  it('publishes open unavailable responses as standalone JSON', () => {
     const schema = JSON.parse(fs.readFileSync(join(__dirname, '../dist/schemas/suggestion-response.json'), 'utf8'));
     assert.deepEqual(schema, SuggestionEndpointResponseJsonSchema);
     assert.equal(schema.anyOf[1].properties.suggestions.maxItems, 0);
+    assert.isUndefined(schema.anyOf[0].additionalProperties);
+    assert.isUndefined(schema.anyOf[1].additionalProperties);
   });
 
   it('publishes the safe-integer ceiling for offsets without treating it as a text-size limit', () => {
@@ -145,11 +151,21 @@ describe('suggestion JSON Schemas', () => {
     }
   });
 
-  it('distinguishes clean checks and unavailable checks', () => {
+  it('distinguishes clean checks and unavailable checks while allowing unknown fields', () => {
     assert.deepEqual(response.parse({suggestions: []}), {suggestions: []});
+    assert.deepEqual(response.parse({suggestions: [], extra: true, summary: {title: 'Clear'}}), {
+      suggestions: [],
+      extra: true,
+      summary: {title: 'Clear'},
+    });
     assert.deepEqual(response.parse({suggestions: [], unavailable: 'Unsupported language'}), {
       suggestions: [],
       unavailable: 'Unsupported language',
+    });
+    assert.deepEqual(response.parse({suggestions: [], unavailable: 'Unsupported language', extra: true}), {
+      suggestions: [],
+      unavailable: 'Unsupported language',
+      extra: true,
     });
   });
 
@@ -157,19 +173,18 @@ describe('suggestion JSON Schemas', () => {
     {suggestions: [], unavailable: ''},
     {suggestions: [], unavailable: '   '},
     {suggestions: [], unavailable: 'x'.repeat(201)},
-    {suggestions: [], summary: {title: 'Clear'}},
+    {suggestions: [], unavailable: null},
     {
       suggestions: [{startOffset: 0, endOffset: 1, original: 'X', title: 'Title', explanation: 'Why'}],
       unavailable: 'Unsupported',
     },
-    {suggestions: [], extra: true},
   ]) {
     it(`rejects contradictory or malformed responses: ${JSON.stringify(raw).slice(0, 80)}`, () => {
       assert.isFalse(response.safeParse(raw).success);
     });
   }
 
-  it('documents and validates suggestion fields', () => {
+  it('documents and validates suggestion fields while allowing unknown fields', () => {
     const suggestion = {
       startOffset: 3,
       endOffset: 12,
@@ -180,6 +195,8 @@ describe('suggestion JSON Schemas', () => {
     };
     assert.deepEqual(response.parse({suggestions: [suggestion]}), {suggestions: [suggestion]});
     assert.isFalse(response.safeParse({suggestions: [{...suggestion, startOffset: -1}]}).success);
-    assert.isFalse(response.safeParse({suggestions: [{...suggestion, importance: 'high'}]}).success);
+    assert.deepEqual(response.parse({suggestions: [{...suggestion, importance: 'high'}]}), {
+      suggestions: [{...suggestion, importance: 'high'}],
+    });
   });
 });

@@ -102,7 +102,8 @@ export const Snippets: AutocompleteSnippet[] = [
   },
   {
     triggerTokens: ['setUserAuthentication:WebBasic', 'WebBasic', 'WebBasicAuthentication'],
-    content: 'Sets per-user authentication for the Pack, using a username and password passed in the Authorization header.',
+    content:
+      'Sets per-user authentication for the Pack, using a username and password passed in the Authorization header.',
     codeFile: './samples/snippets/authentication/user_web_basic.ts',
   },
   {
@@ -131,7 +132,12 @@ export const Snippets: AutocompleteSnippet[] = [
     codeFile: './samples/snippets/authentication/system_multi_query_param.ts',
   },
   {
-    triggerTokens: ['setSystemAuthentication:OAuth2ClientCredentials', 'OAuth2ClientCredentials', 'OAuth2ClientCredentialsAuthentication', 'client_credentials'],
+    triggerTokens: [
+      'setSystemAuthentication:OAuth2ClientCredentials',
+      'OAuth2ClientCredentials',
+      'OAuth2ClientCredentialsAuthentication',
+      'client_credentials',
+    ],
     content: 'Sets system-wide, OAuth2 authentication for the Pack using the Client Credentials flow.',
     codeFile: './samples/snippets/authentication/system_oauth2_client_credentials.ts',
   },
@@ -142,7 +148,8 @@ export const Snippets: AutocompleteSnippet[] = [
   },
   {
     triggerTokens: ['setSystemAuthentication:WebBasic'],
-    content: 'Sets system-wide authentication for the Pack, using a username and password passed in the Authorization header.',
+    content:
+      'Sets system-wide authentication for the Pack, using a username and password passed in the Authorization header.',
     codeFile: './samples/snippets/authentication/user_web_basic.ts',
   },
   {
@@ -251,12 +258,12 @@ export const Snippets: AutocompleteSnippet[] = [
     codeFile: './samples/snippets/schema/object_schema.ts',
   },
   {
-    triggerTokens: ['makeObjectSchema:sync',],
+    triggerTokens: ['makeObjectSchema:sync'],
     content: 'Creates an object schema definition for a sync table.',
     codeFile: './samples/snippets/schema/object_schema_sync.ts',
   },
   {
-    triggerTokens: ['makeObjectSchema:card',],
+    triggerTokens: ['makeObjectSchema:card'],
     content: 'Creates an object schema definition for a card.',
     codeFile: './samples/snippets/schema/object_schema_card.ts',
   },
@@ -310,7 +317,7 @@ export const Snippets: AutocompleteSnippet[] = [
 export const Examples: Example[] = [
   {
     name: 'Column formats',
-    description: 'Samples that show how to create a column format.',
+    description: 'Examples that show how to create a column format.',
     icon: 'material/table-column',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -318,7 +325,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/column-format/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/column-formats',
+      url: '/connectors/features/column-formats',
     },
     exampleSnippets: [
       {
@@ -359,7 +366,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Authentication',
-    description: 'Samples that show how to authenticate with an API.',
+    description: 'Examples that show how to authenticate with an API.',
     icon: 'material/account-key',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -367,7 +374,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/authentication/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/basics/authentication',
+      url: '/connectors/features/authentication',
     },
     exampleSnippets: [
       {
@@ -383,7 +390,8 @@ export const Examples: Example[] = [
       },
       {
         name: 'Multiple headers',
-        content: 'Authentication that passes multiple long-lived tokens in HTTP headers. This sample connects to the Copper API.',
+        content:
+          'Authentication that passes multiple long-lived tokens in HTTP headers. This sample connects to the Copper API.',
         codeFile: './samples/packs/authentication/copper.ts',
       },
       {
@@ -394,7 +402,8 @@ export const Examples: Example[] = [
       },
       {
         name: 'Multiple query parameters',
-        content: 'Authentication that passes multiple long-lived tokens in query parameters. This sample connects to the Smarty API.',
+        content:
+          'Authentication that passes multiple long-lived tokens in query parameters. This sample connects to the Smarty API.',
         codeFile: './samples/packs/authentication/smarty.ts',
       },
       {
@@ -411,22 +420,26 @@ export const Examples: Example[] = [
       },
       {
         name: 'Superhuman Docs API token',
-        content: 'Authentication optimized for connecting to the Superhuman Docs API, which is a token passed in the Authorization header.',
+        content:
+          'Authentication optimized for connecting to the Superhuman Docs API, which is a token passed in the Authorization header.',
         codeFile: './samples/packs/authentication/superhuman_docs.ts',
       },
       {
         name: 'AWS Signature Version 4',
-        content: 'Authentication that supports Amazon Web Services (AWS), using an access key and secret. This sample connects to the S3 service.',
+        content:
+          'Authentication that supports Amazon Web Services (AWS), using an access key and secret. This sample connects to the S3 service.',
         codeFile: './samples/packs/authentication/aws.ts',
       },
       {
         name: 'OAuth2',
-        content: 'Authentication that uses the Authorization Code OAuth2 flow. This sample connects to the Todoist API.',
+        content:
+          'Authentication that uses the Authorization Code OAuth2 flow. This sample connects to the Todoist API.',
         codeFile: './samples/packs/todoist/auth_oauth2.ts',
       },
       {
         name: 'OAuth2 client credentials',
-        content: 'Authentication that uses the Client Credentials OAuth2 flow. This sample connects to Blizzard\'s Battle.net APIs.',
+        content:
+          "Authentication that uses the Client Credentials OAuth2 flow. This sample connects to Blizzard's Battle.net APIs.",
         codeFile: './samples/packs/authentication/battlenet.ts',
       },
       {
@@ -451,7 +464,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Dynamic sync tables',
-    description: 'Samples that show how to create a dynamic sync table.',
+    description: 'Examples that show how to create a dynamic sync table.',
     icon: 'material/cloud-sync-outline',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -459,7 +472,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/dynamic-sync-table/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/sync-tables/dynamic',
+      url: '/connectors/features/sync-tables/dynamic',
     },
     exampleSnippets: [
       {
@@ -483,7 +496,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Formulas',
-    description: 'Samples that show how to create a formula.',
+    description: 'Examples that show how to create a formula.',
     icon: 'material/function',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -491,7 +504,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/formula/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/formulas',
+      url: '/connectors/features/formulas',
     },
     exampleSnippets: [
       {
@@ -522,7 +535,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Actions',
-    description: 'Samples that show how to create an action formula, for use in a button or automation.',
+    description: 'Examples that show how to create an action formula, for use in a button or automation.',
     icon: 'material/cursor-default-click-outline',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -530,7 +543,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/action/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/actions',
+      url: '/connectors/features/actions',
     },
     exampleSnippets: [
       {
@@ -559,7 +572,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Parameters',
-    description: 'Samples that show how to accept parameters from the user.',
+    description: 'Examples that show how to accept parameters from the user.',
     icon: 'material/format-textbox',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -567,7 +580,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/parameter/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/basics/parameters',
+      url: '/connectors/features/parameters',
     },
     exampleSnippets: [
       {
@@ -648,7 +661,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Autocomplete',
-    description: 'Samples that show how to provide autocomplete options for a parameter.',
+    description: 'Examples that show how to provide autocomplete options for a parameter.',
     icon: 'material/form-dropdown',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -656,7 +669,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/autocomplete/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/basics/parameters/autocomplete',
+      url: '/connectors/features/parameters/autocomplete',
     },
     exampleSnippets: [
       {
@@ -687,7 +700,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Sync tables',
-    description: 'Samples that show how to create a sync table.',
+    description: 'Examples that show how to create a sync table.',
     icon: 'material/table-sync',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -695,7 +708,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/sync-table/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/sync-tables',
+      url: '/connectors/features/sync-tables',
     },
     exampleSnippets: [
       {
@@ -736,7 +749,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Fetcher',
-    description: 'Samples that show how to fetch data from an external source.',
+    description: 'Examples that show how to fetch data from an external source.',
     icon: 'fontawesome/solid/cloud-arrow-down',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -744,7 +757,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/fetcher/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/basics/fetcher',
+      url: '/connectors/features/fetcher',
     },
     exampleSnippets: [
       {
@@ -759,14 +772,12 @@ export const Examples: Example[] = [
       },
       {
         name: 'Fetch JSON',
-        content:
-          'A formula that gets a JSON value. This sample generates random bacon-themed Lorem Ipsum text.',
+        content: 'A formula that gets a JSON value. This sample generates random bacon-themed Lorem Ipsum text.',
         codeFile: './samples/packs/fetcher/bacon_ipsum.ts',
       },
       {
         name: 'Fetch binary data',
-        content:
-          'A formula that fetches binary data. This sample gets image data and calculates the file size.',
+        content: 'A formula that fetches binary data. This sample gets image data and calculates the file size.',
         codeFile: './samples/packs/image/file_size.ts',
       },
       {
@@ -776,14 +787,15 @@ export const Examples: Example[] = [
       },
       {
         name: 'Send form-encoded data',
-        content: 'An action formula that sends application/x-www-form-urlencoded data. This sample uploads an image to Imgur.',
+        content:
+          'An action formula that sends application/x-www-form-urlencoded data. This sample uploads an image to Imgur.',
         codeFile: './samples/packs/fetcher/imgur.ts',
       },
     ],
   },
   {
     name: 'Data types',
-    description: 'Samples that show how to return values of various data types.',
+    description: 'Examples that show how to return values of various data types.',
     icon: 'material/order-alphabetical-ascending',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -791,7 +803,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/data-type/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/basics/data-types',
+      url: '/connectors/features/data-types',
     },
     exampleSnippets: [
       {
@@ -864,7 +876,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Schemas',
-    description: 'Samples that show how to define a schema, to represent rich objects.',
+    description: 'Examples that show how to define a schema, to represent rich objects.',
     icon: 'material/format-list-group',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -872,7 +884,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/schema/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/advanced/schemas',
+      url: '/connectors/features/schemas',
     },
     exampleSnippets: [
       {
@@ -902,7 +914,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Dates and times',
-    description: 'Samples that show how to work with dates and times.',
+    description: 'Examples that show how to work with dates and times.',
     icon: 'material/calendar-clock',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -910,7 +922,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/dates/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/advanced/timezones',
+      url: '/connectors/features/timezones',
     },
     exampleSnippets: [
       {
@@ -946,7 +958,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Images & files',
-    description: 'Samples that show how to work with images and files.',
+    description: 'Examples that show how to work with images and files.',
     icon: 'material/image',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -954,7 +966,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/image/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/advanced/images',
+      url: '/connectors/features/images',
     },
     exampleSnippets: [
       {
@@ -1012,7 +1024,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'API setup',
-    description: 'Samples that show how to configure a Pack to connect to various popular APIs.',
+    description: 'Examples that show how to configure a Pack to connect to various popular APIs.',
     icon: 'material/api',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -1034,7 +1046,7 @@ export const Examples: Example[] = [
       },
       {
         name: 'Battle.net',
-        content: 'Blizzard\'s Battle.net APIs use the Client Credentials OAuth2 flow.',
+        content: "Blizzard's Battle.net APIs use the Client Credentials OAuth2 flow.",
         codeFile: './samples/packs/authentication/battlenet.ts',
       },
       {
@@ -1049,22 +1061,26 @@ export const Examples: Example[] = [
       },
       {
         name: 'Superhuman Docs API',
-        content: 'The Superhuman Docs API requires the user to provide an API token, passed in an Authorization header. Packs include a specific authentication type optimized for the Superhuman Docs API.',
+        content:
+          'The Superhuman Docs API requires the user to provide an API token, passed in an Authorization header. Packs include a specific authentication type optimized for the Superhuman Docs API.',
         codeFile: './samples/packs/authentication/superhuman_docs.ts',
       },
       {
         name: 'Copper API',
-        content: 'The Copper API requires the user to provide an API key and their email address, passed in custom HTTP headers.',
+        content:
+          'The Copper API requires the user to provide an API key and their email address, passed in custom HTTP headers.',
         codeFile: './samples/packs/authentication/copper.ts',
       },
       {
         name: 'Dropbox',
-        content: 'The Dropbox API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted.',
+        content:
+          'The Dropbox API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted.',
         codeFile: './samples/packs/apis/dropbox.ts',
       },
       {
         name: 'Facebook (Meta)',
-        content: 'The Facebook (Meta) APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes.',
+        content:
+          'The Facebook (Meta) APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes.',
         codeFile: './samples/packs/apis/facebook.ts',
       },
       {
@@ -1074,27 +1090,32 @@ export const Examples: Example[] = [
       },
       {
         name: 'GitHub',
-        content: 'The GitHub API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. The authorization header uses the non-standard prefix "token" instead of the default "Bearer".',
+        content:
+          'The GitHub API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. The authorization header uses the non-standard prefix "token" instead of the default "Bearer".',
         codeFile: './samples/packs/github/auth.ts',
       },
       {
         name: 'Google',
-        content: 'The Google APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted. Note: It currently isn\'t possible to complete Google\'s OAuth verification process with a Pack. See the [FAQ](https://docs.superhuman.com/packs/build/latest/guides/faq/#google) for more information.',
+        content:
+          "The Google APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted. Note: It currently isn't possible to complete Google's OAuth verification process with a Pack. See the [FAQ](https://docs.superhuman.com/packs/build/latest/support/faq/#google) for more information.",
         codeFile: './samples/packs/apis/google.ts',
       },
       {
         name: 'Jira',
-        content: 'The Jira API uses OAuth2 to authenticate users. After authenticating users must select which Jira instance to associate the account with, and all further API requests are sent to that instance\'s URL.',
+        content:
+          "The Jira API uses OAuth2 to authenticate users. After authenticating users must select which Jira instance to associate the account with, and all further API requests are sent to that instance's URL.",
         codeFile: './samples/packs/authentication/jira.ts',
       },
       {
         name: 'Microsoft',
-        content: 'The Microsoft APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted, and PKCE is recommended.',
+        content:
+          'The Microsoft APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted, and PKCE is recommended.',
         codeFile: './samples/packs/apis/microsoft.ts',
       },
       {
         name: 'Okta',
-        content: 'The Okta API requires the user to provide an API key, passed as an Authorization header with a custom prefix. The user must also specify which Okta domain to connect to.',
+        content:
+          'The Okta API requires the user to provide an API key, passed as an Authorization header with a custom prefix. The user must also specify which Okta domain to connect to.',
         codeFile: './samples/packs/authentication/okta.ts',
       },
       {
@@ -1104,32 +1125,38 @@ export const Examples: Example[] = [
       },
       {
         name: 'Salesforce',
-        content: 'The Salesforce API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted. The URL to send API requests is returned in the OAuth2 response, and passed to other formulas.',
+        content:
+          'The Salesforce API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted. The URL to send API requests is returned in the OAuth2 response, and passed to other formulas.',
         codeFile: './samples/packs/authentication/salesforce.ts',
       },
       {
         name: 'Slack',
-        content: 'The Slack API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional settings are required for compatibility with their non-standard implementation.',
+        content:
+          'The Slack API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional settings are required for compatibility with their non-standard implementation.',
         codeFile: './samples/packs/apis/slack.ts',
       },
       {
         name: 'Todoist',
-        content: 'The Todoist API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes.',
+        content:
+          'The Todoist API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes.',
         codeFile: './samples/packs/todoist/auth_oauth2.ts',
       },
       {
         name: 'Typeform',
-        content: 'The Typeform API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes.',
+        content:
+          'The Typeform API uses OAuth2 to authenticate users, prompting them to approve a specific set of scopes.',
         codeFile: './samples/packs/apis/typeform.ts',
       },
       {
         name: 'Twilio',
-        content: 'The Twilio API requires the user to provide the SID and token for their account, passed using the Web Basic scheme.',
+        content:
+          'The Twilio API requires the user to provide the SID and token for their account, passed using the Web Basic scheme.',
         codeFile: './samples/packs/authentication/twilio.ts',
       },
       {
         name: 'Webflow',
-        content: 'The Typeform API uses OAuth2 to authenticate users, and requires the developer to specify the API version in a custom header.',
+        content:
+          'The Typeform API uses OAuth2 to authenticate users, and requires the developer to specify the API version in a custom header.',
         codeFile: './samples/packs/apis/webflow.ts',
       },
       {
@@ -1141,7 +1168,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Cards',
-    description: 'Samples that show how to create cards to preview content.',
+    description: 'Examples that show how to create cards to preview content.',
     icon: 'material/card-text',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -1149,7 +1176,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/card/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/cards',
+      url: '/connectors/features/cards',
     },
     exampleSnippets: [
       {
@@ -1179,7 +1206,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Two-way sync',
-    description: 'Samples that show how to create sync tables with editable values.',
+    description: 'Examples that show how to create sync tables with editable values.',
     icon: 'material/card-text',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -1187,7 +1214,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/two-way/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/sync-tables/two-way',
+      url: '/connectors/features/sync-tables/two-way',
     },
     exampleSnippets: [
       {
@@ -1218,7 +1245,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'MCP',
-    description: 'Samples that show how to incorporate tools from an MCP server.',
+    description: 'Examples that show how to incorporate tools from an MCP server.',
     icon: 'material/connection',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -1226,7 +1253,7 @@ export const Examples: Example[] = [
     contentFile: './samples/packs/mcp/README.md',
     linkData: {
       type: UrlType.SdkReferencePath,
-      url: '/guides/blocks/mcp',
+      url: '/connectors/features/mcp',
     },
     exampleSnippets: [
       {
@@ -1236,22 +1263,26 @@ export const Examples: Example[] = [
       },
       {
         name: 'No auth',
-        content: 'An MCP integration that does not require authentication. This sample connects to the Icons8 MCP server.',
+        content:
+          'An MCP integration that does not require authentication. This sample connects to the Icons8 MCP server.',
         codeFile: './samples/packs/mcp/icons8.ts',
       },
       {
         name: 'Token auth',
-        content: 'An MCP integration that authenticates using a static token. This sample connects to the Ref.tools MCP server.',
+        content:
+          'An MCP integration that authenticates using a static token. This sample connects to the Ref.tools MCP server.',
         codeFile: './samples/packs/mcp/ref.tools.ts',
       },
       {
         name: 'Static OAuth client',
-        content: 'An MCP integration that authenticates using OAuth, with a static client. This sample connects to the Google Calendar MCP server.',
+        content:
+          'An MCP integration that authenticates using OAuth, with a static client. This sample connects to the Google Calendar MCP server.',
         codeFile: './samples/packs/mcp/google_calendar.ts',
       },
       {
         name: 'Dynamic OAuth client',
-        content: 'An MCP integration that authenticates using OAuth, with a dynamically registered client. This sample connects to the Miro MCP server.',
+        content:
+          'An MCP integration that authenticates using OAuth, with a dynamically registered client. This sample connects to the Miro MCP server.',
         codeFile: './samples/packs/mcp/miro.ts',
       },
       {
@@ -1436,6 +1467,43 @@ export const Examples: Example[] = [
         name: 'Schedule',
         content: 'A schedule routine that summarizes the past week from GitHub and Jira.',
         codeFile: './samples/packs/agents/routines/monday_standup.ts',
+      },
+    ],
+  },
+  {
+    name: 'Screen annotations',
+    description: 'Underline text and add rewrite or comment cards while the user writes.',
+    icon: 'material/comment-edit',
+    category: ExampleCategory.Topic,
+    component: ExampleComponent.Agent,
+    triggerTokens: [],
+    contentFile: './samples/packs/agents/screen_annotations/README.md',
+    linkData: {
+      type: UrlType.SdkReferencePath,
+      url: '/agents/features/screen-annotations',
+    },
+    exampleSnippets: [
+      {
+        name: 'Rewrites',
+        content: 'A while-writing routine that trims repeated exclamation points.',
+        codeFile: './samples/packs/agents/screen_annotations/exclamation_points.ts',
+      },
+      {
+        name: 'Comments',
+        content: 'A while-writing routine that asks who owns each action item.',
+        codeFile: './samples/packs/agents/screen_annotations/action_item_owners.ts',
+      },
+      {
+        name: 'Paragraph rewrites in chat',
+        content: 'A chat request that makes one paragraph of a self-review specific and confident.',
+        codeFile: './samples/packs/agents/screen_annotations/self_review.ts',
+      },
+    ],
+    exampleLinks: [
+      {
+        name: 'Suggestion provider',
+        content: 'A sample agent that provides writing suggestions using a private connector and an external server.\n\nLimited access: This feature is only available to a limited set of partners.',
+        url: 'https://github.com/superhuman/plugins-examples/blob/main/examples/date-formatter/README.md',
       },
     ],
   },

@@ -10,9 +10,7 @@ connector.setUserAuthentication({
   tokenUrl: "https://graph.facebook.com/v14.0/oauth/access_token",
 
   // All scopes: https://developers.facebook.com/docs/permissions/reference
-  scopes: [
-    "public_profile",
-  ],
+  scopes: ["public_profile"],
 
   // Determines the display name of the connected account.
   getConnectionName: async function (context) {

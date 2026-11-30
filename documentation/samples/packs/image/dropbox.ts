@@ -36,8 +36,9 @@ connector.addSyncTable({
     execute: async function ([], context) {
       // Get a batch of files.
       let filesResponse = await getFiles(context);
-      let files = filesResponse.entries
-        .filter(entry => entry[".tag"] === "file");
+      let files = filesResponse.entries.filter(
+        entry => entry[".tag"] === "file",
+      );
       let hasMore = filesResponse.has_more;
 
       // Get the URL for each file.
@@ -131,8 +132,10 @@ async function getFiles(context: sdk.SyncExecutionContext): Promise<any> {
 }
 
 // Get the thumbnail metadata for a list of file paths.
-async function getThumbnails(paths, context: sdk.ExecutionContext):
-    Promise<string[]> {
+async function getThumbnails(
+  paths,
+  context: sdk.ExecutionContext,
+): Promise<string[]> {
   // Use a batch URL to get all of the thumbnail metadata in one request.
   let url = "https://content.dropboxapi.com/2/files/get_thumbnail_batch";
 
@@ -162,8 +165,10 @@ async function getThumbnails(paths, context: sdk.ExecutionContext):
 }
 
 // Get the Dropbox URLs for a list of file IDs.
-async function getFileUrls(fileIds, context: sdk.ExecutionContext):
-    Promise<string[]> {
+async function getFileUrls(
+  fileIds,
+  context: sdk.ExecutionContext,
+): Promise<string[]> {
   // Use a batch URL to get all of the thumbnail metadata in one request.
   let url = "https://api.dropboxapi.com/2/sharing/get_file_metadata/batch";
 

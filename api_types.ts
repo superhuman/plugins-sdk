@@ -435,7 +435,7 @@ export interface ParamDef<T extends UnionType> {
    * }),
    * ```
    *
-   * @see [Crawling guide](https://docs.superhuman.com/packs/build/latest/guides/blocks/sync-tables/indexing/crawling/)
+   * @see [Crawling guide](https://docs.superhuman.com/packs/build/latest/connectors/features/sync-tables/indexing/crawling/)
    */
   crawlStrategy?: CrawlStrategy;
 

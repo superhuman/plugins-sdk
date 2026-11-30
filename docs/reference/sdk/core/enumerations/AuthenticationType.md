@@ -14,8 +14,8 @@ Authentication types supported by Connectors.
 
 ## See
 
- - [Authenticating with other services]({{ config.site_url }}guides/basics/authentication/)
- - [Authentication samples]({{ config.site_url }}samples/topic/authentication/)
+ - [Authenticating with other services]({{ config.site_url }}connectors/features/authentication/)
+ - [Authentication examples]({{ config.site_url }}connectors/examples/feature/authentication/)
 
 ## Enumeration Members
 

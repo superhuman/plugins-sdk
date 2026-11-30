@@ -127,6 +127,7 @@ exports.Limits = {
     BuildingBlockDescription: 1000,
     ColumnMatcherRegex: 300,
     ConditionLength: 2000,
+    FirstRunSetupLength: 4000,
     KeywordLength: 200,
     MailFilterAddressValue: 320,
     MailFilterTextValue: 998,
@@ -2066,6 +2067,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     const agentToolSchema = z.discriminatedUnion('type', [agentPackToolSchema, codaDocsToolSchema, mailAndCalendarToolSchema, webSearchToolSchema], { error: 'An agent can only use the Docs, Mail, web search, and Pack tools.' });
     const agentSchema = zodCompleteStrictObject({
         instructions: z.string({ error: MissingInstructions }).min(1, MissingInstructions).max(exports.Limits.PromptLength),
+        firstRunSetup: z.string().max(exports.Limits.FirstRunSetupLength).optional(),
         tools: z
             .array(agentToolSchema)
             .optional()
@@ -2092,14 +2094,10 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
         .refine(domain => !(domain.startsWith('http:') || domain.startsWith('https:') || domain.indexOf('/') >= 0), {
         message: 'Invalid domain. Instead of "https://www.example.com", just specify "example.com".',
     });
-    // suggestionColor and decorationStyle were removed from the SDK, but already-built packs may still set them.
-    // TODO(parker.landon): drop validation support for these fields after 1.22.0 release
     const whileWritingTriggerSchema = zodCompleteStrictObject({
         kind: z.literal(types_5.DefaultTriggerKind.WhileWriting),
         condition: z.string().min(1).max(exports.Limits.ConditionLength),
         assistMode: z.nativeEnum(types_3.ContextualTriggerAssistMode).optional(),
-        suggestionColor: z.unknown().optional(),
-        decorationStyle: z.unknown().optional(),
         surfaces: z.array(z.nativeEnum(types_4.ContextualTriggerSurface)).optional(),
         blockedDomains: z.array(domainSchema).max(exports.Limits.MaxBlockedDomains).optional(),
     });
@@ -2275,6 +2273,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
             .regex(regexParameterName, 'Suggested prompt names can only contain alphanumeric characters and underscores.'),
         displayName: z.string().min(1).max(exports.Limits.BuildingBlockName),
         prompt: z.string().min(1).max(exports.Limits.SuggestedPromptText),
+        contextual: z.boolean().optional(),
     });
     const topLevelFormulaMetadataSchema = formulaMetadataSchema.and(topLevelFormulaUiSchema);
     // Make sure to call the refiners on this after removing legacyPackMetadataSchema.

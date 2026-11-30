@@ -144,7 +144,7 @@ Create custom formulas and sync tables that fit right into Superhuman Docs. User
     --8<-- "samples/packs/todoist/sync_table_simple.ts"
     ```
 
-[More connector samples][samples]{ .md-button }
+[More connector examples][samples]{ .md-button }
 
 ---
 
@@ -172,18 +172,15 @@ Stuck, or want to see it done first? There's a [library of videos][videos] walki
 [agent_quickstart]: agents/tutorials/quickstart.md
 [agent_examples]: agents/examples/index.md
 [agent_tools]: agents/features/tools.md
-[screen_annotations]: agents/features/screen-annotations.md
+[screen_annotations]: agents/features/screen-annotations/index.md
 [triggers]: agents/features/triggers.md
 [chat]: agents/features/chat.md
-[quickstart_cli]: tutorials/get-started/cli.md
-[quickstart_web]: tutorials/get-started/web.md
-[samples]: samples/index.md
-[tutorials]: tutorials/index.md
+[samples]: connectors/examples/index.md
 [community]: https://connect.superhuman.com/c/developers-central/making-packs/15
-[videos]: tutorials/videos.md
+[videos]: connectors/tutorials/videos.md
 [gallery]: https://coda.io/gallery?filter=packs
 [store]: https://superhuman.com/store
-[blocks_table]: guides/overview.md#connectors
-[tutorial_fetcher]: tutorials/build/fetcher.md
-[tutorial_sync]: tutorials/build/sync-table.md
-[mcp_tutorial]: tutorials/build/mcp.md
+[blocks_table]: connectors/index.md#connectors
+[tutorial_fetcher]: connectors/tutorials/build/fetcher.md
+[tutorial_sync]: connectors/tutorials/build/sync-table.md
+[mcp_tutorial]: connectors/tutorials/build/mcp.md

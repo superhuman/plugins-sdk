@@ -10,9 +10,10 @@ search:
 
 # Interface: SuggestedPrompt
 
-A suggested prompt that appears as a button when an agent is opened in chat.
+A suggested prompt that appears as a button when an agent or connector is opened in chat.
 These are static prompts defined in the pack manifest that provide quick access to common actions.
-An agent adds them with `addSuggestedPrompt()` on the agent builder.
+An agent or connector adds them with `addSuggestedAction()`, which also takes the `contextual` flag.
+`addSuggestedPrompt()` still works and is deprecated.
 
 ## Example
 

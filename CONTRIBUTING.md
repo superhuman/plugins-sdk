@@ -28,7 +28,7 @@ each time you open a terminal in the packs-sdk directory:
 source setup-env.sh
 ```
 
-Dependency installation uses pnpm 10.28.2, pinned in `package.json`.
+Dependency installation uses pnpm 12.12.1, pinned in `package.json`.
 `make bootstrap` installs that version locally and uses it to install dependencies.
 
 An easy way to get setup is to use [Google Cloud Shell][cloud_shell], an hosted command-line environment and web IDE that comes with most of the dependencies already installed. You can launch Google Cloud Shell and clone this repo using the button below:

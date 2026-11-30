@@ -36,7 +36,7 @@ connector.addFormula({
           countries,
           "country_name",
           "iso-3166",
-          );
+        );
       },
     }),
     sdk.makeParameter({

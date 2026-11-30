@@ -6,11 +6,7 @@ module.exports = {
   excludePrivate: true,
   excludeProtected: true,
   excludeInternal: true,
-  plugin: [
-    'typedoc-plugin-markdown',
-    'typedoc-plugin-frontmatter',
-    './documentation/scripts/typedoc_plugin.mjs',
-  ],
+  plugin: ['typedoc-plugin-markdown', 'typedoc-plugin-frontmatter', './documentation/scripts/typedoc_plugin.mjs'],
   // Don't include the repo's README in the generated docs.
   readme: 'documentation/reference/README.md',
 

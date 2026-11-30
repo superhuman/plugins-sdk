@@ -45,7 +45,6 @@ properties:
   cSpell:words:
     type: string
 
-
 required:
   - description
 

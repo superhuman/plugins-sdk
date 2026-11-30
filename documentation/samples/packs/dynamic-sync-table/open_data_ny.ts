@@ -67,7 +67,6 @@ const BaseRowSchema = sdk.makeObjectSchema({
   displayProperty: "rowId",
 });
 
-
 // Allow requests to the domain.
 connector.addNetworkDomain(Domain);
 
@@ -197,21 +196,23 @@ connector.addDynamicSyncTable({
       sdk.makeParameter({
         type: sdk.ParameterType.String,
         name: "search",
-        description: "If specified, only rows containing this search term " +
+        description:
+          "If specified, only rows containing this search term " +
           "will be included.",
         optional: true,
       }),
       sdk.makeParameter({
         type: sdk.ParameterType.String,
         name: "filter",
-        description: "A SoQL $where clause to use to filter the results. " +
+        description:
+          "A SoQL $where clause to use to filter the results. " +
           "https://dev.socrata.com/docs/queries/where.html",
         optional: true,
       }),
     ],
     execute: async function ([search, filter], context) {
       let dataset = await getDataset(context);
-      let offset = context.sync.continuation?.offset as number || 0;
+      let offset = (context.sync.continuation?.offset as number) || 0;
 
       // Only fetch the selected columns.
       let fields = sdk.getEffectivePropertyKeysFromSchema(context.sync.schema);
@@ -283,8 +284,7 @@ function formatValue(value) {
 /**
  * Get the list of dataset categories.
  */
-async function getCategories(context: sdk.ExecutionContext):
-  Promise<string[]> {
+async function getCategories(context: sdk.ExecutionContext): Promise<string[]> {
   let baseUrl = `https://${Domain}/api/catalog/v1/domain_categories`;
   let url = sdk.withQueryParams(baseUrl, {
     domains: Domain,
@@ -299,8 +299,10 @@ async function getCategories(context: sdk.ExecutionContext):
 /**
  * Search for datasets, using a flexible set of parameters.
  */
-async function searchDatasets(context: sdk.ExecutionContext,
-  params: Record<string, any>): Promise<DatasetResult[]> {
+async function searchDatasets(
+  context: sdk.ExecutionContext,
+  params: Record<string, any>,
+): Promise<DatasetResult[]> {
   let url = sdk.withQueryParams(`https://${Domain}/api/catalog/v1`, params);
   let response = await context.fetcher.fetch({
     method: "GET",
@@ -317,8 +319,7 @@ async function searchDatasets(context: sdk.ExecutionContext,
 /**
  * Get a dataset by ID.
  */
-async function getDataset(context: sdk.SyncExecutionContext):
-  Promise<Dataset> {
+async function getDataset(context: sdk.SyncExecutionContext): Promise<Dataset> {
   let datasetUrl = context.sync.dynamicUrl;
   let datasetId = getDatasetId(datasetUrl);
   let url = `https://${Domain}/api/views/${datasetId}.json`;
@@ -344,8 +345,10 @@ function getDatasetId(url: string): string {
  * Determine which rows to feature (include in the table by default) for a given
  * dataset.
  */
-async function getFeatured(dataset: Dataset, context: sdk.ExecutionContext):
-  Promise<string[]> {
+async function getFeatured(
+  dataset: Dataset,
+  context: sdk.ExecutionContext,
+): Promise<string[]> {
   // Fetch some of the first rows from the dataset.
   let baseUrl = `https://${Domain}/resource/${dataset.id}.json`;
   let url = sdk.withQueryParams(baseUrl, {
@@ -372,7 +375,8 @@ async function getFeatured(dataset: Dataset, context: sdk.ExecutionContext):
 
   // Return the list of columns that have at least one value in the scanned
   // rows, up to a defined maximum.
-  return dataset.columns.map(column => column.fieldName)
+  return dataset.columns
+    .map(column => column.fieldName)
     .filter(column => columnCount[column] > 0)
     .filter(column => !column.startsWith(":"))
     .slice(0, MaxFeaturedColumns);
@@ -400,7 +404,6 @@ function getAttribution(dataset: Dataset): sdk.AttributionNode[] {
   }
   return [node];
 }
-
 
 // A dataset search result.
 interface DatasetResult {

@@ -17,25 +17,27 @@ connector.setUserAuthentication({
 
   // After approving access, the user should select which instance they want to
   // connect to.
-  postSetup: [{
-    type: sdk.PostSetupType.SetEndpoint,
-    name: "SelectEndpoint",
-    description: "Select the site to connect to:",
-    // Determine the list of sites they have access to.
-    getOptions: async function (context) {
-      let url = "https://api.atlassian.com/oauth/token/accessible-resources";
-      let response = await context.fetcher.fetch({
-        method: "GET",
-        url: url,
-      });
-      let sites = response.body;
-      return sites.map(site => {
-        // Constructing an endpoint URL from the site ID.
-        let url = "https://api.atlassian.com/ex/jira/" + site.id;
-        return { display: site.name, value: url };
-      });
+  postSetup: [
+    {
+      type: sdk.PostSetupType.SetEndpoint,
+      name: "SelectEndpoint",
+      description: "Select the site to connect to:",
+      // Determine the list of sites they have access to.
+      getOptions: async function (context) {
+        let url = "https://api.atlassian.com/oauth/token/accessible-resources";
+        let response = await context.fetcher.fetch({
+          method: "GET",
+          url: url,
+        });
+        let sites = response.body;
+        return sites.map(site => {
+          // Constructing an endpoint URL from the site ID.
+          let url = "https://api.atlassian.com/ex/jira/" + site.id;
+          return { display: site.name, value: url };
+        });
+      },
     },
-  }],
+  ],
 
   // Determines the display name of the connected account.
   getConnectionName: async function (context) {

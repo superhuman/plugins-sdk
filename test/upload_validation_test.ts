@@ -55,6 +55,7 @@ import type {Skill} from '../types';
 import {SkillModel} from '../types';
 import {SlackEventType} from '../types';
 import type {StringFormulaDefLegacy} from '../api';
+import type {SuggestedAction} from '../types';
 import {SuggestionProviderType} from '../types';
 import type {SyncTable} from '../api';
 import {TableRole} from '../api_types';
@@ -8880,6 +8881,29 @@ describe('Pack metadata Validation', async () => {
       ]);
     });
 
+    it('accepts contextual true and false', async () => {
+      const suggestedPrompts: SuggestedAction[] = [
+        {name: 'explain', displayName: 'Explain', prompt: 'Explain the selection', contextual: true},
+        {name: 'summary', displayName: 'Summary', prompt: 'Summarize', contextual: false},
+      ];
+      const metadata = createFakePackVersionMetadata({suggestedPrompts});
+      await validateJson(metadata);
+    });
+
+    it('fails for a non-boolean contextual', async () => {
+      const suggestedPrompts: SuggestedAction[] = [
+        {name: 'explain', displayName: 'Explain', prompt: 'Explain', contextual: 'yes' as any},
+      ];
+      const metadata = createFakePackVersionMetadata({suggestedPrompts});
+      const err = await validateJsonAndAssertFails(metadata);
+      assert.deepEqual(err.validationErrors, [
+        {
+          path: 'suggestedPrompts[0].contextual',
+          message: 'Invalid input: expected boolean, received string',
+        },
+      ]);
+    });
+
     it('fails for empty prompt', async () => {
       const metadata = createFakePackVersionMetadata({
         suggestedPrompts: [
@@ -8916,6 +8940,38 @@ describe('Pack metadata Validation', async () => {
       });
       const result = await validateJson(metadata);
       assert.deepEqual(result.agent, {instructions: 'You help a team run async standups.', tools: []});
+      assert.isFalse('firstRunSetup' in result.agent!);
+    });
+
+    it('accepts an optional firstRunSetup up to 4,000 characters, including an empty string', async () => {
+      for (const firstRunSetup of ['', 'Ask which channel to post to.', 'a'.repeat(4000)]) {
+        const result = await validateJson(
+          createFakeAgentMetadata({
+            agent: {instructions: 'Do a thing.', firstRunSetup, tools: []},
+          }),
+        );
+        assert.equal(result.agent?.firstRunSetup, firstRunSetup);
+      }
+    });
+
+    it('rejects a firstRunSetup longer than 4,000 characters', async () => {
+      const err = await validateJsonAndAssertFails(
+        createFakeAgentMetadata({
+          agent: {instructions: 'Do a thing.', firstRunSetup: 'a'.repeat(4001), tools: []},
+        }),
+      );
+      assert.lengthOf(err.validationErrors!, 1);
+      assert.equal(err.validationErrors![0].path, 'agent.firstRunSetup');
+    });
+
+    it('rejects a non-string firstRunSetup', async () => {
+      const err = await validateJsonAndAssertFails(
+        createFakeAgentMetadata({
+          agent: {instructions: 'Do a thing.', firstRunSetup: 42 as any, tools: []},
+        }),
+      );
+      assert.lengthOf(err.validationErrors!, 1);
+      assert.equal(err.validationErrors![0].path, 'agent.firstRunSetup');
     });
 
     // Neither is reachable through the builder, but a hand-written manifest can produce both.
@@ -9430,16 +9486,25 @@ describe('Pack metadata Validation', async () => {
       assert.isNotEmpty(err.validationErrors);
     });
 
-    it('accepts removed suggestionColor and decorationStyle fields in default triggers and routines', async () => {
-      const trigger: DefaultTriggerMetadata = {
-        kind: DefaultTriggerKind.WhileWriting,
-        condition: 'Do a thing.',
-      };
-      Object.assign(trigger, {suggestionColor: 'purple', decorationStyle: 'underline'});
-      for (const fields of [{defaultTriggers: [trigger]}, {defaultRoutines: [{name: 'Citations', trigger}]}]) {
-        await validateJson(createFakeAgentMetadata({agent: {instructions: 'Do a thing.', tools: []}, ...fields}));
-      }
-    });
+    for (const [field, value] of Object.entries({suggestionColor: 'purple', decorationStyle: 'underline'})) {
+      it(`rejects removed ${field} in default triggers and routines`, async () => {
+        const trigger = {
+          kind: DefaultTriggerKind.WhileWriting as const,
+          condition: 'Do a thing.',
+          [field]: value,
+        };
+        const locations = [
+          {fields: {defaultTriggers: [trigger]}, path: 'defaultTriggers[0]'},
+          {fields: {defaultRoutines: [{name: 'Citations', trigger}]}, path: 'defaultRoutines[0].trigger'},
+        ];
+        for (const {fields, path} of locations) {
+          const err = await validateJsonAndAssertFails(
+            createFakeAgentMetadata({agent: {instructions: 'Do a thing.', tools: []}, ...fields}),
+          );
+          assert.deepInclude(err.validationErrors!, {path, message: `Unrecognized key: "${field}"`});
+        }
+      });
+    }
 
     it('rejects two default triggers of the same kind', async () => {
       const contextualTrigger: DefaultTriggerMetadata = {

@@ -17,7 +17,7 @@ attribution that contains both text and a logo image.
 
 ## See
 
-[Structuring data with schemas - Data attribution]({{ config.site_url }}guides/advanced/schemas/#attribution)
+[Structuring data with schemas - Data attribution]({{ config.site_url }}connectors/features/schemas/#attribution)
 
 ## Enumeration Members
 

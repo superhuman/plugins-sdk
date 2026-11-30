@@ -4,6 +4,14 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+### Added
+
+- Connectors can call `addSuggestedAction()`, which takes the same fields as an agent and an optional `contextual` flag for an action that needs on-screen content. This is early access. An agent or connector can have at most three suggested actions, and a fourth call throws.
+
+### Deprecated
+
+- `suggestedPrompts` on `ComponentVersionDefinition`, `ConnectorDefinitionBuilder`, and `AgentDefinitionBuilder` is deprecated. Call `addSuggestedAction()` in new code. Existing definitions keep working, so you do not need to migrate now.
+
 ## [1.22.0] - 2026-11-18
 
 ### Added
