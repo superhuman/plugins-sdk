@@ -9,9 +9,7 @@ connector.setUserAuthentication({
   tokenUrl: "https://oauth2.googleapis.com/token",
 
   // All scopes: https://developers.google.com/identity/protocols/oauth2/scopes
-  scopes: [
-    "profile",
-  ],
+  scopes: ["profile"],
 
   // Additional parameters to ensure a refresh_token is returned.
   additionalParams: {

@@ -62,7 +62,7 @@ Connector logs show the execution of the individual building blocks in a connect
     - Open the [Pack side panel][navigation_connector_panel]{ data-preview } and click the **View logs** button
     - Hover over the broken connector formula and click the **View error details** link
 
-    The logs are grouped by invocation, with the latest entries at the top. New log entries are displayed automatically, usually a few seconds after the connector is run — there's no need to refresh the page or reopen the panel.
+    The logs are grouped by invocation, with the latest entries at the top. New log entries are displayed automatically, usually a few seconds after the connector is run, so there's no need to refresh the page or reopen the panel.
 
     {{screenshot("images/connector_logs_docs.png", "A screenshot of the connector logs in Docs.")}}
 
@@ -175,8 +175,8 @@ Search results are no longer grouped by invocation, but instead a flat list of e
 
 [mdn_console]: https://developer.mozilla.org/en-US/docs/Web/API/console
 [cli_logging]: cli.md#debugging-locally
-[fetcher_headers]: ../guides/basics/fetcher.md#headers
-[indexing]: ../guides/blocks/sync-tables/indexing/index.md
+[fetcher_headers]: ../connectors/features/fetcher.md#headers
+[indexing]: ../connectors/features/sync-tables/indexing/index.md
 [while_writing_trigger]: ../agents/features/triggers.md#while-writing
 [navigation_agent_go]: ../support/navigation.md#agent-go
 [navigation_connector_go]: ../support/navigation.md#connector-go

@@ -14,6 +14,15 @@ export interface ExampleSnippet {
     codeFile: string;
     status?: ExampleStatus;
 }
+/**
+ * An example that lives at a URL, such as GitHub, instead of in a snippet. The docs page shows `content`
+ * and a button to `url`. It is left out of examples.json, which only has code the editor can insert.
+ */
+export interface ExampleLink {
+    name: string;
+    content: string;
+    url: string;
+}
 export interface CompiledExampleSnippet {
     name: string;
     content: string;
@@ -30,6 +39,7 @@ export interface Example {
     linkData: LinkData;
     contentFile: string;
     exampleSnippets: ExampleSnippet[];
+    exampleLinks?: ExampleLink[];
     status?: ExampleStatus;
 }
 export interface CompiledExample {

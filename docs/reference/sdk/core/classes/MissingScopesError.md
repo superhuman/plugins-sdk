@@ -39,7 +39,7 @@ try {
 
 ## See
 
-- [Guide: Authenticating using OAuth]({{ config.site_url }}guides/basics/authentication/oauth2/#triggering-a-prompt)
+- [Guide: Authenticating using OAuth]({{ config.site_url }}connectors/features/authentication/oauth2/#triggering-a-prompt)
 
 ## Extends
 

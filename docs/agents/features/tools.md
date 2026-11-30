@@ -44,6 +44,45 @@ agent.setTools({
     Agents and connectors are independent Packs, each with their own set of permissions. If you are sharing or publishing an agent, remember to also share or publish any connectors you've built for it.
 
 
+### Limit the tools available
+
+Connectors can have many tools, and providing them all to your agent can reduce its accuracy or cause it to go off task. To help keep the LLM focused you can constrain the tools available to a limited subset.
+
+Use `mcpTools` for connectors that use an MCP server, or `formulas` for connectors that use a REST API. Once set, the agent will only be able to access those tools from the connector.
+
+```ts
+agent.setTools({
+  connectors: [
+    {
+      // Atlassian: https://superhuman.com/store/connectors/atlassian-53840
+      connectorId: 53840,
+      mcpTools: [
+        { toolName: "search" },
+        { toolName: "fetch" },
+      ],
+    },
+    {
+      // GitHub: https://superhuman.com/store/connectors/github-1013
+      connectorId: 1013,
+      formulas: [
+        { formulaName: "Issue" },
+        { formulaName: "Issues" },
+      ],
+    },
+  ],
+});
+```
+
+
+### Private connectors
+
+Some agents need a backend of their own in order to run, such as a service that holds their data or carries out their actions. You can build a connector to that backend and keep it private to your agent, rather than offering it for general use.
+
+A private connector is limited to your agent. It won't appear in the [Superhuman Store][store], and it can't be discovered apart from that agent or used by any other agent. When someone installs your agent, the connector is included in the agent's list of connectors. They can complete the connection flow there, and remove the connection later.
+
+Limit the connector to your agent with the [`packs` CLI][allowed_agents] or in the **Settings** tab of the Pack Studio.
+
+
 ## Web search
 
 The `webSearch` tool allows your agent to search the internet for information or fetch data from a public URL. It's useful when it needs to do deeper research or reference information that may have changed after the LLM's training cutoff.
@@ -66,3 +105,5 @@ When used to retrieve information from a specific URL, and the user did not supp
 
 
 [store]: https://superhuman.com/store/connectors
+[knowledge]: knowledge.md
+[allowed_agents]: ../../development/cli.md#allowed-agents

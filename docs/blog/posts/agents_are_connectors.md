@@ -32,8 +32,8 @@ Skills are still supported, but the way they're used has changed. The LLM loads 
 
 Agents are now built in the [agent builder][builder], a UI for defining agents, available directly within Go. Agents built there have capabilities that weren't possible before:
 
-- **Triggers** — An agent can run automatically on a schedule, when a user is typing, or from a Slack message.
-- **Multiple connectors** — An agent can use as many connectors as it needs, making it possible to solve a workflow that spans several applications.
+- **Triggers** - An agent can run automatically on a schedule, when a user is typing, or from a Slack message.
+- **Multiple connectors** - An agent can use as many connectors as it needs, making it possible to solve a workflow that spans several applications.
 
 Together these make it possible to build proactive agents like Grammarly, on a custom set of connectors that bring in the data and actions your users need.
 
@@ -44,7 +44,7 @@ We still want to enable developers to define agents via code, and over the comin
 
 
 [go_10]: https://blog.superhuman.com/go-1-0/
-[overview_connectors]: ../../guides/overview.md#connectors
+[overview_connectors]: ../../connectors/index.md#connectors
 [set_chat_skill]: ../../reference/sdk/core/classes/ConnectorDefinitionBuilder.md#setchatskill
 [set_bench_skill]: ../../reference/sdk/core/classes/ConnectorDefinitionBuilder.md#setbenchinitializationskill
 [add_suggested_prompt]: ../../reference/sdk/core/classes/ConnectorDefinitionBuilder.md#addsuggestedprompt

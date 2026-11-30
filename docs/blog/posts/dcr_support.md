@@ -26,5 +26,5 @@ pack.setUserAuthentication({
 For more details, including how to combine DCR with manually specified endpoints, see the [OAuth2 authentication guide][oauth2_dcr] and the [MCP guide][mcp].
 
 
-[oauth2_dcr]: ../../guides/basics/authentication/oauth2.md#dcr
-[mcp]: ../../guides/blocks/mcp.md
+[oauth2_dcr]: ../../connectors/features/authentication/oauth2.md#dcr
+[mcp]: ../../connectors/features/mcp.md

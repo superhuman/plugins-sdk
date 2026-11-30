@@ -6,8 +6,8 @@ const HostedImageUrlRegex = /^https:\/\/(?:[a-z0-9-]+\.)*codahosted\.io\//i;
 
 // A custom type that bundles together the image buffer and content type.
 interface ImageData {
-  buffer: Buffer,
-  contentType: string,
+  buffer: Buffer;
+  contentType: string;
 }
 
 // Action that uploads a list of images to Google Photos.
@@ -41,8 +41,10 @@ connector.addFormula({
 
 // Download the images from Superhuman Docs, in parallel. For each image it
 // returns a buffer of image data and the MIME type of the image.
-async function downloadImages(imageUrls, context: sdk.ExecutionContext):
-    Promise<ImageData[]> {
+async function downloadImages(
+  imageUrls,
+  context: sdk.ExecutionContext,
+): Promise<ImageData[]> {
   let requests = [];
   for (let imageUrl of imageUrls) {
     // Reject images not hosted in Superhuman Docs, since we can't download
@@ -77,8 +79,10 @@ async function downloadImages(imageUrls, context: sdk.ExecutionContext):
 
 // Uploads the images to Google Photos, in parallel. For each image it returns a
 // temporary upload token.
-async function uploadImages(images: ImageData[],
-    context: sdk.ExecutionContext): Promise<string[]> {
+async function uploadImages(
+  images: ImageData[],
+  context: sdk.ExecutionContext,
+): Promise<string[]> {
   let requests = [];
   for (let image of images) {
     // Start the upload.
@@ -108,12 +112,14 @@ async function uploadImages(images: ImageData[],
 
 // Adds uploaded images to the user's library. For each image it returns the URL
 // of the image in Google Photos.
-async function addImages(uploadTokens: string[],
-    context: sdk.ExecutionContext): Promise<string[]> {
+async function addImages(
+  uploadTokens: string[],
+  context: sdk.ExecutionContext,
+): Promise<string[]> {
   // Construct the request payload.
   let items = [];
   for (let uploadToken of uploadTokens) {
-    let item  = {
+    let item = {
       simpleMediaItem: {
         uploadToken: uploadToken,
       },
@@ -141,7 +147,8 @@ async function addImages(uploadTokens: string[],
     // Throw an error if any of the uploads failed.
     if (result.status.message !== "Success") {
       throw new sdk.UserVisibleError(
-        `Upload failed for image ${i + 1}: ${result.status.message}`);
+        `Upload failed for image ${i + 1}: ${result.status.message}`,
+      );
     }
     let url = result.mediaItem.productUrl;
     urls.push(url);
@@ -153,9 +160,7 @@ connector.setUserAuthentication({
   type: sdk.AuthenticationType.OAuth2,
   authorizationUrl: "https://accounts.google.com/o/oauth2/v2/auth",
   tokenUrl: "https://oauth2.googleapis.com/token",
-  scopes: [
-    "https://www.googleapis.com/auth/photoslibrary.appendonly",
-  ],
+  scopes: ["https://www.googleapis.com/auth/photoslibrary.appendonly"],
   additionalParams: {
     access_type: "offline",
     prompt: "consent",

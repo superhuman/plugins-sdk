@@ -23,7 +23,6 @@ const TaskUrlPatterns: RegExp[] = [
 
 // #endregion
 
-
 // #region Pack setup
 
 export const connector = sdk.newConnector();
@@ -50,7 +49,6 @@ connector.setUserAuthentication({
 });
 
 // #endregion
-
 
 // #region Schemas
 
@@ -122,12 +120,14 @@ const ProjectSchema = sdk.makeObjectSchema({
 });
 
 // Create a reference schema for projects, to use for relation columns.
-const ProjectReferenceSchema =
-  sdk.makeReferenceSchemaFromObjectSchema(ProjectSchema, "Project");
+const ProjectReferenceSchema = sdk.makeReferenceSchemaFromObjectSchema(
+  ProjectSchema,
+  "Project",
+);
 
 // Using the reference schema, add a property for the parent project.
-(ProjectSchema.properties as sdk.ObjectSchemaProperties)
-  .parentProject = ProjectReferenceSchema;
+(ProjectSchema.properties as sdk.ObjectSchemaProperties).parentProject =
+  ProjectReferenceSchema;
 
 const TaskSchema = sdk.makeObjectSchema({
   properties: {
@@ -208,12 +208,14 @@ const TaskSchema = sdk.makeObjectSchema({
 });
 
 // Create a reference schema for tasks, to use for relation columns.
-const TaskReferenceSchema =
-  sdk.makeReferenceSchemaFromObjectSchema(TaskSchema, "Task");
+const TaskReferenceSchema = sdk.makeReferenceSchemaFromObjectSchema(
+  TaskSchema,
+  "Task",
+);
 
 // Using the reference schema, add a property for the parent task.
-(TaskSchema.properties as sdk.ObjectSchemaProperties)
-  .parentTask = TaskReferenceSchema;
+(TaskSchema.properties as sdk.ObjectSchemaProperties).parentTask =
+  TaskReferenceSchema;
 
 // Format a project from the API and return an object matching the schema.
 function formatProjectForSchema(project: any, withReferences = false) {
@@ -269,7 +271,6 @@ function formatTaskForAPI(task: any) {
 
 // #endregion
 
-
 // #region Formulas
 
 connector.addFormula({
@@ -318,7 +319,6 @@ connector.addFormula({
 
 // #endregion
 
-
 // #region Column Formats
 
 connector.addColumnFormat({
@@ -334,7 +334,6 @@ connector.addColumnFormat({
 });
 
 // #endregion
-
 
 // #region Actions
 
@@ -377,7 +376,8 @@ connector.addFormula({
     sdk.makeParameter({
       type: sdk.ParameterType.String,
       name: "projectId",
-      description: "The ID of the project to add it to. If blank, " +
+      description:
+        "The ID of the project to add it to. If blank, " +
         "it will be added to the user's Inbox.",
       optional: true,
     }),
@@ -452,7 +452,6 @@ connector.addFormula({
 });
 
 // #endregion
-
 
 // #region Sync tables
 
@@ -618,7 +617,6 @@ function generateTaskCommands(update: sdk.GenericSyncUpdate): any[] {
 }
 
 // #endregion
-
 
 // #region Helper functions
 

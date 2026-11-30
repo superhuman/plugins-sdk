@@ -26,8 +26,7 @@
                 "required": [
                     "startOffset",
                     "endOffset"
-                ],
-                "additionalProperties": false
+                ]
             }
         },
         "currentSuggestions": {
@@ -53,8 +52,7 @@
                     "original",
                     "title",
                     "explanation"
-                ],
-                "additionalProperties": false
+                ]
             }
         },
         "acceptedSuggestions": {
@@ -80,8 +78,7 @@
                     "original",
                     "title",
                     "explanation"
-                ],
-                "additionalProperties": false
+                ]
             }
         },
         "dismissedSuggestions": {
@@ -107,13 +104,11 @@
                     "original",
                     "title",
                     "explanation"
-                ],
-                "additionalProperties": false
+                ]
             }
         }
     },
     "required": [
         "text"
-    ],
-    "additionalProperties": false
+    ]
 }

@@ -14,6 +14,15 @@ The definition of an agent.
 
 ## Properties
 
+### firstRunSetup?
+
+> `optional` **firstRunSetup**: `string`
+
+Optional instructions for what the agent should do or ask on a user's first run after install.
+Up to 4,000 characters.
+
+***
+
 ### instructions
 
 > **instructions**: `string`

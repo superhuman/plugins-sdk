@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SuggestionEndpointResponseJsonSchema = exports.SuggestionEndpointRequestJsonSchema = void 0;
 const zod_1 = require("zod");
-const SuggestionContentSchema = zod_1.z.strictObject({
+const SuggestionContentSchema = zod_1.z.object({
     original: zod_1.z.string(),
     title: zod_1.z.string(),
     explanation: zod_1.z.string(),
@@ -27,10 +27,10 @@ const SuggestionSchema = SuggestionContentSchema.extend({
     replacement: SuggestionContentSchema.shape.replacement.describe('Plain-text replacement. Omit for advice only; an empty string deletes the selected text.'),
 });
 // Runtime constraints and published JSON Schemas for the public payload types.
-const SuggestionEndpointRequestSchema = zod_1.z.strictObject({
+const SuggestionEndpointRequestSchema = zod_1.z.object({
     text: zod_1.z.string().describe('The exact, complete text to check, without trimming or Unicode normalization.'),
     dirtyRanges: zod_1.z
-        .array(zod_1.z.strictObject({
+        .array(zod_1.z.object({
         startOffset: zod_1.z.number().int().nonnegative(),
         endOffset: zod_1.z.number().int().nonnegative(),
     }))
@@ -51,10 +51,13 @@ const SuggestionEndpointRequestSchema = zod_1.z.strictObject({
         .describe('Previously dismissed suggestions from this provider; original text may have changed.'),
 });
 const SuggestionEndpointResponseSchema = zod_1.z.union([
-    zod_1.z.strictObject({
+    zod_1.z.object({
         suggestions: zod_1.z.array(SuggestionSchema).max(500),
+        // Keep `unavailable` forbidden on the success branch so malformed or contradictory
+        // unavailable responses cannot match as an unknown property.
+        unavailable: zod_1.z.never().optional(),
     }),
-    zod_1.z.strictObject({
+    zod_1.z.object({
         suggestions: zod_1.z.array(zod_1.z.unknown()).length(0),
         unavailable: zod_1.z
             .string()

@@ -49,9 +49,7 @@ connector.addSyncTable({
       let [name] = args;
       let cursor = context.sync.continuation?.cursor;
 
-      let filters = [
-        `first: ${PageSize}`,
-      ];
+      let filters = [`first: ${PageSize}`];
       if (name) {
         filters.push(`query: "title:${name}"`);
       }

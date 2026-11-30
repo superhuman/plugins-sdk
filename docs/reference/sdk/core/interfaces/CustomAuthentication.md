@@ -71,8 +71,8 @@ execute: async function([], context) {
 
 ## See
 
- - [Authenticating with other services - Custom tokens]({{ config.site_url }}guides/basics/authentication/#custom-tokens)
- - [Authentication samples - Custom tokens]({{ config.site_url }}samples/topic/authentication/#custom-tokens)
+ - [Authenticating with other services - Custom tokens]({{ config.site_url }}connectors/features/authentication/#custom-tokens)
+ - [Authentication examples - Custom tokens]({{ config.site_url }}connectors/examples/feature/authentication/#custom-tokens)
 
 ## Extends
 

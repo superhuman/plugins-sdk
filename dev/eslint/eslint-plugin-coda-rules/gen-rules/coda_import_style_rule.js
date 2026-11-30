@@ -2,7 +2,7 @@
 Object.defineProperty(exports, '__esModule', {value: true});
 const experimental_utils_1 = require('@typescript-eslint/utils');
 var MessageIds;
-(function(MessageIds) {
+(function (MessageIds) {
   MessageIds['MultipleSpecifiersFound'] = 'MultipleSpecifiersFound';
 })((MessageIds = exports.MessageIds || (exports.MessageIds = {})));
 exports.rule = {

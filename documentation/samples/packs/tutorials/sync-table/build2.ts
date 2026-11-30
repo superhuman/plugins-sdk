@@ -42,7 +42,10 @@ const BookSchema = sdk.makeObjectSchema({
   displayProperty: "title",
   idProperty: "id",
   featuredProperties: [
-    "authors", "subjects", "link", "thumbnail",
+    "authors",
+    "subjects",
+    "link",
+    "thumbnail",
   ],
 });
 
@@ -76,7 +79,8 @@ connector.addSyncTable({
       for (let row of rows) {
         row.thumbnail = row.formats["image/jpeg"];
         row.link =
-          "https://www.gutenberg.org/ebooks/" + row.id;
+          "https://www.gutenberg.org/ebooks/" +
+          row.id;
       }
       return {
         result: rows,

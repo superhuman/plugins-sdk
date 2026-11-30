@@ -1,2 +1,11 @@
 dist
 documentation
+# Pipenv writes 4-space JSON lockfiles.
+Pipfile.lock
+# Release import expects JSON.stringify(value, null, 2).
+.agents/plugin.json
+# Generated bundles and JSON schemas (`make validate-no-changes` checks exact output).
+bundles/thunk_bundle.js
+docs/assets/bundle.js
+schemas/suggestion-request.json
+schemas/suggestion-response.json

@@ -10,9 +10,7 @@ import path from 'path';
 const BaseDir = path.join(__dirname, '../../');
 const DocumentationRoot = path.join(BaseDir, 'documentation');
 const OutputFile = path.join(BaseDir, 'docs/reference/cli/index.md');
-const Template = Handlebars.compile(
-  fs.readFileSync(path.join(DocumentationRoot, 'cli_reference_template.md'), 'utf8'),
-);
+const Template = Handlebars.compile(fs.readFileSync(path.join(DocumentationRoot, 'cli_reference_template.md'), 'utf8'));
 
 function getOptionType(opt: Options): string {
   if (opt.boolean) {

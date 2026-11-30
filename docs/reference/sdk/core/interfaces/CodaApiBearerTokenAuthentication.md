@@ -29,8 +29,8 @@ connector.setUserAuthentication({
 
 ## See
 
- - [Authenticating with other services - Superhuman Docs API token]({{ config.site_url }}guides/basics/authentication/#superhuman-docs-api-token)
- - [Authentication samples - Superhuman Docs API token]({{ config.site_url }}samples/topic/authentication/#superhuman-docs-api-token)
+ - [Authenticating with other services - Superhuman Docs API token]({{ config.site_url }}connectors/features/authentication/#superhuman-docs-api-token)
+ - [Authentication examples - Superhuman Docs API token]({{ config.site_url }}connectors/examples/feature/authentication/#superhuman-docs-api-token)
 
 ## Extends
 

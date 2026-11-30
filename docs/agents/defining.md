@@ -59,5 +59,5 @@ agent.addSuggestedPrompt({ // (5)!
 [tools]: features/tools.md
 [triggers]: features/triggers.md
 [chat]: features/chat.md
-[screen-annotations]: features/screen-annotations.md
+[screen-annotations]: features/screen-annotations/index.md
 [while-writing]: features/triggers.md#while-writing

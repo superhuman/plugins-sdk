@@ -157,5 +157,5 @@ An agent with this trigger gets its own identity in Slack, separate from the use
 If the agent should only access Slack under its own identity, leave the Slack connector out of `setTools()`. That connector adds tools that act as the installing user, and offering both sets can confuse the model.
 
 
-[screen_annotations]: screen-annotations.md
+[screen_annotations]: screen-annotations/index.md
 [rfc5545]: https://datatracker.ietf.org/doc/html/rfc5545

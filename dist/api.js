@@ -43,7 +43,7 @@ const schema_8 = require("./schema");
  * ```
  *
  * @see
- * - [Handling errors - User-visible errors](https://docs.superhuman.com/packs/build/latest/guides/advanced/errors/#user-visible-errors)
+ * - [Handling errors - User-visible errors](https://docs.superhuman.com/packs/build/latest/connectors/features/errors/#user-visible-errors)
  */
 class UserVisibleError extends Error {
     /**
@@ -95,7 +95,7 @@ exports.UserVisibleError = UserVisibleError;
  * }
  * ```
  *
- * @see [Fetching remote data - Errors](https://docs.superhuman.com/packs/build/latest/guides/basics/fetcher/#errors)
+ * @see [Fetching remote data - Errors](https://docs.superhuman.com/packs/build/latest/connectors/features/fetcher/#errors)
  */
 class StatusCodeError extends Error {
     /** @hidden */
@@ -152,7 +152,7 @@ exports.StatusCodeError = StatusCodeError;
  * ```
  *
  * @see
- * - [Guide: Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/oauth2/#triggering-a-prompt)
+ * - [Guide: Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/oauth2/#triggering-a-prompt)
  */
 class MissingScopesError extends Error {
     /** @hidden */
@@ -866,7 +866,7 @@ exports.makeObjectFormula = makeObjectFormula;
  * * Normalizing the schema definition to conform to recommended syntax.
  * * Wrapping the execute formula to normalize return values to match the normalized schema.
  *
- * See [Normalization](https://docs.superhuman.com/packs/build/latest/guides/advanced/schemas/#normalization) for more information about schema normalization.
+ * See [Normalization](https://docs.superhuman.com/packs/build/latest/connectors/features/schemas/#normalization) for more information about schema normalization.
  */
 function makeSyncTable({ name, displayName, description, instructions, identityName, schema: inputSchema, formula, connectionRequirement, dynamicOptions = {}, role, indexing, }) {
     const { getSchema: getSchemaDef, entityName, defaultAddDynamicColumns } = dynamicOptions;

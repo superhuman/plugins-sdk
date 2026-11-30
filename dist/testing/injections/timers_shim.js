@@ -11,7 +11,9 @@ export function setTimeout(callback, timeout) {
 
 // can't actually set interval in ivm. this would only be executed once. maybe we should
 // just throw an error if setInterval is called.
-export function setInterval(callback, _) { new Promise(_ => callback()) }
+export function setInterval(callback, _) {
+  new Promise(_ => callback());
+}
 
 export function clearTimeout() {}
 export function clearInterval() {}

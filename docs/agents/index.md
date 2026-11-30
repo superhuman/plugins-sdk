@@ -50,7 +50,7 @@ Connectors are also built using this SDK, and each connector lives in a separate
 [quickstart]: tutorials/quickstart.md
 [builder]: https://go.superhuman.com/builder
 [triggers]: features/triggers.md
-[screen_annotations]: features/screen-annotations.md
-[mcp_tutorial]: ../tutorials/build/mcp.md
-[connectors]: ../guides/overview.md
+[screen_annotations]: features/screen-annotations/index.md
+[mcp_tutorial]: ../connectors/tutorials/build/mcp.md
+[connectors]: ../connectors/index.md
 [store_connectors]: https://superhuman.com/store/connectors

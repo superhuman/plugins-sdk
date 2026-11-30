@@ -3,7 +3,7 @@ nav: Knowledge search
 description: Search knowledge indexed by connectors and resolve contacts by name.
 ---
 
-# Searching through knowledge
+# Search through knowledge
 
 Agents can search knowledge from records their connectors have indexed. This lets them find relevant information across a connector's data without loading every record into the conversation. See the [Indexing guide][indexing] to learn how to build a connector that adds records to the knowledge layer.
 
@@ -17,4 +17,4 @@ People are often named in writing, while connectors need an email address or ano
 Those contacts are gathered from the connectors the user has installed. While indexing records into the knowledge layer, :superhuman-go: Go also indexes the people mentioned in those records. The pooled contacts are available to every agent the user has installed, including agents that don't use the connector the contact came from.
 
 
-[indexing]: ../../guides/blocks/sync-tables/indexing/index.md
+[indexing]: ../../connectors/features/sync-tables/indexing/index.md

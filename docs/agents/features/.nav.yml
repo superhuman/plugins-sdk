@@ -3,7 +3,7 @@ append_unmatched: true
 nav:
   - tools.md
   - triggers.md
-  - screen-annotations.md
+  - screen-annotations
   - knowledge.md
   - context.md
   - chat.md

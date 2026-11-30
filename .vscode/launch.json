@@ -28,8 +28,8 @@
       "sourceMaps": true,
       "protocol": "inspector",
       "env": {
-        "TS_NODE_TRANSPILE_ONLY": "1",
-      },
-    },
+        "TS_NODE_TRANSPILE_ONLY": "1"
+      }
+    }
   ]
 }

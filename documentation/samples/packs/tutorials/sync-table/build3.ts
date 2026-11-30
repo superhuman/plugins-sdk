@@ -42,7 +42,10 @@ const BookSchema = sdk.makeObjectSchema({
   displayProperty: "title",
   idProperty: "id",
   featuredProperties: [
-    "authors", "subjects", "link", "thumbnail",
+    "authors",
+    "subjects",
+    "link",
+    "thumbnail",
   ],
 });
 
@@ -69,7 +72,8 @@ connector.addSyncTable({
         topic: topic,
       });
       if (context.sync.continuation) {
-        url = context.sync.continuation!.url as string;
+        url = context.sync.continuation!
+          .url as string;
       }
       let response = await context.fetcher.fetch({
         method: "GET",
@@ -79,7 +83,8 @@ connector.addSyncTable({
       for (let row of rows) {
         row.thumbnail = row.formats["image/jpeg"];
         row.link =
-          "https://www.gutenberg.org/ebooks/" + row.id;
+          "https://www.gutenberg.org/ebooks/" +
+          row.id;
       }
       let continuation;
       if (response.body.next) {

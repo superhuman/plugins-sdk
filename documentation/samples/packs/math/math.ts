@@ -25,7 +25,8 @@ connector.addFormula({
     // Handle the error case where all the numbers are zeros.
     if (numbers.every(number => number === 0)) {
       throw new sdk.UserVisibleError(
-        "The list must contain a non-zero number.");
+        "The list must contain a non-zero number.",
+      );
     }
 
     let result = numbers[0];

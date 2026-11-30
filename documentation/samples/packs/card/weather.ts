@@ -65,18 +65,23 @@ connector.addFormula({
     let weather = data.properties.periods[0];
     // Add the unit onto the temperature.
     weather.temperature = `${weather.temperature}°${weather.temperatureUnit}`;
-    weather.link =
-      sdk.withQueryParams("https://forecast.weather.gov/MapClick.php", {
+    weather.link = sdk.withQueryParams(
+      "https://forecast.weather.gov/MapClick.php",
+      {
         lat: latitude,
         lon: longitude,
-      });
+      },
+    );
     return weather;
   },
 });
 
 // A helper function that gets the forecast URL for a given location.
-async function getForecastUrl(latitude: number, longitude: number,
-  context: sdk.ExecutionContext): Promise<string> {
+async function getForecastUrl(
+  latitude: number,
+  longitude: number,
+  context: sdk.ExecutionContext,
+): Promise<string> {
   try {
     let response = await context.fetcher.fetch({
       method: "GET",

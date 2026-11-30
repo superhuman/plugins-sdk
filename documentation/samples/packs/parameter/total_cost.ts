@@ -25,9 +25,11 @@ connector.addFormula({
   ],
   resultType: sdk.ValueType.Number,
   codaType: sdk.ValueHintType.Currency,
-  execute: async function ([prices, quantities=[], taxRates=[]], context) {
-    if ((quantities.length > 0 && quantities.length !== prices.length) ||
-        (taxRates.length > 0 && taxRates.length !== prices.length)) {
+  execute: async function ([prices, quantities = [], taxRates = []], context) {
+    if (
+      (quantities.length > 0 && quantities.length !== prices.length) ||
+      (taxRates.length > 0 && taxRates.length !== prices.length)
+    ) {
       throw new sdk.UserVisibleError("All lists must be the same length.");
     }
     let result = 0;

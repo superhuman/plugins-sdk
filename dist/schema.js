@@ -481,7 +481,7 @@ var PermissionType;
  * Multiple attribution nodes can be rendered all together, for example to have
  * attribution that contains both text and a logo image.
  *
- * @see [Structuring data with schemas - Data attribution](https://docs.superhuman.com/packs/build/latest/guides/advanced/schemas/#attribution)
+ * @see [Structuring data with schemas - Data attribution](https://docs.superhuman.com/packs/build/latest/connectors/features/schemas/#attribution)
  */
 var AttributionNodeType;
 (function (AttributionNodeType) {

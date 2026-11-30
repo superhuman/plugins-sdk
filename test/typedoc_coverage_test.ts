@@ -94,7 +94,9 @@ function messageForEntity(data: ReflectionData): string {
 }
 
 describe('TypeDoc coverage', () => {
-  it('all reachable entities are documented', () => {
+  // Generating the JSON model for the whole SDK runs past Mocha's default 20s limit.
+  it('all reachable entities are documented', function () {
+    this.timeout(120000);
     const data = getReflectionData();
     const missing = traverse(data);
     if (missing.length > 0) {

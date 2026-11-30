@@ -106,7 +106,12 @@ const ExpenseSchema = sdk.makeObjectSchema({
   displayProperty: "description",
   idProperty: "id",
   featuredProperties: [
-    "date", "cost", "notes", "currency", "repeat", "category",
+    "date",
+    "cost",
+    "notes",
+    "currency",
+    "repeat",
+    "category",
   ],
 });
 
@@ -121,7 +126,7 @@ connector.addSyncTable({
     parameters: [],
     execute: async function (args, context) {
       let [] = args;
-      let offset = context.sync.continuation?.offset as number || 0;
+      let offset = (context.sync.continuation?.offset as number) || 0;
       let limit = 20;
       let url = sdk.withQueryParams(
         "https://secure.splitwise.com/api/v3.0/get_expenses",
@@ -168,8 +173,10 @@ connector.addSyncTable({
   },
 });
 
-async function updateExpense(context: sdk.ExecutionContext,
-  update: sdk.GenericSyncUpdate) {
+async function updateExpense(
+  context: sdk.ExecutionContext,
+  update: sdk.GenericSyncUpdate,
+) {
   let expense = update.newValue;
 
   // Only include fields in the body that have been updated.

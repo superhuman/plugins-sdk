@@ -57,7 +57,7 @@ export { FetchRequest } from './api_types';
  * ```
  *
  * @see
- * - [Handling errors - User-visible errors](https://docs.superhuman.com/packs/build/latest/guides/advanced/errors/#user-visible-errors)
+ * - [Handling errors - User-visible errors](https://docs.superhuman.com/packs/build/latest/connectors/features/errors/#user-visible-errors)
  */
 export declare class UserVisibleError extends Error {
     /** @hidden */
@@ -152,7 +152,7 @@ export interface StatusCodeErrorResponse {
  * }
  * ```
  *
- * @see [Fetching remote data - Errors](https://docs.superhuman.com/packs/build/latest/guides/basics/fetcher/#errors)
+ * @see [Fetching remote data - Errors](https://docs.superhuman.com/packs/build/latest/connectors/features/fetcher/#errors)
  */
 export declare class StatusCodeError extends Error {
     /**
@@ -212,7 +212,7 @@ export declare class StatusCodeError extends Error {
  * ```
  *
  * @see
- * - [Guide: Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/oauth2/#triggering-a-prompt)
+ * - [Guide: Authenticating using OAuth](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/oauth2/#triggering-a-prompt)
  */
 export declare class MissingScopesError extends Error {
     /**
@@ -710,14 +710,14 @@ export interface SyncFormulaResult<K extends string, L extends string, SchemaT e
      *
      * This is ignored if there is also a {@link continuation} on this object.
      *
-     * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/guides/blocks/sync-tables/indexing/incremental/)
+     * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/connectors/features/sync-tables/indexing/incremental/)
      */
     completion?: SyncCompletionMetadataResult<NonNullable<ContextT['sync']['previousCompletion']>['incrementalContinuation']>;
     /**
      * The IDs of the rows that have been deleted, as discovered during an incremental sync. The IDs provided should match
      * the values in the {@link ObjectSchemaDefinition#idProperty} field of the schema.
      *
-     * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/guides/blocks/sync-tables/indexing/incremental/#deleted-records)
+     * @see [Incremental sync guide](https://docs.superhuman.com/packs/build/latest/connectors/features/sync-tables/indexing/incremental/#deleted-records)
      */
     deletedRowIds?: string[];
     /**
@@ -1594,7 +1594,7 @@ export interface DynamicSyncTableOptions<K extends string, L extends string, Par
  * * Normalizing the schema definition to conform to recommended syntax.
  * * Wrapping the execute formula to normalize return values to match the normalized schema.
  *
- * See [Normalization](https://docs.superhuman.com/packs/build/latest/guides/advanced/schemas/#normalization) for more information about schema normalization.
+ * See [Normalization](https://docs.superhuman.com/packs/build/latest/connectors/features/schemas/#normalization) for more information about schema normalization.
  */
 export declare function makeSyncTable<K extends string, L extends string, ParamDefsT extends ParamDefs, SchemaDefT extends ObjectSchemaDefinition<K, L>, SchemaT extends SchemaDefT & {
     identity?: Identity;

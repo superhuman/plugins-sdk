@@ -426,21 +426,9 @@ Skills are no longer used. Connectors should not set tools.
 
 Adds a suggested prompt that appears as a button when the agent is opened in chat.
 
-#### Example
-
-```
-connector.addSuggestedPrompt({
-  name: "TicketStatus",
-  displayName: "Check ticket status",
-  prompt: `
-    Show me the status of all open support tickets.
-  `,
-});
-```
-
 #### Deprecated
 
-No longer used, now that agents are connectors.
+Use `addSuggestedAction`.
 
 #### Parameters
 
@@ -455,6 +443,31 @@ No longer used, now that agents are connectors.
 #### Inherited from
 
 [`ConnectorDefinitionBuilder`](ConnectorDefinitionBuilder.md).[`addSuggestedPrompt`](ConnectorDefinitionBuilder.md#addsuggestedprompt)
+
+***
+
+### ~~addSuggestionProvider()~~
+
+> **addSuggestionProvider**(`provider`): `this`
+
+**`Beta`**
+
+Declares a provider of suggestions while the user writes.
+Only available to a limited set of partners.
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `provider` | [`EndpointSuggestionProvider`](../interfaces/EndpointSuggestionProvider.md) |
+
+#### Returns
+
+`this`
+
+#### Inherited from
+
+[`ConnectorDefinitionBuilder`](ConnectorDefinitionBuilder.md).[`addSuggestionProvider`](ConnectorDefinitionBuilder.md#addsuggestionprovider)
 
 ***
 

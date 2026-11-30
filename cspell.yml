@@ -64,17 +64,17 @@ ignoreRegExpList:
   # Code blocks.
   - "```(.|\n)*?```"
   # Inline code.
-  - "`.*?`"
-  - "``.*?``"
+  - '`.*?`'
+  - '``.*?``'
   # Python macros.
-  - "{%.*?%}"
+  - '{%.*?%}'
   # HTML tags.
-  - "<.*?>"
+  - '<.*?>'
   # Icon references.
-  - ":.*?:"
+  - ':.*?:'
   # Icons in page metadata.
-  - "^icon: .*?$"
+  - '^icon: .*?$'
   # Markdown attributes
-  - "{:.*?}"
+  - '{:.*?}'
   # MkDocs Macros
-  - "{{.*?}}"
+  - '{{.*?}}'

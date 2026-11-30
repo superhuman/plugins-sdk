@@ -5,32 +5,23 @@ const require = createRequire(import.meta.url);
 const {lintTypeScriptFences} = require('./documentation/remark_lint_code_plugin.js');
 
 export default {
-  "plugins": [
-    "remark-frontmatter",
+  plugins: [
+    'remark-frontmatter',
     lintTypeScriptFences,
     [
-      "remark-lint-no-undefined-references",
+      'remark-lint-no-undefined-references',
       {
-        "allow": [
-          "x",
-          "^1",
-          "^2",
-          "^3",
-          "^4",
-          "^5"
-        ]
-      }
+        allow: ['x', '^1', '^2', '^3', '^4', '^5'],
+      },
     ],
     [
-      "@julian_cataldo/remark-lint-frontmatter-schema",
+      '@julian_cataldo/remark-lint-frontmatter-schema',
       {
-        "schemas": {
-          "./documentation/schemas/frontmatter.yaml": [
-            "**/*.md"
-          ]
-        }
-      }
+        schemas: {
+          './documentation/schemas/frontmatter.yaml': ['**/*.md'],
+        },
+      },
     ],
     [remarkLintNoSmartQuotes],
-  ]
+  ],
 };

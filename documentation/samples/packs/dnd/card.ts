@@ -60,12 +60,7 @@ let SpellSchema = sdk.makeObjectSchema({
   idProperty: "index",
   featuredProperties: ["description", "level", "range"],
   // Card fields.
-  subtitleProperties: [
-    "level",
-    "range",
-    "duration",
-    "damage_type",
-  ],
+  subtitleProperties: ["level", "range", "duration", "damage_type"],
   snippetProperty: "description",
 });
 
@@ -87,10 +82,9 @@ connector.addFormula({
   schema: SpellSchema,
   execute: async function ([name], context) {
     // Search for spells that match the name provided.
-    let searchUrl = sdk.withQueryParams(
-      "https://www.dnd5eapi.co/api/spells/",
-      { name: name },
-      );
+    let searchUrl = sdk.withQueryParams("https://www.dnd5eapi.co/api/spells/", {
+      name: name,
+    });
     let response = await context.fetcher.fetch({
       method: "GET",
       url: searchUrl,
@@ -140,7 +134,6 @@ async function fetchSpells(fetcher: sdk.Fetcher, spellResults) {
   }
   return spells;
 }
-
 
 // Reformat the API response for a spell to fit the schema.
 function formatSpell(spell) {

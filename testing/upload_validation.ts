@@ -149,7 +149,7 @@ import type {StringEmbedSchema} from '../schema';
 import type {StringPackFormula} from '../api';
 import type {StringTimeSchema} from '../schema';
 import type {StringWithOptionsSchema} from '../schema';
-import type {SuggestedPrompt} from '../types';
+import type {SuggestedAction} from '../types';
 import {SuggestionProviderType} from '../types';
 import type {SyncExecutionContext} from '..';
 import type {SyncFormula} from '../api';
@@ -221,6 +221,7 @@ export const Limits = {
   BuildingBlockDescription: 1000,
   ColumnMatcherRegex: 300,
   ConditionLength: 2000,
+  FirstRunSetupLength: 4000,
   KeywordLength: 200,
   MailFilterAddressValue: 320,
   MailFilterTextValue: 998,
@@ -2683,6 +2684,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
 
   const agentSchema = zodCompleteStrictObject<AgentDefinition>({
     instructions: z.string({error: MissingInstructions}).min(1, MissingInstructions).max(Limits.PromptLength),
+    firstRunSetup: z.string().max(Limits.FirstRunSetupLength).optional(),
     tools: z
       .array(agentToolSchema)
       .optional()
@@ -2712,16 +2714,10 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
       message: 'Invalid domain. Instead of "https://www.example.com", just specify "example.com".',
     });
 
-  // suggestionColor and decorationStyle were removed from the SDK, but already-built packs may still set them.
-  // TODO(parker.landon): drop validation support for these fields after 1.22.0 release
-  const whileWritingTriggerSchema = zodCompleteStrictObject<
-    WhileWritingTriggerDefinition & {suggestionColor?: unknown; decorationStyle?: unknown}
-  >({
+  const whileWritingTriggerSchema = zodCompleteStrictObject<WhileWritingTriggerDefinition>({
     kind: z.literal(DefaultTriggerKind.WhileWriting),
     condition: z.string().min(1).max(Limits.ConditionLength),
     assistMode: z.nativeEnum(ContextualTriggerAssistMode).optional(),
-    suggestionColor: z.unknown().optional(),
-    decorationStyle: z.unknown().optional(),
     surfaces: z.array(z.nativeEnum(ContextualTriggerSurface)).optional(),
     blockedDomains: z.array(domainSchema).max(Limits.MaxBlockedDomains).optional(),
   });
@@ -2920,7 +2916,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
       .optional(),
   });
 
-  const suggestedPromptSchema = zodCompleteStrictObject<SuggestedPrompt>({
+  const suggestedPromptSchema = zodCompleteStrictObject<SuggestedAction>({
     name: z
       .string()
       .min(1)
@@ -2928,6 +2924,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
       .regex(regexParameterName, 'Suggested prompt names can only contain alphanumeric characters and underscores.'),
     displayName: z.string().min(1).max(Limits.BuildingBlockName),
     prompt: z.string().min(1).max(Limits.SuggestedPromptText),
+    contextual: z.boolean().optional(),
   });
 
   const topLevelFormulaMetadataSchema = formulaMetadataSchema.and(topLevelFormulaUiSchema);

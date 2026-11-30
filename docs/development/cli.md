@@ -69,16 +69,18 @@ You can now access the CLI in any directory by typing the command `packs`.
 
 Run `npx packs init` to initialize an empty project with the recommended settings and dependencies. To scaffold an agent instead of a connector, run `npx packs init --agent`.
 
+[View command reference][cli_init]{ .md-button }
+
 
 ## Running code locally
 
+!!! connector "Connectors only"
+
+    This section applies only to connectors. Agents can't run locally. They only run after you upload them and install them on the server, and you can talk to an installed agent with [`packs agent chat`](#chat-with-an-agent).
+
 Once published, your Pack functionality will be executed on the platform's servers after being invoked from a doc. During the development process, you can call your formulas directly from the command line, to simulate this process for rapid development. When you're nearing the end of authoring your Pack, you can upload your Pack and run it in production to verify it works as intended.
 
-Running locally lets you invoke a single formula or sync and see the value or rows it returns, but how closely that matches production varies.
-
-- **:superhuman-go: Go** - Local runs cover less. You can't emulate the agent, so there's no LLM behavior or chat experience, and indexing isn't available, so you can see a sync's rows but not how they're indexed into the knowledge layer or searched over. To check how your Pack behaves in Go, upload it and try it there.
-- **:superhuman-docs: Docs** - It closely matches production, since formulas and syncs are also run directly.
-
+Running locally lets you invoke a single formula or sync and see the value or rows it returns.
 
 ### Running formulas
 
@@ -96,6 +98,8 @@ npx packs execute src/pack.ts Hello "World"
 
 This will execute the formula and print the output to the terminal.
 
+[View command reference][cli_execute]{ .md-button }
+
 
 ### Passing parameters
 
@@ -105,7 +109,7 @@ To pass parameters to a formula when using `packs execute`, include them as sepa
 npx packs execute src/pack.ts MyFormula "one" "two" "three"
 ```
 
-!!! note "Wrap arguments in quotes"
+!!! tip "Wrap arguments in quotes"
     If your arguments have spaces or special characters in them, make sure to put them in quotation marks when specifying them on the command line.
 
 The CLI will look at your Pack definition to determine the types of your parameters and will interpret your arguments accordingly. For example, if your formula takes a string and you pass `123` as an argument on the command line, it will know to interpret that as a string. But if your formula takes a number, it will interpret `123` as a number before executing the formula.
@@ -164,6 +168,11 @@ To run a sync for a dynamic sync table, use the `--dynamicUrl` parameter to spec
 npx packs execute src/pack.ts Items --dynamicUrl=https://example.com/api/table
 ```
 
+!!! info "Sync indexing isn't emulated"
+
+    You can execute a sync table locally, but you can't emulate the indexing pipeline used by :superhuman-go: Go.
+
+
 
 #### Two-way sync
 
@@ -207,15 +216,18 @@ npx packs execute src/pack.ts Hello:autocomplete:language "Eng"
 In some cases the autocomplete function depends on the value of previous parameters. You can pass those parameter values as a JSON string in the second argument after the formula name. In this example, the parameter "greeting" depends on the value of the "language" parameter.
 
 ```sh
-npx packs execute src/pack.ts Hello:autocomplete:greeting "" '{"language": "en"}'
+npx packs execute src/pack.ts Hello:autocomplete:greeting \
+  "" '{"language": "en"}'
 ```
 
 A similar pattern is used to call a variety of metadata functions, as shown in the list below.
 
 ```sh
 # Parameter autocomplete
-npx packs execute path/to/pack.ts <formula name>:autocomplete:<paramName> [query] [params JSON]
-npx packs execute path/to/pack.ts <sync name>:autocomplete:<paramName> [query] [params JSON]
+npx packs execute path/to/pack.ts \
+  <formula name>:autocomplete:<paramName> [query] [params JSON]
+npx packs execute path/to/pack.ts \
+  <sync name>:autocomplete:<paramName> [query] [params JSON]
 
 # Dynamic sync tables
 npx packs execute path/to/pack.ts <sync name>:listDynamicUrls [parentUrl]
@@ -276,6 +288,8 @@ The utility will inspect your Pack definition to see what kind of authentication
 
 The credentials will be automatically applied to your fetch requests when you execute a Pack from the CLI or a test. For more information on using the fetcher in tests, see the [Integration tests][integration] section.
 
+[View command reference][cli_auth]{ .md-button }
+
 
 ## Uploading Packs {: #upload}
 
@@ -290,6 +304,8 @@ All of the Pack upload commands work with the Superhuman Docs API to upload your
 npx packs register
 ```
 
+[View command reference][cli_register]{ .md-button }
+
 
 ### Creating a new Pack
 
@@ -301,11 +317,14 @@ npx packs create path/to/pack.ts
 
 This will create a new empty Pack on the platform's servers. It will print out the url of the Pack Studio page in the Superhuman Docs UI, and store the newly-assigned Pack ID in a hidden file `.coda-pack.json` in the same directory as your Pack definition. (This allows you to put multiple Pack definitions in the same repo, as long as they're in different directories.) The ID in this file will be used in subsequent CLI commands for managing your Pack.
 
-This command accepts optional flags for specifying a name and description for the Pack. You can always set or update the name and description in the Pack management UI later.
+This command accepts optional flags for specifying a name and description for the Pack. You can change those later, along with the other Go listing fields, using [`packs settings update`](#settings).
 
 ```sh
-npx packs create src/pack.ts --name "My Pack" --description "My pack description."
+npx packs create src/pack.ts --name "My Pack" \
+  --description "My pack description."
 ```
+
+[View command reference][cli_create]{ .md-button }
 
 
 ### Uploading a Pack version
@@ -329,18 +348,129 @@ npx packs upload path/to/pack.ts --notes "Added the formula MyNewFormula."
 !!! info
     At this time, this command will not upload your source code, only your compiled Pack. You will not see your source code in the web editor as you would if you had used the web code editor to compose your Pack.
 
+[View command reference][cli_upload]{ .md-button }
+
 
 ### Creating a release
 
 When you've tested a Pack version and want to make that version live for users of your Pack, create a release. The Pack version that you release will become the version that is used by new installations of your Pack, and existing installations will gradually be upgraded to this version.
 
 ```sh
-npx packs release path/to/pack.ts <optional-version> --notes "<Description of the release>"
+npx packs release path/to/pack.ts <optional-version> \
+  --notes "<Description of the release>"
 ```
 
 If you don't pass a version argument, and don't explicitly set a version in your Pack definition, you will be prompted to use the latest version. The version must always be greater than that of any of your previous releases.  Each release must include notes that describe the changes, which are shown the Pack listing page.
 
 Alternatively, you can create releases from within the Pack Studio.
+
+[View command reference][cli_release]{ .md-button }
+
+
+### Updating Pack settings {: #settings}
+
+Use `packs settings` to read and update the listing fields shown in :superhuman-go: Go and the Superhuman Store. Listing fields for :superhuman-docs: Docs and the Coda Gallery are edited in Pack Studio.
+
+To see the current settings, run:
+
+```sh
+npx packs settings get path/to/pack.ts
+```
+
+[View command reference][cli_settings_get]{ .md-button }
+
+To change them, pass one or more flags to `packs settings update`. Before it applies the change, the command prints the current values and asks you to confirm. Pass `--yes` to skip that prompt.
+
+```sh
+npx packs settings update path/to/pack.ts --name "My Pack" \
+  --tagline "A short summary."
+```
+
+You can set the name, icon, images, tagline, description, where the Pack is available, support email, terms of service URL, and privacy policy URL.
+
+[View command reference][cli_settings_update]{ .md-button }
+
+
+#### Choosing which agents can use a connector {: #allowed-agents}
+
+A new connector can be used by any agent. To limit it to specific agents, set an allowlist of their Pack IDs with `--allowedAgents`. The IDs you pass replace the whole list. Pass the flag with no IDs to block every agent.
+
+```sh
+npx packs settings update path/to/connector/pack.ts --allowedAgents 1234 5678
+```
+
+To clear the allowlist and let every agent use the connector, pass `--allowAllAgents`. The same flags work on `packs create` if you want the restriction in place from the start.
+
+The confirmation prompt warns you about two of these changes. Making a public connector private deletes the knowledge it has already synced, and that can't be undone. Clearing the allowlist makes the connector public, so every agent can use it. `--yes` skips the prompt, including that warning.
+
+See [Private connectors][private_connectors] for how an allowlisted connector appears when someone installs an allowed agent.
+
+
+## Work with agents
+
+There are specific commands that work with agents only.
+
+
+### Install an agent
+
+Install the latest uploaded version of your agent into your account:
+
+```sh
+npx packs agent install pack.ts
+```
+
+The command prints the agent instance ID and a settings URL, such as `https://go.superhuman.com/builder/<agentInstanceId>`. Open that page to connect the connectors your agent uses.
+
+To install a different uploaded version, pass `--version`. After you change the agent's tools or triggers, reinstall it with `--reinstall`:
+
+```sh
+npx packs agent install pack.ts --version 3
+npx packs agent install pack.ts --reinstall
+```
+
+In non-interactive environments, such as CI, pass `--yes` to skip the confirmation prompts.
+
+[View command reference][cli_agent_install]{ .md-button }
+
+
+### Chat with an agent
+
+Send a prompt to the installed agent, and the command prints its reply:
+
+```sh
+npx packs agent chat pack.ts "What can you do?"
+```
+
+If the agent isn't installed yet, the command fails and tells you to run `packs agent install` first. The command waits up to 120 seconds for a reply. Pass `--timeout` with a number of seconds to change that.
+
+Consecutive prompts share one chat, so a follow-up can refer to earlier messages. The CLI saves the chat ID for your user in `~/.coda-agent-chats.json`, which keeps it out of your repo. A saved chat that has been idle for more than 24 hours isn't continued by default. Pass `--new` to start a fresh chat, or `--chatId` to continue a specific one:
+
+```sh
+npx packs agent chat pack.ts --new "Start over"
+npx packs agent chat pack.ts --chatId <chatId> "Pick up where we left off"
+```
+
+[View command reference][cli_agent_chat]{ .md-button }
+
+
+### View agent logs
+
+Show recent logs for the installed agent:
+
+```sh
+npx packs agent logs pack.ts
+```
+
+The logs cover your own sessions. They include each tool call the agent made, with its inputs and outputs. Add `--tail` to keep polling for new logs for up to five minutes, or `--session` to show a single session:
+
+```sh
+npx packs agent logs pack.ts --tail
+npx packs agent logs pack.ts --session <sessionId>
+```
+
+For the requests a tool call made, check the connector logs described in [Logging][logging].
+
+[View command reference][cli_agent_logs]{ .md-button }
 
 
 ## Recommended file structure
@@ -363,7 +493,9 @@ Although a lot of Pack management can be done through the CLI, there are still s
 
 - Setting the authorization credentials.
 - Setting rate limits.
-- Editing your Pack's listing page (name, icon, etc).
+- Editing the listing shown in :superhuman-docs: Docs and the Coda Gallery.
+
+Use [`packs settings`](#settings) for the listing shown in :superhuman-go: Go and the Superhuman Store.
 
 
 ## Migrating from the web editor
@@ -378,6 +510,8 @@ npx packs clone "https://docs.superhuman.com/p/123456"
 
 This will initialize the directory with the recommended settings and dependencies, download your existing Pack code into `pack.ts`, and create a `.coda-pack.json` file that links them together.
 
+[View command reference][cli_clone]{ .md-button }
+
 !!! info "Link only"
     If you've already setup your local project and just need to link it to the existing Pack use the `packs link` command instead. It will create the `.coda-pack.json` file and nothing else.
 
@@ -385,16 +519,32 @@ This will initialize the directory with the recommended settings and dependencie
     npx packs link . "https://docs.superhuman.com/p/123456"
     ```
 
-The next time you run `packs upload` your Pack will be updated to use the local code. You can always get back to the previous code you wrote in the Pack Studio by visiting the [**History** tab][versions_history].
+    [View command reference][cli_link]{ .md-button }
 
+The next time you run `packs upload` your Pack will be updated to use the local code. You can always get back to the previous code you wrote in the Pack Studio by visiting the [**History** tab][versions_history].
 
 
 [libraries]: libraries.md
 [logging]: logging.md
-[quickstart_cli]: ../tutorials/get-started/cli.md
-[sync_tables]: ../guides/blocks/sync-tables/index.md
+[quickstart_cli]: ../connectors/tutorials/get-started/cli.md
+[sync_tables]: ../connectors/features/sync-tables/index.md
 [integration]: testing.md#integration
 [isolated_vm_requirements]: https://github.com/laverdet/isolated-vm#requirements
 [testing]: testing.md#local
 [versions_history]: versions.md#history
 [github_examples]: https://github.com/coda/packs-examples
+[private_connectors]: ../agents/features/tools.md#private-connectors
+[cli_init]: ../reference/cli/index.md#init
+[cli_execute]: ../reference/cli/index.md#execute
+[cli_auth]: ../reference/cli/index.md#auth
+[cli_register]: ../reference/cli/index.md#register
+[cli_create]: ../reference/cli/index.md#create
+[cli_upload]: ../reference/cli/index.md#upload
+[cli_release]: ../reference/cli/index.md#release
+[cli_settings_get]: ../reference/cli/index.md#settings-get
+[cli_settings_update]: ../reference/cli/index.md#settings-update
+[cli_clone]: ../reference/cli/index.md#clone
+[cli_link]: ../reference/cli/index.md#link
+[cli_agent_install]: ../reference/cli/index.md#agent-install
+[cli_agent_chat]: ../reference/cli/index.md#agent-chat
+[cli_agent_logs]: ../reference/cli/index.md#agent-logs

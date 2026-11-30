@@ -13,7 +13,8 @@ connector.addFormula({
       autocomplete: async function (context, search, parameters) {
         let url = sdk.withQueryParams(
           "https://api.boardgameatlas.com/api/search",
-          { fuzzy_match: true, name: search });
+          { fuzzy_match: true, name: search },
+        );
         let response = await context.fetcher.fetch({ method: "GET", url: url });
         let results = response.body.games;
         // Generate an array of autocomplete objects, using the game's name as

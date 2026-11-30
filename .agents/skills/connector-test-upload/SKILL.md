@@ -39,4 +39,4 @@ Only run `npx plugins release` when the user explicitly asks to release. A relea
 
 Install the plugin from Go's plugin management UI, authenticate if needed, and ask a question that exercises its tools or indexed data. Inspect the plugin logs for the actual calls and returned errors. To try an unreleased upload, select the latest uploaded version in the plugin's settings if your account has access. A successful local run does not prove retrieval or routing in Go.
 
-See the [CLI guide](https://docs.superhuman.com/packs/build/latest/guides/development/cli/) and [version guide](https://docs.superhuman.com/packs/build/latest/guides/development/versions/) for current upload, release, and version selection behavior.
+See the [CLI guide](https://docs.superhuman.com/packs/build/latest/development/cli/) and [version guide](https://docs.superhuman.com/packs/build/latest/development/versions/) for current upload, release, and version selection behavior.

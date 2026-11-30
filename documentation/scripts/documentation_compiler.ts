@@ -4,6 +4,7 @@ import type {CompiledExampleSnippet} from '../types';
 import type {Example} from '../types';
 import {ExampleCategory} from '../types';
 import {ExampleComponent} from '../types';
+import type {ExampleLink} from '../types';
 import {ExampleStatus} from '../types';
 import {Examples} from './documentation_config';
 import * as Handlebars from 'handlebars';
@@ -39,14 +40,14 @@ interface ComponentLayout {
 // Publish location for each component. A new component needs an entry here.
 const ComponentLayouts: Record<ExampleComponent, ComponentLayout> = {
   [ExampleComponent.Connector]: {
-    root: 'samples',
+    root: 'connectors/examples',
     categoryDir: {
-      [ExampleCategory.Topic]: 'topic',
-      [ExampleCategory.Full]: 'full',
+      [ExampleCategory.Topic]: 'feature',
+      [ExampleCategory.Full]: 'complete',
     },
     titleSuffix: {
-      [ExampleCategory.Topic]: 'sample',
-      [ExampleCategory.Full]: 'sample',
+      [ExampleCategory.Topic]: 'example',
+      [ExampleCategory.Full]: 'sample connector',
     },
   },
   [ExampleComponent.Agent]: {
@@ -93,7 +94,10 @@ function compileVSCodeSnippets(compiledSnippets: CompiledAutocompleteSnippet[]) 
     };
     vsCodeSnippets[trigger] = vsCodeSnippet;
   }
-  fs.writeFileSync(path.join(DocumentationRoot, 'generated/pack.code-snippets'), JSON.stringify(vsCodeSnippets, null, 2));
+  fs.writeFileSync(
+    path.join(DocumentationRoot, 'generated/pack.code-snippets'),
+    JSON.stringify(vsCodeSnippets, null, 2),
+  );
 }
 
 function compileExamples() {
@@ -134,7 +138,9 @@ function compileExamples() {
     return compiledExample;
   });
 
-  fs.writeFileSync(path.join(DocumentationRoot, 'generated/examples.json'), JSON.stringify(compiledExamples, null, 2));
+  // Examples that only have links get a docs page but have no code for the editor.
+  const editorExamples = compiledExamples.filter(example => example.exampleSnippets.length > 0);
+  fs.writeFileSync(path.join(DocumentationRoot, 'generated/examples.json'), JSON.stringify(editorExamples, null, 2));
 }
 
 function getCodeFile(file: string, requireBegin = false): string {
@@ -180,7 +186,7 @@ function compileExampleSnippets(example: Example): CompiledExampleSnippet[] {
  * @param removePlaceholders Whether to replace the placeholders with the default value.
  * @returns The formatted code.
  */
-function formatCodeSnippet(code: string, removePlaceholders=false) {
+function formatCodeSnippet(code: string, removePlaceholders = false) {
   let result = code
     // Replace brackets around a placeholder with a leading dot.
     // Ex: '[$0]' => '.$0' and '[${0:foo}]' => '.${0:foo}'
@@ -204,11 +210,11 @@ function formatCodeSnippet(code: string, removePlaceholders=false) {
 }
 
 function compileExamplePage(example: Example, compiledExample: CompiledExample) {
-
   const pageFileName = getExamplePageName(example);
   const {rootDir, categoryDir} = getExamplePageLocation(example);
   const pagePath = path.join(rootDir, categoryDir);
-  const pageData = {...compiledExample};
+  // The links are only shown on the page, so they aren't part of the compiled example.
+  const pageData = {...compiledExample, exampleLinks: example.exampleLinks ?? []};
   if (pageData.learnMoreLink) {
     const learnMorePath = getReferencePath(pageData.learnMoreLink);
     if (learnMorePath) {
@@ -262,7 +268,6 @@ function isValidReferencePath(sdkReferencePath: string): boolean {
   return getReferencePath(sdkReferencePath) !== undefined;
 }
 
-
 /**
  * Un-indents text, removing the shortest common leading whitespace from each
  * line.
@@ -294,19 +299,28 @@ Handlebars.registerHelper('isTopic', (example: CompiledExample) => {
   return example.category === ExampleCategory.Topic;
 });
 
-Handlebars.registerHelper('isBeta', (example: CompiledExample|CompiledExampleSnippet ) => {
+Handlebars.registerHelper('isBeta', (example: CompiledExample | CompiledExampleSnippet) => {
   return example.status === ExampleStatus.Beta;
 });
 
-Handlebars.registerHelper('pageTitle', (example: CompiledExample) => {
+Handlebars.registerHelper('isGitHubUrl', (url: string) => {
+  try {
+    return new URL(url).hostname === 'github.com';
+  } catch {
+    // Not an absolute URL.
+    return false;
+  }
+});
+
+Handlebars.registerHelper('pageTitle', (example: CompiledExample & {exampleLinks: ExampleLink[]}) => {
   const layout = ComponentLayouts[example.component];
   let name = example.name;
   let suffix = layout.titleSuffix[example.category];
   if (example.category === ExampleCategory.Topic) {
     // Use singular version of the name.
     name = name.replace(/s$/, '');
-    if (example.exampleSnippets.length > 1) {
-      // Pluralize the suffix when there is more than one snippet.
+    if (example.exampleSnippets.length + example.exampleLinks.length > 1) {
+      // Pluralize the suffix when there is more than one example on the page.
       suffix += 's';
     }
   }

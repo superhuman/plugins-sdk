@@ -23,6 +23,7 @@ export type { ComponentVersionDefinition } from './types';
 export type { PostSetup } from './types';
 export type { PostSetupDef } from './types';
 export { PostSetupType } from './types';
+export type { SuggestedAction } from './types';
 export type { SuggestedPrompt } from './types';
 export { newPack } from './builder';
 export { newConnector } from './builder';

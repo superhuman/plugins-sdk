@@ -3,7 +3,8 @@ export const connector = sdk.newConnector();
 
 connector.addFormula({
   name: "GoodNYEGlasses",
-  description: "Determines if a date is good for New Years Eve glasses " +
+  description:
+    "Determines if a date is good for New Years Eve glasses " +
     "(the year contains two zeros).",
   parameters: [
     sdk.makeParameter({

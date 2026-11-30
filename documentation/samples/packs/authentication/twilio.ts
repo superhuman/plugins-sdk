@@ -15,7 +15,7 @@ connector.setUserAuthentication({
   },
 
   // Determines the display name of the connected account.
-  getConnectionName: async function(context) {
+  getConnectionName: async function (context) {
     let response = await context.fetcher.fetch({
       method: "GET",
       url: "https://api.twilio.com/2010-04-01/Accounts.json",

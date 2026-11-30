@@ -160,12 +160,16 @@ Skills are no longer used. Connectors should not set tools.
 
 ***
 
-### suggestedPrompts?
+### ~~suggestedPrompts?~~
 
-> `optional` **suggestedPrompts**: [`SuggestedPrompt`](SuggestedPrompt.md)[]
+> `optional` **suggestedPrompts**: `SuggestedAction`[]
 
-Static suggested prompts that appear when the agent is opened in chat. Set them with
-`addSuggestedPrompt()` on an agent. Connectors no longer use this field.
+Static suggested actions that appear when the agent is opened in chat. Set them with
+`addSuggestedAction()` on an agent or a connector.
+
+#### Deprecated
+
+Use `addSuggestedAction()` instead. The builder still serializes `suggestedPrompts`.
 
 ***
 

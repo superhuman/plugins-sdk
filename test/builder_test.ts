@@ -758,6 +758,41 @@ describe('Builder', () => {
       assert.equal((pack.formulas[0].parameters[0] as any).instructions, 'param-instructions');
     });
   });
+
+  describe('suggested actions', () => {
+    const explain = {name: 'explain', displayName: 'Explain this', prompt: 'Explain the selection', contextual: true};
+    const ticketStatus = {name: 'ticketStatus', displayName: 'Check ticket status', prompt: 'Show open tickets'};
+
+    function validate() {
+      return validatePackVersionMetadata(compilePackMetadata(pack as unknown as PackVersionDefinition), undefined);
+    }
+
+    it('keeps contextual and shares one list with addSuggestedPrompt', () => {
+      pack.addSuggestedAction(explain).addSuggestedPrompt(ticketStatus);
+      assert.deepEqual(pack.suggestedPrompts, [explain, ticketStatus]);
+      assert.notProperty(pack.suggestedPrompts[1], 'contextual');
+    });
+
+    it('round-trips contextual through compile and validation', async () => {
+      pack.setVersion('1.0.0').addSuggestedAction(explain);
+      assert.deepEqual((await validate()).suggestedPrompts, [explain]);
+    });
+
+    it('throws on a fourth action, counting prompts too', () => {
+      pack.addSuggestedPrompt(ticketStatus);
+      for (const name of ['a', 'b']) {
+        pack.addSuggestedAction({name, displayName: name, prompt: name});
+      }
+      assert.throws(() => pack.addSuggestedAction(explain), /at most 3 suggested actions/);
+      assert.lengthOf(pack.suggestedPrompts, 3);
+    });
+
+    it('does not edit the list passed to newConnector', () => {
+      const seed = [ticketStatus];
+      newPack({suggestedPrompts: seed}).addSuggestedAction(explain);
+      assert.deepEqual(seed, [ticketStatus]);
+    });
+  });
 });
 
 describe('Agent builder', () => {
@@ -1185,6 +1220,66 @@ describe('Agent builder', () => {
     });
   });
 
+  describe('suggested actions', () => {
+    const explain = {name: 'explain', displayName: 'Explain this', prompt: 'Explain the selection', contextual: true};
+    const ticketStatus = {name: 'ticketStatus', displayName: 'Check ticket status', prompt: 'Show open tickets'};
+
+    function validate() {
+      return validatePackVersionMetadata(compilePackMetadata(agent as unknown as PackVersionDefinition), undefined);
+    }
+
+    it('stores an action under suggestedPrompts and keeps contextual', () => {
+      agent.addSuggestedAction(explain).addSuggestedAction(ticketStatus);
+      assert.deepEqual(agent.suggestedPrompts, [explain, ticketStatus]);
+      assert.isTrue(agent.suggestedPrompts![0].contextual);
+      assert.notProperty(agent.suggestedPrompts![1], 'contextual');
+    });
+
+    it('round-trips contextual through compile and validation', async () => {
+      agent.setVersion('1.0.0').setInstructions('Do a thing.').addSuggestedAction(explain);
+      const result = await validate();
+      assert.deepEqual(result.suggestedPrompts, [explain]);
+    });
+
+    it('keeps addSuggestedPrompt working in the same list', () => {
+      agent.addSuggestedPrompt(ticketStatus).addSuggestedAction(explain);
+      assert.deepEqual(agent.suggestedPrompts, [ticketStatus, explain]);
+    });
+
+    it('copies the caller input rather than freezing it', () => {
+      const action = {...explain};
+      agent.addSuggestedAction(action);
+      assert.isFalse(Object.isFrozen(action));
+    });
+
+    it('throws on a fourth action, counting prompts too', () => {
+      agent.addSuggestedPrompt(ticketStatus);
+      for (const name of ['a', 'b']) {
+        agent.addSuggestedAction({name, displayName: name, prompt: name});
+      }
+      assert.throws(() => agent.addSuggestedAction(explain), /at most 3 suggested actions/);
+      assert.lengthOf(agent.suggestedPrompts!, 3);
+    });
+
+    it('rejects a duplicate name', async () => {
+      agent.setVersion('1.0.0').setInstructions('Do a thing.');
+      agent.addSuggestedAction(explain).addSuggestedAction({...ticketStatus, name: 'explain'});
+      assert.match((await testHelper.willBeRejected(validate())).message, /names must be unique/);
+    });
+
+    it('rejects a prompt over 500 characters', async () => {
+      agent.setVersion('1.0.0').setInstructions('Do a thing.');
+      agent.addSuggestedAction({...explain, prompt: 'a'.repeat(501)});
+      assert.match((await testHelper.willBeRejected(validate())).message, /expected string to have <=500 characters/);
+    });
+
+    it('rejects a non-boolean contextual', async () => {
+      agent.setVersion('1.0.0').setInstructions('Do a thing.');
+      agent.addSuggestedAction({...explain, contextual: 'yes' as any});
+      assert.match((await testHelper.willBeRejected(validate())).message, /expected boolean/);
+    });
+  });
+
   it('rejects blank routines before appending them', () => {
     const agent = newAgent();
     const trigger = {kind: DefaultTriggerKind.WhileWriting as const, condition: 'x'};
@@ -1260,7 +1355,7 @@ describe('Agent builder', () => {
     it('is not reachable at runtime either', () => {
       // Enumerated rather than hardcoded, so a method added to ConnectorDefinitionBuilder later
       // can't quietly become reachable on an agent.
-      const authorableOnAgent = ['addSuggestedPrompt'];
+      const authorableOnAgent = ['addSuggestedAction', 'addSuggestedPrompt'];
       const packOnly = Object.getOwnPropertyNames(ConnectorDefinitionBuilder.prototype).filter(
         name => name !== 'constructor' && !name.startsWith('_') && !authorableOnAgent.includes(name),
       );

@@ -1,0 +1,5 @@
+title: Sample connectors
+append_unmatched: true
+nav:
+  - '*'
+  - More on GitHub: https://github.com/superhuman/plugins-examples

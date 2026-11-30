@@ -172,12 +172,12 @@ Currently, some Pack features don't work in Superhuman Go.
 - [Two-way sync][two_way_sync] - Connectors can't edit records using two-way sync. As a workaround, add an [action formula][actions] that can update a record.
 
 
-[indexing]: ../../guides/blocks/sync-tables/indexing/index.md
-[indexing_monitoring]: ../../guides/blocks/sync-tables/indexing/index.md#testing-and-monitoring
-[vararg]: ../../guides/basics/parameters/index.md#vararg
-[two_way_sync]: ../../guides/blocks/sync-tables/two-way.md
-[actions]: ../../guides/blocks/actions.md
-[autocomplete]: ../../guides/basics/parameters/autocomplete.md
+[indexing]: ../../connectors/features/sync-tables/indexing/index.md
+[indexing_monitoring]: ../../connectors/features/sync-tables/indexing/index.md#testing-and-monitoring
+[vararg]: ../../connectors/features/parameters/index.md#vararg
+[two_way_sync]: ../../connectors/features/sync-tables/two-way.md
+[actions]: ../../connectors/features/actions.md
+[autocomplete]: ../../connectors/features/parameters/autocomplete.md
 [connection_requirement_optional]: ../../reference/sdk/core/enumerations/ConnectionRequirement.md#optional
 [weather_pack]: https://coda.io/packs/weather-1015
 [invocationsource]: ../../reference/sdk/core/enumerations/InvocationSource.md

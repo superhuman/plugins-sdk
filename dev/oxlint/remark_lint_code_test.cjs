@@ -10,21 +10,28 @@ const sdkRoot = path.resolve(__dirname, '../..');
 function lintSnippet(value, relativePath = 'docs/development/testing.md', meta) {
   const messages = [];
   const report = (message, position) => messages.push({message, position});
-  const result = lint({value, meta, position: {start: {line: 10}}}, {
-    path: path.join(sdkRoot, relativePath),
-    message: report,
-    fail: report,
-  });
+  const result = lint(
+    {value, meta, position: {start: {line: 10}}},
+    {
+      path: path.join(sdkRoot, relativePath),
+      message: report,
+      fail: report,
+    },
+  );
   return {result, messages};
 }
 
 test('requires returned promises to be awaited inside try/catch', () => {
-  const {messages} = lintSnippet('async function example() {\n  try {\n    return Promise.resolve(1);\n  } catch {\n    return 0;\n  }\n}');
+  const {messages} = lintSnippet(
+    'async function example() {\n  try {\n    return Promise.resolve(1);\n  } catch {\n    return 0;\n  }\n}',
+  );
   assert.ok(messages.some(({message}) => message.includes('typescript(return-await)')));
 });
 
 test('permits returned awaits inside try/catch but rejects them outside it', () => {
-  const allowed = lintSnippet('async function example() {\n  try {\n    return await Promise.resolve(1);\n  } catch {\n    return 0;\n  }\n}');
+  const allowed = lintSnippet(
+    'async function example() {\n  try {\n    return await Promise.resolve(1);\n  } catch {\n    return 0;\n  }\n}',
+  );
   assert.deepEqual(allowed.messages, []);
   const rejected = lintSnippet('async function example() {\n  return await Promise.resolve(1);\n}');
   assert.ok(rejected.messages.some(({message}) => message.includes('typescript(return-await)')));
@@ -39,16 +46,16 @@ test('reports typed diagnostics synchronously at Markdown positions', () => {
 });
 
 test('uses single quotes in developer examples and double quotes in samples', () => {
-  const single = 'let greeting = \'hello\';';
+  const single = "let greeting = 'hello';";
   const double = 'let greeting = "hello";';
-  const quoteErrors = (code, relativePath) => lintSnippet(code, relativePath).messages
-    .filter(({message}) => message.includes('stylistic(quotes)'));
+  const quoteErrors = (code, relativePath) =>
+    lintSnippet(code, relativePath).messages.filter(({message}) => message.includes('stylistic(quotes)'));
   for (const relativePath of ['docs/development/testing.md', 'docs/development/libraries.md']) {
     assert.deepEqual(quoteErrors(single, relativePath), []);
     assert.ok(quoteErrors(double, relativePath).length > 0);
   }
-  assert.deepEqual(quoteErrors(double, 'docs/samples/topic/parameter.md'), []);
-  assert.ok(quoteErrors(single, 'docs/samples/topic/parameter.md').length > 0);
+  assert.deepEqual(quoteErrors(double, 'docs/connectors/examples/feature/parameter.md'), []);
+  assert.ok(quoteErrors(single, 'docs/connectors/examples/feature/parameter.md').length > 0);
 });
 
 test('skips intentionally incomplete no_lint fences', () => {
@@ -61,9 +68,18 @@ test('cleans up temporary directories on success and thrown errors', () => {
   lintSnippet('let value = 1;');
   assert.deepEqual(directories(), before);
   const failure = new Error('forced failure');
-  assert.throws(() => lint({value: '', position: {start: {line: 1}}}, {
-    get path() {throw failure;},
-  }), error => error === failure);
+  assert.throws(
+    () =>
+      lint(
+        {value: '', position: {start: {line: 1}}},
+        {
+          get path() {
+            throw failure;
+          },
+        },
+      ),
+    error => error === failure,
+  );
   assert.deepEqual(directories(), before);
 });
 
@@ -76,23 +92,27 @@ test('lints every queued fence in one temporary directory', () => {
     directoriesCreated += 1;
     return original.apply(fs, args);
   };
-  const sample = fakeFile('docs/samples/topic/parameter.md');
+  const sample = fakeFile('docs/connectors/examples/feature/parameter.md');
   const source = fakeFile('docs/development/testing.md');
   try {
-    lintTypeScriptFences()({
-      type: 'root',
-      children: [
-        {type: 'code', lang: 'ts', meta: 'no_lint', value: 'let value = ;', position: {start: {line: 1}}},
-        {type: 'code', lang: 'js', value: 'let =', position: {start: {line: 2}}},
-        {type: 'code', lang: 'ts', value: 'Promise.resolve(1);', position: {start: {line: 3}}},
-      ],
-    }, sample);
-    lintTypeScriptFences()({
-      type: 'root',
-      children: [
-        {type: 'code', lang: 'ts', value: 'let greeting = "hello";', position: {start: {line: 4}}},
-      ],
-    }, source);
+    lintTypeScriptFences()(
+      {
+        type: 'root',
+        children: [
+          {type: 'code', lang: 'ts', meta: 'no_lint', value: 'let value = ;', position: {start: {line: 1}}},
+          {type: 'code', lang: 'js', value: 'let =', position: {start: {line: 2}}},
+          {type: 'code', lang: 'ts', value: 'Promise.resolve(1);', position: {start: {line: 3}}},
+        ],
+      },
+      sample,
+    );
+    lintTypeScriptFences()(
+      {
+        type: 'root',
+        children: [{type: 'code', lang: 'ts', value: 'let greeting = "hello";', position: {start: {line: 4}}}],
+      },
+      source,
+    );
     sample.message('from a later plugin', {line: 1, column: 1});
     assert.equal(directoriesCreated, 0);
     const sampleMessages = [...sample.messages];

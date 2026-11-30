@@ -25,7 +25,7 @@ if (!url.startsWith("https://")) {
 
 ## See
 
-- [Handling errors - User-visible errors]({{ config.site_url }}guides/advanced/errors/#user-visible-errors)
+- [Handling errors - User-visible errors]({{ config.site_url }}connectors/features/errors/#user-visible-errors)
 
 ## Extends
 

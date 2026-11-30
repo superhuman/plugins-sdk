@@ -22,8 +22,8 @@ connector.setUserAuthentication({
 
 ## See
 
- - [Authenticating with other services - Simple tokens]({{ config.site_url }}guides/basics/authentication/#simple-tokens)
- - [Authentication samples - Authorization header]({{ config.site_url }}samples/topic/authentication/#authorization-header)
+ - [Authenticating with other services - Simple tokens]({{ config.site_url }}connectors/features/authentication/#simple-tokens)
+ - [Authentication examples - Authorization header]({{ config.site_url }}connectors/examples/feature/authentication/#authorization-header)
 
 ## Extends
 

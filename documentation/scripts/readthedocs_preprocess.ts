@@ -11,20 +11,20 @@ const FilePath = 'mkdocs.yml';
 
 const EnvScalarYamlType = new yaml.Type('!ENV', {
   kind: 'scalar',
-  resolve (data: string) {
+  resolve(data: string) {
     return data !== null;
   },
-  construct (data: string): string | undefined {
+  construct(data: string): string | undefined {
     return process.env[data];
   },
 });
 
 const EnvSequenceYamlType = new yaml.Type('!ENV', {
   kind: 'sequence',
-  resolve (data: string[]) {
+  resolve(data: string[]) {
     return data !== null && data.length > 0;
   },
-  construct (data: string[]): string | number | boolean | undefined {
+  construct(data: string[]): string | number | boolean | undefined {
     let fallback;
     if (data.length > 1) {
       fallback = data.pop();
@@ -51,21 +51,21 @@ class CustomTag {
   }
 }
 
-const UnknownYamlTypes = [ 'scalar', 'sequence', 'mapping' ].map(kind => {
+const UnknownYamlTypes = ['scalar', 'sequence', 'mapping'].map(kind => {
   // Matched any unknown tag.
   return new yaml.Type('tag:', {
     kind: kind as 'scalar' | 'sequence' | 'mapping',
     multi: true,
-    representName (object: CustomTag) {
+    representName(object: CustomTag) {
       return object.type;
     },
-    represent (object: CustomTag) {
+    represent(object: CustomTag) {
       return object.data ?? '';
     },
     instanceOf: CustomTag,
-    construct (data: any, type) {
+    construct(data: any, type) {
       return new CustomTag(type as string, data);
-    }
+    },
   });
 });
 
@@ -99,11 +99,7 @@ function setSiteUrl() {
  * @see {@link https://github.com/readthedocs/readthedocs.org/issues/8529#issuecomment-929063527}
  */
 function replaceEnvVars() {
-  const schema = yaml.DEFAULT_SCHEMA.extend([
-    EnvScalarYamlType,
-    EnvSequenceYamlType,
-    ...UnknownYamlTypes
-  ]);
+  const schema = yaml.DEFAULT_SCHEMA.extend([EnvScalarYamlType, EnvSequenceYamlType, ...UnknownYamlTypes]);
 
   let content = fs.readFileSync(FilePath, 'utf8');
   // When the YAML is loaded, the environment variables are substituted in.

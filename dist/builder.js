@@ -63,6 +63,13 @@ function newAgent() {
     return new AgentDefinitionBuilder();
 }
 exports.newAgent = newAgent;
+const MaxSuggestedActions = 3;
+function appendSuggestedAction(existing, action) {
+    if (existing.length >= MaxSuggestedActions) {
+        throw new Error(`An agent or connector can have at most ${MaxSuggestedActions} suggested actions.`);
+    }
+    return [...existing, action];
+}
 /**
  * Fields and methods shared by {@link ConnectorDefinitionBuilder} and {@link AgentDefinitionBuilder}.
  *
@@ -250,7 +257,8 @@ class ConnectorDefinitionBuilder extends BaseDefinitionBuilder {
     }
     /**
      * Declares a provider of suggestions while the user writes.
-     * @hidden Experimental early access for internal users and approved external developers; the shape may change.
+     * Only available to a limited set of partners.
+     * @beta
      */
     addSuggestionProvider(provider) {
         var _a;
@@ -345,24 +353,33 @@ class ConnectorDefinitionBuilder extends BaseDefinitionBuilder {
         return this;
     }
     /**
-     * Adds a suggested prompt that appears as a button when the agent is opened in chat.
+     * Adds a suggested action: a starter prompt that shows as a button when someone opens this connector in chat.
+     * A connector can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
+     * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
      *
      * @example
      * ```
-     * connector.addSuggestedPrompt({
-     *   name: "TicketStatus",
-     *   displayName: "Check ticket status",
-     *   prompt: `
-     *     Show me the status of all open support tickets.
-     *   `,
+     * connector.addSuggestedAction({
+     *   name: "ExplainText",
+     *   displayName: "Explain this",
+     *   prompt: "Explain the highlighted text in plain language",
+     *   contextual: true,
      * });
      * ```
      *
-     * @deprecated No longer used, now that agents are connectors.
+     * @hidden In early access, live in production but the shape may change.
+     */
+    addSuggestedAction(action) {
+        this.suggestedPrompts = appendSuggestedAction(this.suggestedPrompts, action);
+        return this;
+    }
+    /**
+     * Adds a suggested prompt that appears as a button when the agent is opened in chat.
+     *
+     * @deprecated Use `addSuggestedAction`.
      */
     addSuggestedPrompt(prompt) {
-        this.suggestedPrompts.push(prompt);
-        return this;
+        return this.addSuggestedAction(prompt);
     }
     _wrapAuthenticationFunctions(authentication) {
         const { getConnectionName: getConnectionNameDef, getConnectionUserId: getConnectionUserIdDef, postSetup: postSetupDef, ...rest } = authentication;
@@ -644,22 +661,35 @@ class AgentDefinitionBuilder extends BaseDefinitionBuilder {
         return this;
     }
     /**
-     * Adds a starter prompt that shows as a button when someone opens this agent in chat. An agent can have up to 3.
+     * Adds a suggested action: a starter prompt that shows as a button when someone opens this agent in chat.
+     * An agent can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
+     * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
      *
      * @example
      * ```
-     * agent.addSuggestedPrompt({
-     *   name: 'ticketStatus',
-     *   displayName: 'Check ticket status',
-     *   prompt: 'Show me the status of all open support tickets',
+     * agent.addSuggestedAction({
+     *   name: 'explainText',
+     *   displayName: 'Explain this',
+     *   prompt: 'Explain the highlighted text in plain language',
+     *   contextual: true,
      * });
      * ```
+     *
+     * @hidden In early access, live in production but the shape may change.
      */
-    addSuggestedPrompt(prompt) {
+    addSuggestedAction(action) {
         var _a;
         const state = stateOf(this);
-        state.suggestedPrompts = frozenCopy([...((_a = state.suggestedPrompts) !== null && _a !== void 0 ? _a : []), prompt]);
+        state.suggestedPrompts = frozenCopy(appendSuggestedAction((_a = state.suggestedPrompts) !== null && _a !== void 0 ? _a : [], action));
         return this;
+    }
+    /**
+     * Adds a starter prompt that shows as a button when someone opens this agent in chat. An agent can have up to 3.
+     *
+     * @deprecated Use `addSuggestedAction`.
+     */
+    addSuggestedPrompt(prompt) {
+        return this.addSuggestedAction(prompt);
     }
 }
 exports.AgentDefinitionBuilder = AgentDefinitionBuilder;

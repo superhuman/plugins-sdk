@@ -48,5 +48,5 @@ The Pack CLI uses the `esbuild` library to compile your local code, and [this er
 [support]: index.md
 [support_approval]: index.md#approvals
 [isolated_vm_requirements]: https://github.com/laverdet/isolated-vm#requirements
-[actions_create]: ../guides/blocks/actions.md#creating-actions
+[actions_create]: ../connectors/features/actions.md#creating-actions
 [esbuild_error]: https://github.com/evanw/esbuild/issues/2183

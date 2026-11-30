@@ -27,8 +27,8 @@ var PackCategory;
 /**
  * Authentication types supported by Connectors.
  *
- * @see [Authenticating with other services](https://docs.superhuman.com/packs/build/latest/guides/basics/authentication/)
- * @see [Authentication samples](https://docs.superhuman.com/packs/build/latest/samples/topic/authentication/)
+ * @see [Authenticating with other services](https://docs.superhuman.com/packs/build/latest/connectors/features/authentication/)
+ * @see [Authentication examples](https://docs.superhuman.com/packs/build/latest/connectors/examples/feature/authentication/)
  */
 var AuthenticationType;
 (function (AuthenticationType) {
@@ -565,7 +565,8 @@ var HttpStatusCode;
 })(HttpStatusCode || (exports.HttpStatusCode = HttpStatusCode = {}));
 /**
  * The implementation used to produce suggestions.
- * @hidden Experimental early access; the shape may change.
+ * Only available to a limited set of partners.
+ * @beta
  */
 var SuggestionProviderType;
 (function (SuggestionProviderType) {

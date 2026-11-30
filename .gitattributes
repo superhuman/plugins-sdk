@@ -1,5 +1,6 @@
 dist/** linguist-generated
 docs/reference/sdk/** linguist-generated
 docs/reference/cli/** linguist-generated
-docs/samples/*/** linguist-generated
+docs/agents/examples/*/** linguist-generated
+docs/connectors/examples/*/** linguist-generated
 documentation/generated/** linguist-generated

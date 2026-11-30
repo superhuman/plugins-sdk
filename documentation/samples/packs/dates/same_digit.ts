@@ -3,7 +3,8 @@ export const connector = sdk.newConnector();
 
 connector.addFormula({
   name: "SameDigit",
-  description: "Determines if a date and time only contain a single digit." +
+  description:
+    "Determines if a date and time only contain a single digit." +
     "For example, 1/1/11 1:11.",
   parameters: [
     sdk.makeParameter({

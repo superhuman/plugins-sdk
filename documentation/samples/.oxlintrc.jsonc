@@ -1,3 +1,12 @@
 {
-  "extends": ["../../.oxlintrc.samples.jsonc"]
+  "extends": ["../../.oxlintrc.samples.jsonc"],
+  "overrides": [
+    {
+      // These snippets sit in a narrow column on the sync table tutorial.
+      "files": ["packs/tutorials/sync-table/build2.ts", "packs/tutorials/sync-table/build3.ts"],
+      "rules": {
+        "stylistic/max-len": ["error", {"code": 54}],
+      },
+    },
+  ],
 }

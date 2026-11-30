@@ -20,7 +20,7 @@ The majority of the SDK is in the [Core module][module_core], which contains all
 
 The [Testing module][module_testing] contains utilities that aid in writing unit tests and integration tests for Packs, and are only available when developing locally using the CLI. Learn more about how to utilize these functions in the [Testing guide][testing].
 
-[guides]: {{ config.site_url }}guides/overview.md
+[guides]: {{ config.site_url }}connectors/
 [module_core]: {{ config.site_url }}reference/sdk/core/
 [module_testing]: {{ config.site_url }}reference/sdk/testing/
 [testing]: {{ config.site_url }}development/testing.md#local

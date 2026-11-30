@@ -138,7 +138,7 @@ Now let's add some code to the Pack. If you're using the CLI replace the content
     ```
 
 
-## :material-cloud-upload: Upload & install
+## :material-cloud-upload: Upload and install
 
 The code needs to be uploaded to Superhuman's servers and then the agent can be installed.
 
@@ -228,5 +228,5 @@ Now that you have an agent running, here are some more resources you can explore
 [ups]: https://superhuman.com/store/connectors/ups-1071
 [dlp]: https://support.grammarly.com/hc/en-us/articles/27458670736525-Enable-Data-Loss-Prevention-DLP
 [triggers]: ../features/triggers.md
-[screen_annotations]: ../features/screen-annotations.md
+[screen_annotations]: ../features/screen-annotations/index.md
 [examples]: ../examples/index.md

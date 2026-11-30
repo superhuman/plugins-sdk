@@ -152,7 +152,7 @@ connector.addSyncTable({
     description: "Syncs the data.",
     parameters: [],
     execute: async function (args, context) {
-      let offset = context.sync.continuation?.offset as number ?? 0;
+      let offset = (context.sync.continuation?.offset as number) ?? 0;
 
       // Get the current year in New York.
       let year = new Intl.DateTimeFormat("en-US", {
@@ -263,7 +263,7 @@ connector.addSyncTable({
     ],
     execute: async function (args, context) {
       let [lawId] = args;
-      let start = context.sync.continuation?.start as number ?? 0;
+      let start = (context.sync.continuation?.start as number) ?? 0;
 
       // Fetch the document tree related to a law.
       let response = await context.fetcher.fetch({
@@ -289,8 +289,9 @@ connector.addSyncTable({
         return {
           id: documentId,
           title: getFormattedTitle(document),
-          path: document.parents?.map(
-            parent => getFormattedTitle(parent)).join(" >"),
+          path: document.parents
+            ?.map(parent => getFormattedTitle(parent))
+            .join(" >"),
           law: {
             lawId: lawId,
             name: document.lawName,
@@ -306,13 +307,15 @@ connector.addSyncTable({
 
       // Copy the PDFs to temporary blob storage, which is required for them to
       // be indexed.
-      await Promise.all(rows.map(async row => {
-        let tempUrl = await context.temporaryBlobStorage.storeUrl(row.pdf, {
-          downloadFilename: `${row.id}.pdf`,
-        });
-        // Replace the API-provided URL with the new temp URL.
-        row.pdf = tempUrl;
-      }));
+      await Promise.all(
+        rows.map(async row => {
+          let tempUrl = await context.temporaryBlobStorage.storeUrl(row.pdf, {
+            downloadFilename: `${row.id}.pdf`,
+          });
+          // Replace the API-provided URL with the new temp URL.
+          row.pdf = tempUrl;
+        }),
+      );
 
       // If there are more documents to process for this law, make a
       // continuation with the next start index.

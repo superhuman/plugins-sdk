@@ -15,7 +15,7 @@ No need to start from scratch, we've got code examples and sample agents for you
 
 <section class="box-row" markdown>
 
-{% for child in section.children %}
+{% for child in section.children|selectattr("is_page") %}
 
 <div class="box-item" markdown>
 {# Read the child page's source, but don't output anything. This is required to populate the child page's title and metadata. #}

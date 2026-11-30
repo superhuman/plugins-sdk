@@ -14,7 +14,7 @@ connector.setUserAuthentication({
   endpointDomain: "okta.com",
 
   // Determines the display name of the connected account.
-  getConnectionName: async function(context) {
+  getConnectionName: async function (context) {
     // Retrieve the endpoint that the user set.
     let endpoint = context.endpoint;
     let url = endpoint + "/api/v1/org";

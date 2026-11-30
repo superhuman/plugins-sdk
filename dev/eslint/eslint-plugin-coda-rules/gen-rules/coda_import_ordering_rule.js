@@ -1,7 +1,7 @@
 'use strict';
 Object.defineProperty(exports, '__esModule', {value: true});
 var MessageIds;
-(function(MessageIds) {
+(function (MessageIds) {
   MessageIds['NonCompliantOrdering'] = 'NonCompliantOrdering';
 })((MessageIds = exports.MessageIds || (exports.MessageIds = {})));
 exports.rule = {
@@ -53,7 +53,7 @@ exports.rule = {
       return sortKey;
     }
     let State;
-    (function(State) {
+    (function (State) {
       State[(State['Start'] = 0)] = 'Start';
       State[(State['ProcessingImports'] = 1)] = 'ProcessingImports';
       State[(State['TraversingImport'] = 2)] = 'TraversingImport';
