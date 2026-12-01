@@ -457,7 +457,8 @@ export declare class PackDefinitionBuilder extends ConnectorDefinitionBuilder {
  */
 export declare class AgentDefinitionBuilder extends BaseDefinitionBuilder {
     /**
-     * See {@link ComponentVersionDefinition.agent}. Set via {@link setInstructions} and {@link setTools}.
+     * See {@link ComponentVersionDefinition.agent}. Set via {@link setInstructions}, {@link setSetupInstructions}, and
+     * {@link setTools}.
      */
     readonly agent: DeepReadonly<Partial<AgentDefinition>>;
     /**
@@ -499,6 +500,16 @@ export declare class AgentDefinitionBuilder extends BaseDefinitionBuilder {
      * ```
      */
     setInstructions(instructions: string): this;
+    /**
+     * Sets optional setup instructions for what this agent should do or ask when a user sets it up after install.
+     * Up to 4,000 characters.
+     *
+     * @example
+     * ```
+     * agent.setSetupInstructions('Ask which channel to post to and confirm their timezone.');
+     * ```
+     */
+    setSetupInstructions(instructions: string): this;
     /**
      * Choose which products and sources your agent can use, such as Docs, Mail, web search, or connectors.
      * Go's built-in platform features are available automatically, so you don't need to add them here.

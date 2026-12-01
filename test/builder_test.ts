@@ -917,6 +917,39 @@ describe('Agent builder', () => {
     assert.deepEqual(agent.agent, {tools: [], instructions: 'Second.'});
   });
 
+  describe('setSetupInstructions', () => {
+    it('omits firstRunSetup when not set', () => {
+      agent.setInstructions('You help a team run async standups.').setVersion('1.0.0');
+      assert.isFalse('firstRunSetup' in agent.agent);
+      const metadata = compilePackMetadata(agent as unknown as PackVersionDefinition);
+      assert.isFalse('firstRunSetup' in metadata.agent!);
+    });
+
+    it('chains, keeps the last value set, and accepts an empty string', () => {
+      assert.strictEqual(agent.setSetupInstructions('First.'), agent);
+      agent.setSetupInstructions('Second.');
+      assert.deepEqual(agent.agent, {tools: [], firstRunSetup: 'Second.'});
+      agent.setSetupInstructions('');
+      assert.deepEqual(agent.agent, {tools: [], firstRunSetup: ''});
+    });
+
+    it('survives compilePackMetadata, JSON round-trip, and metadata validation', async () => {
+      agent
+        .setVersion('1.0.0')
+        .setInstructions('You help a team run async standups.')
+        .setSetupInstructions('Ask which channel to post to.');
+      const metadata = JSON.parse(
+        JSON.stringify(compilePackMetadata(agent as unknown as PackVersionDefinition)),
+      ) as PackVersionMetadata;
+      const validated = await validatePackVersionMetadata(metadata, undefined);
+      assert.equal(validated.agent?.firstRunSetup, 'Ask which channel to post to.');
+    });
+
+    it('is absent on newPack()', () => {
+      assert.notProperty(newPack(), 'setSetupInstructions');
+    });
+  });
+
   it('survives compilePackMetadata rather than being stripped', () => {
     agent.setInstructions('You help a team run async standups.').setVersion('1.0.0');
     const metadata = compilePackMetadata(agent as unknown as PackVersionDefinition);
@@ -1299,10 +1332,16 @@ describe('Agent builder', () => {
       function checkedByTscOnly(builder: AgentDefinitionBuilder) {
         // @ts-expect-error only newAgent() can stamp an agent
         newPack({agent: {instructions: 'x'}});
+        // @ts-expect-error only newAgent() can stamp firstRunSetup
+        newPack({agent: {firstRunSetup: 'x'}});
         // @ts-expect-error nor can the builder be constructed with one
         new PackDefinitionBuilder({agent: {instructions: 'x'}});
         // @ts-expect-error the browser-facing metadata must not carry the instructions
         (undefined as unknown as ExternalPackVersionMetadata).agent!.instructions;
+        // @ts-expect-error the browser-facing metadata must not carry firstRunSetup
+        (undefined as unknown as ExternalPackVersionMetadata).agent!.firstRunSetup;
+        // @ts-expect-error setup instructions are not authorable on a connector builder
+        newPack().setSetupInstructions('x');
         // @ts-expect-error connector building blocks are not authorable on an agent
         builder.addFormula({});
         // @ts-expect-error nor are their fields
@@ -1330,6 +1369,8 @@ describe('Agent builder', () => {
         builder.defaultRoutines![0].instructions = 'Changed';
         // @ts-expect-error the agent is reachable only through its setters
         builder.agent.instructions = 'x';
+        // @ts-expect-error firstRunSetup is reachable only through its setter
+        builder.agent.firstRunSetup = 'x';
         // @ts-expect-error as is its tool list
         builder.agent.tools = [];
         // @ts-expect-error which cannot be mutated in place either
@@ -1385,6 +1426,7 @@ describe('Agent builder', () => {
       const loose = agent as any;
       assert.throws(() => (loose.agent = {tools: []}), TypeError);
       assert.throws(() => (loose.agent.instructions = 'x'), TypeError);
+      assert.throws(() => (loose.agent.firstRunSetup = 'x'), TypeError);
       assert.throws(() => loose.agent.tools.push({type: ToolType.CodaDocsAndTables}), TypeError);
       assert.throws(() => loose.agent.tools[0].formulas.push({formulaName: 'Other'}), TypeError);
       assert.throws(() => loose.agent.tools[0].mcpTools.push({toolName: 'other'}), TypeError);

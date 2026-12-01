@@ -12,6 +12,15 @@ The only required call. A plain string — the agent's system instructions.
 agent.setInstructions("You help a team run async standups. Keep replies short.");
 ```
 
+## `setSetupInstructions(instructions: string)`
+
+Optional setup instructions for what the agent should do or ask when a user sets it up after
+install (up to 4,000 characters). Omit when no setup onboarding is needed.
+
+```typescript
+agent.setSetupInstructions("Ask which channel to post updates to and confirm the team's timezone.");
+```
+
 ## `setTools({docs, mail, webSearch, connectors})`
 
 Anything left out is off — this call replaces the tool set each time, it doesn't merge with a prior
