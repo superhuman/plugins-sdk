@@ -4,6 +4,10 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+### Added
+
+- Agents can call `setSetupInstructions()` to tell the agent what to do or ask when a user sets it up after install, up to 4,000 characters. Omit it when the agent needs no setup onboarding.
+
 ## [1.23.0] - 2026-11-30
 
 ### Added
