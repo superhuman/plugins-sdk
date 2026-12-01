@@ -38,7 +38,8 @@ Creates an agent builder. Use [newAgent](../functions/newAgent.md) instead of ca
 
 > `readonly` **agent**: `object`
 
-See [ComponentVersionDefinition.agent](../interfaces/ComponentVersionDefinition.md#agent). Set via [setInstructions](#setinstructions) and [setTools](#settools).
+See [ComponentVersionDefinition.agent](../interfaces/ComponentVersionDefinition.md#agent). Set via [setInstructions](#setinstructions), [setSetupInstructions](#setsetupinstructions), and
+[setTools](#settools).
 
 #### firstRunSetup?
 
@@ -158,6 +159,31 @@ Sets this agent's instructions.
 
 ```
 agent.setInstructions('You help a team run async standups. Keep replies short.');
+```
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `instructions` | `string` |
+
+#### Returns
+
+`this`
+
+***
+
+### setSetupInstructions()
+
+> **setSetupInstructions**(`instructions`): `this`
+
+Sets optional setup instructions for what this agent should do or ask when a user sets it up after install.
+Up to 4,000 characters.
+
+#### Example
+
+```
+agent.setSetupInstructions('Ask which channel to post to and confirm their timezone.');
 ```
 
 #### Parameters

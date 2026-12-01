@@ -618,6 +618,20 @@ class AgentDefinitionBuilder extends BaseDefinitionBuilder {
         return this;
     }
     /**
+     * Sets optional setup instructions for what this agent should do or ask when a user sets it up after install.
+     * Up to 4,000 characters.
+     *
+     * @example
+     * ```
+     * agent.setSetupInstructions('Ask which channel to post to and confirm their timezone.');
+     * ```
+     */
+    setSetupInstructions(instructions) {
+        const state = stateOf(this);
+        state.agent = frozenCopy({ ...state.agent, firstRunSetup: instructions });
+        return this;
+    }
+    /**
      * Choose which products and sources your agent can use, such as Docs, Mail, web search, or connectors.
      * Go's built-in platform features are available automatically, so you don't need to add them here.
      *
