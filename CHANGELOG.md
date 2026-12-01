@@ -4,6 +4,8 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-11-30
+
 ### Added
 
 - Connectors can call `addSuggestedAction()`, which takes the same fields as an agent and an optional `contextual` flag for an action that needs on-screen content. This is early access. An agent or connector can have at most three suggested actions, and a fourth call throws.
@@ -1269,7 +1271,8 @@ await myHelper(context);
 
 - Beginning of alpha versioning.
 
-[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.22.0...HEAD
+[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.23.0...HEAD
+[1.23.0]: https://github.com/superhuman/plugins-sdk/compare/v1.22.0...v1.23.0
 [1.22.0]: https://github.com/superhuman/plugins-sdk/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/superhuman/plugins-sdk/compare/v1.20.0...v1.21.0
 [1.20.0]: https://github.com/superhuman/plugins-sdk/compare/v1.19.0...v1.20.0
