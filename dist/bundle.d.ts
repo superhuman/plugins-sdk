@@ -6422,6 +6422,8 @@ export interface AgentDefinition {
 	/**
 	 * Optional instructions for what the agent should do or ask on a user's first run after install.
 	 * Up to 4,000 characters.
+	 *
+	 * @hidden In early access; not yet publicly available.
 	 */
 	firstRunSetup?: string;
 	/**
@@ -7553,8 +7555,7 @@ export declare class PackDefinitionBuilder extends ConnectorDefinitionBuilder {
  */
 export declare class AgentDefinitionBuilder extends BaseDefinitionBuilder {
 	/**
-	 * See {@link ComponentVersionDefinition.agent}. Set via {@link setInstructions}, {@link setSetupInstructions}, and
-	 * {@link setTools}.
+	 * See {@link ComponentVersionDefinition.agent}. Set via {@link setInstructions} and {@link setTools}.
 	 */
 	readonly agent: DeepReadonly<Partial<AgentDefinition>>;
 	/**
@@ -7604,6 +7605,8 @@ export declare class AgentDefinitionBuilder extends BaseDefinitionBuilder {
 	 * ```
 	 * agent.setSetupInstructions('Ask which channel to post to and confirm their timezone.');
 	 * ```
+	 *
+	 * @hidden In early access; not yet publicly available.
 	 */
 	setSetupInstructions(instructions: string): this;
 	/**

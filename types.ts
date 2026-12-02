@@ -1919,6 +1919,8 @@ export interface AgentDefinition {
   /**
    * Optional instructions for what the agent should do or ask on a user's first run after install.
    * Up to 4,000 characters.
+   *
+   * @hidden In early access; not yet publicly available.
    */
   firstRunSetup?: string;
   /**
