@@ -625,6 +625,8 @@ class AgentDefinitionBuilder extends BaseDefinitionBuilder {
      * ```
      * agent.setSetupInstructions('Ask which channel to post to and confirm their timezone.');
      * ```
+     *
+     * @hidden In early access; not yet publicly available.
      */
     setSetupInstructions(instructions) {
         const state = stateOf(this);

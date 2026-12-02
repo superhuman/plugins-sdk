@@ -753,8 +753,7 @@ function stateOf(builder: AgentDefinitionBuilder): AgentBuilderState {
  */
 export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
   /**
-   * See {@link ComponentVersionDefinition.agent}. Set via {@link setInstructions}, {@link setSetupInstructions}, and
-   * {@link setTools}.
+   * See {@link ComponentVersionDefinition.agent}. Set via {@link setInstructions} and {@link setTools}.
    */
   declare readonly agent: DeepReadonly<Partial<AgentDefinition>>;
   /**
@@ -836,6 +835,8 @@ export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
    * ```
    * agent.setSetupInstructions('Ask which channel to post to and confirm their timezone.');
    * ```
+   *
+   * @hidden In early access; not yet publicly available.
    */
   setSetupInstructions(instructions: string): this {
     const state = stateOf(this);
