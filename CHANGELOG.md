@@ -4,6 +4,10 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+### Changed
+
+- Various dependency bumps.
+
 ## [1.23.0] - 2026-11-30
 
 ### Added
