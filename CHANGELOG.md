@@ -4,6 +4,8 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+## [1.23.1] - 2026-12-02
+
 ### Changed
 
 - Various dependency bumps.
@@ -1275,7 +1277,8 @@ await myHelper(context);
 
 - Beginning of alpha versioning.
 
-[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.23.0...HEAD
+[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.23.1...HEAD
+[1.23.1]: https://github.com/superhuman/plugins-sdk/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/superhuman/plugins-sdk/compare/v1.22.0...v1.23.0
 [1.22.0]: https://github.com/superhuman/plugins-sdk/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/superhuman/plugins-sdk/compare/v1.20.0...v1.21.0
