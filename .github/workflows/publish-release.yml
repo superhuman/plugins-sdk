@@ -62,7 +62,7 @@ jobs:
           cache: 'false'
           frozen-lockfile: 'true'
       - uses: ./.github/actions/setup_python
-      - run: make test lint autoformat-all-no-fix validate-samples validate-no-changes
+      - run: make compile test lint autoformat-all-no-fix validate-samples validate-no-changes
   publish:
     needs: [inspect, validate]
     if: >-
@@ -89,6 +89,8 @@ jobs:
           node-version: '22.22.3'
           package-manager-cache: false
       - run: npm install --global npm@11.15.0
+      - name: Compile
+        run: make compile
       - name: Stage npm package and create GitHub draft
         run: |
           if [[ "$RELEASE_SKIP_NPM" != true ]]; then
