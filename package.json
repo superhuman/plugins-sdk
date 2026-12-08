@@ -12,7 +12,8 @@
     "packs": "dist/cli/index.js",
     "plugins": "dist/cli/index.js",
     "coda": "dist/cli/index.js",
-    "superhuman": "dist/cli/index.js"
+    "superhuman": "dist/cli/index.js",
+    "shp": "dist/cli/index.js"
   },
   "typings": "dist/index.d.ts",
   "repository": {

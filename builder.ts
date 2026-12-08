@@ -71,7 +71,7 @@ export function newConnector(
 }
 
 /**
- * Creates a new skeleton pack definition that can be added to.
+ * Creates a new skeleton plugin definition that can be added to.
  *
  * @deprecated Use {@link newConnector}.
  *
@@ -600,7 +600,7 @@ export class ConnectorDefinitionBuilder extends BaseDefinitionBuilder implements
   }
 
   /**
-   * Sets this connector to use authentication provided by you as the maker of this connector.
+   * Sets this connector to use authentication provided by you as the developer of this connector.
    *
    * You will need to register credentials to use with this connector. When users use the
    * connector, their requests will be authenticated with those system credentials, they need
@@ -763,7 +763,7 @@ export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
   declare readonly suggestedPrompts?: DeepReadonly<SuggestedAction[]>;
   /**
    * See {@link ComponentVersionDefinition.defaultRoutines}. Set via {@link addDefaultRoutine}.
-   * Mail triggers here name their event `mailEventType`, as in an uploaded pack.
+   * Mail triggers here name their event `mailEventType`, as in an uploaded plugin.
    */
   declare readonly defaultRoutines?: DeepReadonly<AgentRoutineMetadata[]>;
 

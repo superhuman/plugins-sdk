@@ -10,7 +10,7 @@ search:
 
 # Interface: AgentRoutineMetadata
 
-A routine as it appears in an uploaded pack. `addDefaultRoutine()` stores each [AgentRoutineDefinition](AgentRoutineDefinition.md)
+A routine as it appears in an uploaded plugin. `addDefaultRoutine()` stores each [AgentRoutineDefinition](AgentRoutineDefinition.md)
 in this shape.
 
 ## Extends

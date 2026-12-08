@@ -53,11 +53,11 @@ A formula that gets a JSON value. This sample generates random bacon-themed Lore
 import * as sdk from "@superhuman/plugins-sdk";
 export const connector = sdk.newConnector();
 
-// When using the fetcher, this is the domain of the API that your pack makes
-// fetcher requests to.
+// When using the fetcher, this is the domain of the API that your connector
+// makes fetcher requests to.
 connector.addNetworkDomain("baconipsum.com");
 
-// This line adds a new formula to this Pack.
+// This line adds a new formula to this connector.
 connector.addFormula({
   name: "BaconIpsum",
   description: "Returns meat-themed lorem ipsum copy.",
@@ -112,8 +112,8 @@ connector.addFormula({
   resultType: sdk.ValueType.Number,
   execute: async function ([imageUrl], context) {
     // Throw an error if the image isn't Superhuman-hosted. Image URL
-    // columns can contain images on any domain, but by default Packs can only
-    // access image attachments hosted on codahosted.io.
+    // columns can contain images on any domain, but by default connectors can
+    // only access image attachments hosted on codahosted.io.
     if (!imageUrl.match(HostedImageUrlRegex)) {
       throw new sdk.UserVisibleError("Not compatible with Image URL columns.");
     }

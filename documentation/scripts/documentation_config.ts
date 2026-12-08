@@ -47,88 +47,88 @@ export const Snippets: AutocompleteSnippet[] = [
   },
   {
     triggerTokens: ['setUserAuthentication', 'addUserAuthentication', 'UserAuthentication'],
-    content: 'Sets per-user authentication for the Pack.',
+    content: 'Sets per-user authentication for the connector.',
     codeFile: './samples/snippets/authentication/user.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:Bearer', 'HeaderBearerToken', 'HeaderBearerTokenAuthentication'],
-    content: 'Sets per-user authentication for the Pack using a bearer token in the Authentication header.',
+    content: 'Sets per-user authentication for the connector using a bearer token in the Authentication header.',
     codeFile: './samples/snippets/authentication/user_bearer.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:CodaApi', 'CodaApiHeaderBearerToken', 'CodaApiBearerTokenAuthentication'],
-    content: 'Sets per-user authentication for the Pack, using a Superhuman Docs API token.',
+    content: 'Sets per-user authentication for the connector, using a Superhuman Docs API token.',
     codeFile: './samples/snippets/authentication/user_superhuman_docs.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:Header', 'CustomHeaderToken', 'CustomHeaderTokenAuthentication'],
-    content: 'Sets per-user authentication for the Pack, using a token in a custom header.',
+    content: 'Sets per-user authentication for the connector, using a token in a custom header.',
     codeFile: './samples/snippets/authentication/user_custom_header.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:Headers', 'MultiHeaderToken', 'MultiHeaderTokenAuthentication'],
-    content: 'Sets per-user authentication for the Pack, using multiple tokens passed as HTTP headers.',
+    content: 'Sets per-user authentication for the connector, using multiple tokens passed as HTTP headers.',
     codeFile: './samples/snippets/authentication/user_multi_header.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:Custom', 'Custom', 'CustomAuthentication'],
-    content: 'Sets per-user authentication for the Pack, using a set of custom tokens.',
+    content: 'Sets per-user authentication for the connector, using a set of custom tokens.',
     codeFile: './samples/snippets/authentication/user_custom.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:QueryParams', 'MultiQueryParamToken', 'MultiQueryParamTokenAuthentication'],
-    content: 'Sets per-user authentication for the Pack, using multiple tokens passed in URL query parameters.',
+    content: 'Sets per-user authentication for the connector, using multiple tokens passed in URL query parameters.',
     codeFile: './samples/snippets/authentication/user_multi_query_param.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:OAuth2', 'OAuth2', 'OAuth2Authentication', 'authorization_code'],
-    content: 'Sets per-user, OAuth2 authentication for the Pack using the Authorization Code flow.',
+    content: 'Sets per-user, OAuth2 authentication for the connector using the Authorization Code flow.',
     codeFile: './samples/snippets/authentication/user_oauth2.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:OAuth2DCR', 'DCR', 'useDynamicClientRegistration'],
-    content: 'Sets per-user, OAuth2 authentication for the Pack using dynamic client registration.',
+    content: 'Sets per-user, OAuth2 authentication for the connector using dynamic client registration.',
     codeFile: './samples/snippets/authentication/user_oauth2_dcr.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:OAuth2ClientCredentials'],
-    content: 'Sets per-user, OAuth2 authentication for the Pack using the Client Credentials flow.',
+    content: 'Sets per-user, OAuth2 authentication for the connector using the Client Credentials flow.',
     codeFile: './samples/snippets/authentication/user_oauth2_client_credentials.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:QueryParam', 'QueryParamToken', 'QueryParamTokenAuthentication'],
-    content: 'Sets per-user authentication for the Pack, using a token passed in a URL query parameter.',
+    content: 'Sets per-user authentication for the connector, using a token passed in a URL query parameter.',
     codeFile: './samples/snippets/authentication/user_query_param.ts',
   },
   {
     triggerTokens: ['setUserAuthentication:WebBasic', 'WebBasic', 'WebBasicAuthentication'],
     content:
-      'Sets per-user authentication for the Pack, using a username and password passed in the Authorization header.',
+      'Sets per-user authentication for the connector, using a username and password passed in the Authorization header.',
     codeFile: './samples/snippets/authentication/user_web_basic.ts',
   },
   {
     triggerTokens: ['setSystemAuthentication', 'addSystemAuthentication', 'SystemAuthentication'],
-    content: 'Sets system-wide authentication for the Pack.',
+    content: 'Sets system-wide authentication for the connector.',
     codeFile: './samples/snippets/authentication/system.ts',
   },
   {
     triggerTokens: ['setSystemAuthentication:Bearer'],
-    content: 'Sets system-wide authentication for the Pack using a bearer token in the Authentication header.',
+    content: 'Sets system-wide authentication for the connector using a bearer token in the Authentication header.',
     codeFile: './samples/snippets/authentication/system_bearer.ts',
   },
   {
     triggerTokens: ['setSystemAuthentication:Header'],
-    content: 'Sets system-wide authentication for the Pack, using a token in a custom header.',
+    content: 'Sets system-wide authentication for the connector, using a token in a custom header.',
     codeFile: './samples/snippets/authentication/system_custom_header.ts',
   },
   {
     triggerTokens: ['setSystemAuthentication:Custom'],
-    content: 'Sets system-wide authentication for the Pack, using a set of custom tokens.',
+    content: 'Sets system-wide authentication for the connector, using a set of custom tokens.',
     codeFile: './samples/snippets/authentication/system_custom.ts',
   },
   {
     triggerTokens: ['setSystemAuthentication:QueryParams'],
-    content: 'Sets system-wide authentication for the Pack, using multiple tokens passed in URL query parameters.',
+    content: 'Sets system-wide authentication for the connector, using multiple tokens passed in URL query parameters.',
     codeFile: './samples/snippets/authentication/system_multi_query_param.ts',
   },
   {
@@ -138,23 +138,23 @@ export const Snippets: AutocompleteSnippet[] = [
       'OAuth2ClientCredentialsAuthentication',
       'client_credentials',
     ],
-    content: 'Sets system-wide, OAuth2 authentication for the Pack using the Client Credentials flow.',
+    content: 'Sets system-wide, OAuth2 authentication for the connector using the Client Credentials flow.',
     codeFile: './samples/snippets/authentication/system_oauth2_client_credentials.ts',
   },
   {
     triggerTokens: ['setSystemAuthentication:QueryParam'],
-    content: 'Sets system-wide authentication for the Pack, using a token passed in a URL query parameter.',
+    content: 'Sets system-wide authentication for the connector, using a token passed in a URL query parameter.',
     codeFile: './samples/snippets/authentication/system_query_param.ts',
   },
   {
     triggerTokens: ['setSystemAuthentication:WebBasic'],
     content:
-      'Sets system-wide authentication for the Pack, using a username and password passed in the Authorization header.',
+      'Sets system-wide authentication for the connector, using a username and password passed in the Authorization header.',
     codeFile: './samples/snippets/authentication/user_web_basic.ts',
   },
   {
     triggerTokens: ['addNetworkDomain', 'makeNetworkDomain', 'NetworkDomain'],
-    content: 'Allows the pack to make requests to listed domains.',
+    content: 'Allows the connector to make requests to listed domains.',
     codeFile: './samples/snippets/network_domain.ts',
   },
   {
@@ -648,13 +648,13 @@ export const Examples: Example[] = [
       {
         name: 'Reusing parameters',
         content:
-          'A Pack that reuses a parameter across multiple formulas. This sample includes mathematical formulas that operate on a list of numbers.',
+          'A connector that reuses a parameter across multiple formulas. This sample includes mathematical formulas that operate on a list of numbers.',
         codeFile: './samples/packs/math/math.ts',
       },
       {
         name: 'Parameter validation',
         content:
-          'A Pack with a sync table that validates parameter values. This sample includes a table of D&D spells that can be filtered using parameters.',
+          'A connector with a sync table that validates parameter values. This sample includes a table of D&D spells that can be filtered using parameters.',
         codeFile: './samples/packs/parameter/spells.ts',
       },
     ],
@@ -982,7 +982,7 @@ export const Examples: Example[] = [
       {
         name: 'Image result from temporary URL',
         content:
-          'A formula that returns an image uploaded to `temporaryBlobStorage`. This sample returns a random avatar using an API that returns SVG code used to generate an avatar. You could also imagine procedurally generating a SVG or image in your packs code and uploading it to `temporaryBlobStorage`.',
+          'A formula that returns an image uploaded to `temporaryBlobStorage`. This sample returns a random avatar using an API that returns SVG code used to generate an avatar. You could also imagine procedurally generating a SVG or image in your connector code and uploading it to `temporaryBlobStorage`.',
         codeFile: './samples/packs/image/boring_avatar.ts',
       },
       {
@@ -1024,7 +1024,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'API setup',
-    description: 'Examples that show how to configure a Pack to connect to various popular APIs.',
+    description: 'Examples that show how to configure a connector to connect to various popular APIs.',
     icon: 'material/api',
     category: ExampleCategory.Topic,
     component: ExampleComponent.Connector,
@@ -1062,7 +1062,7 @@ export const Examples: Example[] = [
       {
         name: 'Superhuman Docs API',
         content:
-          'The Superhuman Docs API requires the user to provide an API token, passed in an Authorization header. Packs include a specific authentication type optimized for the Superhuman Docs API.',
+          'The Superhuman Docs API requires the user to provide an API token, passed in an Authorization header. Connectors include a specific authentication type optimized for the Superhuman Docs API.',
         codeFile: './samples/packs/authentication/superhuman_docs.ts',
       },
       {
@@ -1097,7 +1097,7 @@ export const Examples: Example[] = [
       {
         name: 'Google',
         content:
-          "The Google APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted. Note: It currently isn't possible to complete Google's OAuth verification process with a Pack. See the [FAQ](https://docs.superhuman.com/packs/build/latest/support/faq/#google) for more information.",
+          "The Google APIs use OAuth2 to authenticate users, prompting them to approve a specific set of scopes. Additional parameters are requires on the authorization URL to ensure that offline access is granted. Note: It currently isn't possible to complete Google's OAuth verification process with a connector. See the [FAQ](https://docs.superhuman.com/packs/build/latest/support/faq/#google) for more information.",
         codeFile: './samples/packs/apis/google.ts',
       },
       {
@@ -1288,14 +1288,14 @@ export const Examples: Example[] = [
       {
         name: 'With other building blocks',
         content:
-          'A Pack that uses an MCP for most tools, but includes a sync table for indexing. This sample syncs information from Todoist.',
+          'A connector that uses an MCP for most tools, but includes a sync table for indexing. This sample syncs information from Todoist.',
         codeFile: './samples/packs/todoist/mcp_with_sync_table.ts',
       },
     ],
   },
   {
     name: 'Hello World',
-    description: 'A simple "Hello World" Pack.',
+    description: 'A simple "Hello World" connector.',
     icon: 'material/hand-wave-outline',
     category: ExampleCategory.Full,
     component: ExampleComponent.Connector,
@@ -1314,7 +1314,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Daylight',
-    description: 'A Pack that fetches data about the expected hours of daylight at a location.',
+    description: 'A connector that fetches data about the expected hours of daylight at a location.',
     icon: 'fontawesome/regular/sun',
     category: ExampleCategory.Full,
     component: ExampleComponent.Connector,
@@ -1325,7 +1325,7 @@ export const Examples: Example[] = [
     },
     exampleSnippets: [
       {
-        name: 'pack.ts',
+        name: 'index.ts',
         content: '',
         codeFile: './samples/packs/daylight/daylight.ts',
       },
@@ -1333,7 +1333,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Math',
-    description: 'A Pack that provides various math operations.',
+    description: 'A connector that provides various math operations.',
     icon: 'material/calculator-variant',
     category: ExampleCategory.Full,
     component: ExampleComponent.Connector,
@@ -1344,7 +1344,7 @@ export const Examples: Example[] = [
     },
     exampleSnippets: [
       {
-        name: 'pack.ts',
+        name: 'index.ts',
         content: '',
         codeFile: './samples/packs/math/math.ts',
       },
@@ -1352,7 +1352,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Todoist',
-    description: 'A Pack that integrates with the application Todoist.',
+    description: 'A connector that integrates with the application Todoist.',
     icon: 'octicons/tasklist-16',
     category: ExampleCategory.Full,
     component: ExampleComponent.Connector,
@@ -1363,7 +1363,7 @@ export const Examples: Example[] = [
     },
     exampleSnippets: [
       {
-        name: 'pack.ts',
+        name: 'index.ts',
         content: '',
         codeFile: './samples/packs/todoist/full.ts',
       },
@@ -1371,7 +1371,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Cats',
-    description: 'A Pack that generates images of cats.',
+    description: 'A connector that generates images of cats.',
     icon: 'fontawesome/solid/cat',
     category: ExampleCategory.Full,
     component: ExampleComponent.Connector,
@@ -1382,7 +1382,7 @@ export const Examples: Example[] = [
     },
     exampleSnippets: [
       {
-        name: 'pack.ts',
+        name: 'index.ts',
         content: '',
         codeFile: './samples/packs/cats/full.ts',
       },
@@ -1390,7 +1390,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'Dungeons & Dragons',
-    description: 'A Pack that uses an API to retrieve information about the game Dungeons & Dragons.',
+    description: 'A connector that uses an API to retrieve information about the game Dungeons & Dragons.',
     icon: 'fontawesome/solid/dragon',
     category: ExampleCategory.Full,
     component: ExampleComponent.Connector,
@@ -1401,7 +1401,7 @@ export const Examples: Example[] = [
     },
     exampleSnippets: [
       {
-        name: 'pack.ts',
+        name: 'index.ts',
         content: '',
         codeFile: './samples/packs/dnd/full.ts',
       },
@@ -1409,7 +1409,7 @@ export const Examples: Example[] = [
   },
   {
     name: 'GitHub',
-    description: 'A Pack that integrates with GitHub.',
+    description: 'A connector that integrates with GitHub.',
     icon: 'fontawesome/brands/github',
     category: ExampleCategory.Full,
     component: ExampleComponent.Connector,
@@ -1420,7 +1420,7 @@ export const Examples: Example[] = [
     },
     exampleSnippets: [
       {
-        name: 'pack.ts',
+        name: 'index.ts',
         content: '',
         codeFile: './samples/packs/github/full.ts',
       },
@@ -1439,7 +1439,7 @@ export const Examples: Example[] = [
     },
     exampleSnippets: [
       {
-        name: 'pack.ts',
+        name: 'index.ts',
         content: '',
         codeFile: './samples/packs/agents/decision_log/decision_log.ts',
       },

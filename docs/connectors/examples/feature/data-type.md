@@ -9,7 +9,7 @@ note: |-
 
 # Data type examples
 
-Packs can return various types of values, and apply hints that tell Superhuman Docs how to display that data. Formulas and schema properties must declare these types upfront, and the values you return in your code must match.
+Connectors can return various types of values, and apply hints that tell Superhuman Docs how to display that data. Formulas and schema properties must declare these types upfront, and the values you return in your code must match.
 
 
 [Learn More](../../features/data-types.md){ .md-button }

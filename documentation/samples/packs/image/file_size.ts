@@ -19,8 +19,8 @@ connector.addFormula({
   resultType: sdk.ValueType.Number,
   execute: async function ([imageUrl], context) {
     // Throw an error if the image isn't Superhuman-hosted. Image URL
-    // columns can contain images on any domain, but by default Packs can only
-    // access image attachments hosted on codahosted.io.
+    // columns can contain images on any domain, but by default connectors can
+    // only access image attachments hosted on codahosted.io.
     if (!imageUrl.match(HostedImageUrlRegex)) {
       throw new sdk.UserVisibleError("Not compatible with Image URL columns.");
     }

@@ -87,7 +87,7 @@ const ProductSchema = sdk.makeObjectSchema({
 
 !!! info "Temporary blob storage required"
 
-    Even if the original file URL is publicly accessible, you must store the contents in [temporary blob storage][temporary_blob_storage] and return those URLs in your Pack.
+    Even if the original file URL is publicly accessible, you must store the contents in [temporary blob storage][temporary_blob_storage] and return those URLs in your connector.
 
 
 ## Context properties
@@ -269,7 +269,7 @@ Schemas annotated this way can be the top-level schema of a sync table, or neste
 
 `Reference` properties are not resolved during indexing, meaning they don't link up to the whole record in the foreign table. If you are building a connector from scratch, avoid using them.
 
-If you are upgrading an existing Pack, you'll need to denormalize any data you want to use in either `contextProperties` or `filterableProperties`. For example, adding a `projectName` property alongside the existing `project` reference property.
+If you are upgrading an existing connector, you'll need to denormalize any data you want to use in either `contextProperties` or `filterableProperties`. For example, adding a `projectName` property alongside the existing `project` reference property.
 
 
 [temporary_blob_storage]: ../../../../reference/sdk/core/interfaces/TemporaryBlobStorage.md

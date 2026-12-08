@@ -16,6 +16,9 @@ import {print} from '../testing/helpers';
 import {printAndExit} from '../testing/helpers';
 import {spawnSync} from 'child_process';
 
+/** The file that `packs init` and `packs clone` write the Pack definition to, and the default manifest file. */
+export const DEFAULT_MANIFEST_FILE = 'index.ts';
+
 export function spawnProcess(command: string, {stdio = 'inherit'}: SpawnSyncOptionsWithBufferEncoding = {}) {
   return spawnSync(command, {
     shell: true,
@@ -93,7 +96,7 @@ export function assertApiToken(codaApiEndpoint: string, cliApiToken?: string): s
   const apiKey = getApiKey(codaApiEndpoint);
   if (!apiKey) {
     return printAndExit(
-      'Error: Missing API token.\n' + '  packs register --apiToken <token>\n' + 'Create a token: packs register --help',
+      'Error: Missing API token.\n' + '  shp register --apiToken <token>\n' + 'Create a token: shp register --help',
     );
   }
   return apiKey;
@@ -104,8 +107,8 @@ export function assertPackId(manifestDir: string, codaApiEndpoint: string): numb
   if (!packId) {
     return printAndExit(
       `Error: Could not find a Pack id in directory ${manifestDir}.\n` +
-        `  packs create <manifestFile>\n` +
-        `  packs link <manifestDir> <packIdOrUrl>`,
+        `  shp create <manifestFile>\n` +
+        `  shp link <manifestDir> <packIdOrUrl>`,
     );
   }
   return packId;
@@ -116,8 +119,8 @@ export function assertPackIdOrUrl(packIdOrUrl: string): number {
   if (!packId) {
     return printAndExit(
       `Error: Not a valid pack ID or URL: ${packIdOrUrl}\n` +
-        `  packs clone 1234\n` +
-        `  packs clone ${DEFAULT_WEB_ENDPOINT}/p/1234`,
+        `  shp clone 1234\n` +
+        `  shp clone ${DEFAULT_WEB_ENDPOINT}/p/1234`,
     );
   }
   return packId;

@@ -5,7 +5,7 @@ description: Use images and files as parameters and return types.
 
 # Work with images and files
 
-You can upload images and files to a doc, including in a table using dedicated column types. Packs likewise have the ability to work with binary data.
+You can upload images and files to a doc, including in a table using dedicated column types. Connectors likewise have the ability to work with binary data.
 
 [View example code][samples]{ .md-button }
 
@@ -33,7 +33,7 @@ Ingesting an image can take a few seconds, and Superhuman Docs will show a paper
 
 ## Private images {: #private}
 
-Some APIs return links to private images, that require authentication credentials to be provided in order to access their content. Before Superhuman Docs can ingest these images you must first copy them to a location that is publicly accessible. The Pack SDK provides a utility for this, known as [`TemporaryBlobStorage`][reference_temporaryblobstorage]. It is made available at `context.temporaryBlobStorage`, and the `storeUrl()` method fetches the image (with authentication credentials), stores the data in a temporary location, and returns the resulting URL. This temporary URL can then be returned as an `ImageAttachment` as [discussed above](#expiring).
+Some APIs return links to private images, that require authentication credentials to be provided in order to access their content. Before Superhuman Docs can ingest these images you must first copy them to a location that is publicly accessible. The Plugins SDK provides a utility for this, known as [`TemporaryBlobStorage`][reference_temporaryblobstorage]. It is made available at `context.temporaryBlobStorage`, and the `storeUrl()` method fetches the image (with authentication credentials), stores the data in a temporary location, and returns the resulting URL. This temporary URL can then be returned as an `ImageAttachment` as [discussed above](#expiring).
 
 ```ts
 let privateImageUrl = response.body.imageUrl;
@@ -60,7 +60,7 @@ return temporaryImageUrl;
 
 ## SVG images
 
-[Scalable Vector Graphics (SVG)][mdn_svg] is an XML-based markup language for drawing images, and Packs can generate SVGs to create custom visualizations. For example, the [Latex Pack][pack_latex] uses a JavaScript library to generate SVG images of math equations.
+[Scalable Vector Graphics (SVG)][mdn_svg] is an XML-based markup language for drawing images, and connectors can generate SVGs to create custom visualizations. For example, the [Latex connector][pack_latex] uses a JavaScript library to generate SVG images of math equations.
 
 Instead of storing SVG images in temporary blob storage, you can instead encode them to a base64 string and return them as a [Data URL][mdn_data_urls]
 

@@ -278,7 +278,7 @@ If specified, will catch errors in the [execute](#execute) function and call thi
 function with the error, instead of letting them throw and the formula failing.
 
 This is helpful for writing common error handling into a singular helper function
-that can then be applied to many different formulas in a pack.
+that can then be applied to many different formulas in a plugin.
 
 #### Parameters
 

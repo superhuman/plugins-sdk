@@ -12,4 +12,4 @@ search:
 
 > **EventTriggerDefinition** = [`MailEventTriggerDefinition`](../interfaces/MailEventTriggerDefinition.md) \| `NotetakerEventTriggerDefinition` \| [`SlackEventTriggerDefinition`](../interfaces/SlackEventTriggerDefinition.md)
 
-An event trigger included with a pack's agent by default.
+An event trigger included with a plugin's agent by default.

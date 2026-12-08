@@ -126,7 +126,7 @@ agent.addDefaultRoutine({
 
 ### Slack
 
-A Slack trigger allows your agent to react to Slack messages and reply back. Some general settings are set in the Pack code, and when the user installs your agent they'll connect it to their Slack workspace and set additional settings.
+A Slack trigger allows your agent to react to Slack messages and reply back. Some general settings are set in the agent code, and when the user installs your agent they'll connect it to their Slack workspace and set additional settings.
 
 The following event types are supported:
 

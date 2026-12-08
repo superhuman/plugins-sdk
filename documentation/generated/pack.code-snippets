@@ -49,127 +49,127 @@
   },
   "setUserAuthentication": {
     "prefix": "/setUserAuthentication",
-    "description": "Sets per-user authentication for the Pack.",
+    "description": "Sets per-user authentication for the connector.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.$0,\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:Bearer": {
     "prefix": "/setUserAuthentication:Bearer",
-    "description": "Sets per-user authentication for the Pack using a bearer token in the Authentication header.",
+    "description": "Sets per-user authentication for the connector using a bearer token in the Authentication header.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.HeaderBearerToken,\n  instructionsUrl: \"${1:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:CodaApi": {
     "prefix": "/setUserAuthentication:CodaApi",
-    "description": "Sets per-user authentication for the Pack, using a Superhuman Docs API token.",
+    "description": "Sets per-user authentication for the connector, using a Superhuman Docs API token.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.CodaApiHeaderBearerToken,\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:Header": {
     "prefix": "/setUserAuthentication:Header",
-    "description": "Sets per-user authentication for the Pack, using a token in a custom header.",
+    "description": "Sets per-user authentication for the connector, using a token in a custom header.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.CustomHeaderToken,\n  headerName: \"${1:MyToken}\",\n  instructionsUrl: \"${2:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:Headers": {
     "prefix": "/setUserAuthentication:Headers",
-    "description": "Sets per-user authentication for the Pack, using multiple tokens passed as HTTP headers.",
+    "description": "Sets per-user authentication for the connector, using multiple tokens passed as HTTP headers.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.MultiHeaderToken,\n  headers: [\n    { name: \"${1:X-My-Token}\", description: \"${2:My token description}\" },\n    { name: \"${3:X-My-Key}\", description: \"${4:My key description}\" },\n    // TODO: Add more headers, if needed.\n  ],\n  instructionsUrl: \"${5:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:Custom": {
     "prefix": "/setUserAuthentication:Custom",
-    "description": "Sets per-user authentication for the Pack, using a set of custom tokens.",
+    "description": "Sets per-user authentication for the connector, using a set of custom tokens.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.Custom,\n  params: [\n    {\n      name: \"${1:myToken}\",\n      description: \"${2:My description}\",\n    },\n    // TODO: Add more parameters, if needed.\n  ],\n  instructionsUrl: \"${3:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:QueryParams": {
     "prefix": "/setUserAuthentication:QueryParams",
-    "description": "Sets per-user authentication for the Pack, using multiple tokens passed in URL query parameters.",
+    "description": "Sets per-user authentication for the connector, using multiple tokens passed in URL query parameters.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.MultiQueryParamToken,\n  params: [\n    { name: \"${1:myToken}\", description: \"${2:My token description}\" },\n    { name: \"${3:myKey}\", description: \"${4:My key description}\" },\n    // TODO: Add more parameters, if needed.\n  ],\n  instructionsUrl: \"${5:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:OAuth2": {
     "prefix": "/setUserAuthentication:OAuth2",
-    "description": "Sets per-user, OAuth2 authentication for the Pack using the Authorization Code flow.",
-    "body": "// When registering your app in the API's developer console set the redirect URL\n// to: https://docs.superhuman.com/packsAuth/oauth2/{PACK ID}\n// After building your Pack, remember to visit the Settings tab to set your\n// client ID and secret.\nconnector.setUserAuthentication({\n  type: sdk.AuthenticationType.OAuth2,\n  // The following two URLs will be found in the API's documentation.\n  authorizationUrl: \"${1:https://example.com/authorize}\",\n  tokenUrl: \"${2:https://example.com/token}\",\n  scopes: [\n    // TODO: List the API scopes to request, if any.\n  ],\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
+    "description": "Sets per-user, OAuth2 authentication for the connector using the Authorization Code flow.",
+    "body": "// When registering your app in the API's developer console set the redirect URL\n// to: https://docs.superhuman.com/packsAuth/oauth2/{PLUGIN_ID}\n// After building your connector, remember to visit the Settings tab to set your\n// client ID and secret.\nconnector.setUserAuthentication({\n  type: sdk.AuthenticationType.OAuth2,\n  // The following two URLs will be found in the API's documentation.\n  authorizationUrl: \"${1:https://example.com/authorize}\",\n  tokenUrl: \"${2:https://example.com/token}\",\n  scopes: [\n    // TODO: List the API scopes to request, if any.\n  ],\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:OAuth2DCR": {
     "prefix": "/setUserAuthentication:OAuth2DCR",
-    "description": "Sets per-user, OAuth2 authentication for the Pack using dynamic client registration.",
+    "description": "Sets per-user, OAuth2 authentication for the connector using dynamic client registration.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.OAuth2,\n  useDynamicClientRegistration: true,\n  useProofKeyForCodeExchange: true,\n  scopes: [\n    // TODO: List the API scopes to request, if any.\n  ],\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:OAuth2ClientCredentials": {
     "prefix": "/setUserAuthentication:OAuth2ClientCredentials",
-    "description": "Sets per-user, OAuth2 authentication for the Pack using the Client Credentials flow.",
+    "description": "Sets per-user, OAuth2 authentication for the connector using the Client Credentials flow.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.OAuth2ClientCredentials,\n  // The following URL will be found in the API's documentation.\n  tokenUrl: \"${1:https://example.com/token}\",\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:QueryParam": {
     "prefix": "/setUserAuthentication:QueryParam",
-    "description": "Sets per-user authentication for the Pack, using a token passed in a URL query parameter.",
+    "description": "Sets per-user authentication for the connector, using a token passed in a URL query parameter.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.QueryParamToken,\n  paramName: \"${1:myToken}\",\n  instructionsUrl: \"${2:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setUserAuthentication:WebBasic": {
     "prefix": "/setUserAuthentication:WebBasic",
-    "description": "Sets per-user authentication for the Pack, using a username and password passed in the Authorization header.",
+    "description": "Sets per-user authentication for the connector, using a username and password passed in the Authorization header.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.WebBasic,\n  instructionsUrl: \"${1:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication": {
     "prefix": "/setSystemAuthentication",
-    "description": "Sets system-wide authentication for the Pack.",
+    "description": "Sets system-wide authentication for the connector.",
     "body": "connector.setSystemAuthentication({\n  type: sdk.AuthenticationType.$0,\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication:Bearer": {
     "prefix": "/setSystemAuthentication:Bearer",
-    "description": "Sets system-wide authentication for the Pack using a bearer token in the Authentication header.",
+    "description": "Sets system-wide authentication for the connector using a bearer token in the Authentication header.",
     "body": "connector.setSystemAuthentication({\n  type: sdk.AuthenticationType.HeaderBearerToken,\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication:Header": {
     "prefix": "/setSystemAuthentication:Header",
-    "description": "Sets system-wide authentication for the Pack, using a token in a custom header.",
+    "description": "Sets system-wide authentication for the connector, using a token in a custom header.",
     "body": "connector.setSystemAuthentication({\n  type: sdk.AuthenticationType.CustomHeaderToken,\n  headerName: \"${1:MyToken}\",\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication:Custom": {
     "prefix": "/setSystemAuthentication:Custom",
-    "description": "Sets system-wide authentication for the Pack, using a set of custom tokens.",
+    "description": "Sets system-wide authentication for the connector, using a set of custom tokens.",
     "body": "connector.setSystemAuthentication({\n  type: sdk.AuthenticationType.Custom,\n  params: [\n    {\n      name: \"${1:myToken}\",\n      description: \"${2:My description}\",\n    },\n    // TODO: Add more parameters, if needed.\n  ],\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication:QueryParams": {
     "prefix": "/setSystemAuthentication:QueryParams",
-    "description": "Sets system-wide authentication for the Pack, using multiple tokens passed in URL query parameters.",
+    "description": "Sets system-wide authentication for the connector, using multiple tokens passed in URL query parameters.",
     "body": "connector.setSystemAuthentication({\n  type: sdk.AuthenticationType.MultiQueryParamToken,\n  params: [\n    { name: \"${1:myToken}\", description: \"${2:My token description}\" },\n    { name: \"${3:myKey}\", description: \"${4:My key description}\" },\n    // TODO: Add more parameters, if needed.\n  ],\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication:OAuth2ClientCredentials": {
     "prefix": "/setSystemAuthentication:OAuth2ClientCredentials",
-    "description": "Sets system-wide, OAuth2 authentication for the Pack using the Client Credentials flow.",
+    "description": "Sets system-wide, OAuth2 authentication for the connector using the Client Credentials flow.",
     "body": "connector.setSystemAuthentication({\n  type: sdk.AuthenticationType.OAuth2ClientCredentials,\n  // The following URL will be found in the API's documentation.\n  tokenUrl: \"${1:https://example.com/token}\",\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication:QueryParam": {
     "prefix": "/setSystemAuthentication:QueryParam",
-    "description": "Sets system-wide authentication for the Pack, using a token passed in a URL query parameter.",
+    "description": "Sets system-wide authentication for the connector, using a token passed in a URL query parameter.",
     "body": "connector.setSystemAuthentication({\n  type: sdk.AuthenticationType.QueryParamToken,\n  paramName: \"${1:myToken}\",\n});",
     "scope": "javascript,typescript"
   },
   "setSystemAuthentication:WebBasic": {
     "prefix": "/setSystemAuthentication:WebBasic",
-    "description": "Sets system-wide authentication for the Pack, using a username and password passed in the Authorization header.",
+    "description": "Sets system-wide authentication for the connector, using a username and password passed in the Authorization header.",
     "body": "connector.setUserAuthentication({\n  type: sdk.AuthenticationType.WebBasic,\n  instructionsUrl: \"${1:https://help.example.com/api-tokens}\",\n  getConnectionName: async function (context) {\n    // TODO: Fetch the name of the account.\n    let name = \"\";\n    return name;\n  },\n});",
     "scope": "javascript,typescript"
   },
   "addNetworkDomain": {
     "prefix": "/addNetworkDomain",
-    "description": "Allows the pack to make requests to listed domains.",
+    "description": "Allows the connector to make requests to listed domains.",
     "body": "connector.addNetworkDomain(\"${1:example.com}\");",
     "scope": "javascript,typescript"
   },

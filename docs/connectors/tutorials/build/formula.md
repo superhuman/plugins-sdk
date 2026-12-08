@@ -38,12 +38,12 @@ Now that we have a destination in mind, let's get coding!
 
 We'll start by scaffolding out the structure of the formula. Once we have it looking the way we want we can go back and add the logic later.
 
-=== ":material-numeric-1-circle: Add the Pack boilerplate"
+=== ":material-numeric-1-circle: Add the connector boilerplate"
 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    For any new Pack you need to start with the boilerplate code that sets it up. This includes an import statement which loads the Pack SDK library, and the creation of our Pack definition.
+    For any new connector you need to start with the boilerplate code that sets it up. This includes an import statement which loads the Plugins SDK library, and the creation of our connector definition.
 
     </div>
     <div markdown>
@@ -62,7 +62,7 @@ We'll start by scaffolding out the structure of the formula. Once we have it loo
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Next add a formula definition to your Pack using the `addFormula()` method. This method takes in a set of [key-value pairs][javascript_key_value] that configure the various settings of the formula.
+    Next add a formula definition to your connector using the `addFormula()` method. This method takes in a set of [key-value pairs][javascript_key_value] that configure the various settings of the formula.
 
     </div>
     <div markdown>
@@ -336,7 +336,7 @@ We'll start by scaffolding out the structure of the formula. Once we have it loo
 <section class="tutorial-row" markdown>
 <div markdown>
 
-With the scaffold complete you can now build your Pack and give it a spin. Install your Pack in a doc and try out one of the use cases you defined at the start.
+With the scaffold complete you can now build your connector and give it a spin. Install your connector in a doc and try out one of the use cases you defined at the start.
 
 You should see the name, description, and parameters in the help text, get back the placeholder string as expected.
 
@@ -349,7 +349,7 @@ You should see the name, description, and parameters in the help text, get back 
 </section>
 
 ??? tip "Tip: Slash command"
-    When you write Packs using the Pack Studio web editor you can use the slash command `/addFormula` to generate the scaffolding for you!
+    When you write connectors using the Pack Studio web editor you can use the slash command `/addFormula` to generate the scaffolding for you!
 
     <video style="width:auto" loop muted autoplay alt="Recording of using the addFormula slash command." class="screenshot"><source src="site:images/tutorial_formula_slash.mp4" type="video/mp4"></source></video>
 
@@ -437,7 +437,7 @@ All the code we've written so far has just been a bunch of settings that tell th
 <section class="tutorial-row" markdown>
 <div markdown>
 
-Rebuild your Pack, and refresh the formula the formula in the doc. If everything is working correctly you'll now see it reversing text as expected!
+Rebuild your connector, and refresh the formula the formula in the doc. If everything is working correctly you'll now see it reversing text as expected!
 
 </div>
 <div markdown>
@@ -473,7 +473,7 @@ Rebuild your Pack, and refresh the formula the formula in the doc. If everything
 
 ## :material-plus-box: Add another feature
 
-Our formula is working exactly as planned, but often plans change as you build out a Pack. After some more thought we realize it would be nice to offer the ability to reverse text word-by-word, instead of just character-by-character.
+Our formula is working exactly as planned, but often plans change as you build out a connector. After some more thought we realize it would be nice to offer the ability to reverse text word-by-word, instead of just character-by-character.
 
 ```
 Reverse("Hello world") ==> "dlrow olleH"
@@ -596,7 +596,7 @@ Let's update our formula to make this possible.
 <section class="tutorial-row" markdown>
 <div markdown>
 
-Rebuild your Pack, and try out the new `byWord` parameter in a formula. If everything is working correctly when you set that parameter to true it should now reverse word-by-word.
+Rebuild your connector, and try out the new `byWord` parameter in a formula. If everything is working correctly when you set that parameter to true it should now reverse word-by-word.
 
 </div>
 <div markdown>

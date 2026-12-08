@@ -5,9 +5,9 @@ description: Configure authentication for an API that uses OAuth2.
 
 # Authenticate using OAuth
 
-[OAuth 2.0][oauth_definition] is a modern, more secure alternative to passing usernames and passwords that has been adopted by many APIs. The details of this protocol can get complicated, but when building a Pack you only need to specify some configuration options and the platform handles the token exchange, storage, refresh, etc.
+[OAuth 2.0][oauth_definition] is a modern, more secure alternative to passing usernames and passwords that has been adopted by many APIs. The details of this protocol can get complicated, but when building a connector you only need to specify some configuration options and the platform handles the token exchange, storage, refresh, etc.
 
-Read the [Authentication guide][authentication] for more information about how to authenticate users in Packs.
+Read the [Authentication guide][authentication] for more information about how to authenticate users in connectors.
 
 [Try Tutorial][tutorial_oauth2]{ .md-button .md-button--primary }
 [View example code][sample_oauth2]{ .md-button }
@@ -18,24 +18,24 @@ Read the [Authentication guide][authentication] for more information about how t
 
 ## Supported OAuth flows
 
-The OAuth2 protocol supports a variety of flows, also known as grant types, which specify how exactly credentials are exchanged. The Pack SDK currently supports two of these flows:
+The OAuth2 protocol supports a variety of flows, also known as grant types, which specify how exactly credentials are exchanged. The Plugins SDK currently supports two of these flows:
 
 **Authorization Code** (`grant_type=authorization_code`)
 :   This is the standard OAuth2 flow that most people are familiar with, meant for accessing a user's private data. The user at the keyboard is redirected to a screen where they login to the application, approve access, and then are redirected back.
 
-    To use this flow in the Pack SDK select the authentication type [`OAuth2`][OAuth2Authentication].
+    To use this flow in the Plugins SDK select the authentication type [`OAuth2`][OAuth2Authentication].
 
 **Client Credentials** (`grant_type=client_credentials`)
-:   This OAuth2 flow doesn't usually involve the user and the keyboard at all, but is a way for the Pack to authenticate itself with the application. It's essentially a more secure version of an API key, since it uses short-lived tokens.
+:   This OAuth2 flow doesn't usually involve the user and the keyboard at all, but is a way for the connector to authenticate itself with the application. It's essentially a more secure version of an API key, since it uses short-lived tokens.
 
-    To use this flow in the Pack SDK select the authentication type [`OAuth2ClientCredentials`][OAuth2ClientCredentialsAuthentication].
+    To use this flow in the Plugins SDK select the authentication type [`OAuth2ClientCredentials`][OAuth2ClientCredentialsAuthentication].
 
 Other OAuth2 flows are not currently supported. The majority of this guide will assume you are using the Authorization Code flow, but see the section [Client credentials flow](#client_credentials) for more information about that flow specifically.
 
 
 ## Setup OAuth authentication
 
-To enable your Pack to authenticate users with OAuth you need to configure the OAuth flow and enter your developer credentials.
+To enable your connector to authenticate users with OAuth you need to configure the OAuth flow and enter your developer credentials.
 
 
 ### Add configuration code
@@ -77,37 +77,37 @@ However if the API provider deviates too far from the OAuth 2.0 specification it
 
 ### Set developer credentials
 
-After you add the configuration code, build a new version of your Pack and then navigate to the **Settings** tab. There you'll see an **Add OAuth Credentials** button you can use to set the Pack's credentials.
+After you add the configuration code, build a new version of your connector and then navigate to the **Settings** tab. There you'll see an **Add OAuth Credentials** button you can use to set the connector's credentials.
 
 {{screenshot("images/auth_oauth.png", "Setting the OAuth client ID and secret")}}
 
-These credentials identify your application and are the same for every user that uses your Pack. You need to obtain these credentials from the API provider, typically by registering your application in the provider's developer console or portal. These values are typically called the client ID and secret, but may in some cases be referred to using terms like "consumer" or "application".
+These credentials identify your application and are the same for every user that uses your connector. You need to obtain these credentials from the API provider, typically by registering your application in the provider's developer console or portal. These values are typically called the client ID and secret, but may in some cases be referred to using terms like "consumer" or "application".
 
 
 #### Redirect URL
 
 When registering you application in the API provider's console you will be asked to provide a redirect URL. This is where the provider should redirect the user to after they have signed in and approved access.
 
-The **Add OAuth credentials** dialog discussed above will show the redirect URL to use for your Pack and allow you to copy it to your clipboard. In general it follows the pattern:
+The **Add OAuth credentials** dialog discussed above will show the redirect URL to use for your connector and allow you to copy it to your clipboard. In general it follows the pattern:
 
 ```
-https://docs.superhuman.com/packsAuth/oauth2/{PACK ID}
+https://docs.superhuman.com/packsAuth/oauth2/{PLUGIN_ID}
 ```
 
 !!! warning "Legacy redirect URLs"
 
-    Previously the redirect URL for a Pack was hosted on `coda.io` and/or didn't include the Pack ID.
-    We still support these URLs using the **Legacy** options in the dropdown menu, but for the best experience migrate your Packs to use the URL format shown above.
+    Previously the redirect URL for a connector was hosted on `coda.io` and/or didn't include the plugin ID.
+    We still support these URLs using the **Legacy** options in the dropdown menu, but for the best experience migrate your connectors to use the URL format shown above.
 
 
 ## Token expiry and refresh
 
 Many APIs return short-lived access tokens which expire after a few hours. Token expiration isn't tracked directly; instead, a refresh is attempted when an API request using the token fails. Specifically, a refresh only happens when:
 
-- The Pack execution fails with a [`StatusCodeError`][statuscodeerror] with a 401 status (Unauthorized)
+- The connector execution fails with a [`StatusCodeError`][statuscodeerror] with a 401 status (Unauthorized)
 - The OAuth provider returned a `refresh_token` during a previous token exchange
 
-If you have error handling in your Pack, make sure to re-throw these 401 errors so that the token refresh process takes place.
+If you have error handling in your connector, make sure to re-throw these 401 errors so that the token refresh process takes place.
 
 ```ts
 try {
@@ -130,12 +130,12 @@ try {
 
 ## Additional scopes
 
-As your pack grows you may find that you need to request more OAuth scopes than you initially did when your existing users connected. New scopes can be added to Pack OAuth settings in a non-breaking way: we don't prompt the user to re-authorize until they try to use a Pack feature that fails. Once that happens, we notice that the connection the user was using was created with a stale list of OAuth scopes and we prompt them to re-authenticate it to get your new scopes.
+As your connector grows you may find that you need to request more OAuth scopes than you initially did when your existing users connected. New scopes can be added to connector OAuth settings in a non-breaking way: we don't prompt the user to re-authorize until they try to use a connector feature that fails. Once that happens, we notice that the connection the user was using was created with a stale list of OAuth scopes and we prompt them to re-authenticate it to get your new scopes.
 
 
 ### Trigger a prompt {: #triggering-a-prompt}
 
-Normally the user will be prompted to approve new scopes if the Pack fails with a [`StatusCodeError`][statuscodeerror] with a 403 status (Forbidden). However some APIs may fail with different status codes, or only return partial information, if scopes are missing. In those cases you can detect the problem in your code and throw a [`MissingScopesError`][missingscopeserror] to trigger the prompt.
+Normally the user will be prompted to approve new scopes if the connector fails with a [`StatusCodeError`][statuscodeerror] with a 403 status (Forbidden). However some APIs may fail with different status codes, or only return partial information, if scopes are missing. In those cases you can detect the problem in your code and throw a [`MissingScopesError`][missingscopeserror] to trigger the prompt.
 
 ```ts
 try {
@@ -158,7 +158,7 @@ try {
 
 ### Incremental authorization
 
-Even when you do know all of the scopes you need, you may not want to request them all at once. An approval screen with a long list of permissions can be intimidating to new users and some my choose to abandon your Pack. In these cases you may want to use incremental authorization, made possible in Packs by the formula field [`extraOAuthScopes`][extraOAuthScopes]. You can use it to specify additional scopes that are needed in order to run a specific formula.
+Even when you do know all of the scopes you need, you may not want to request them all at once. An approval screen with a long list of permissions can be intimidating to new users and some my choose to abandon your connector. In these cases you may want to use incremental authorization, made possible in connectors by the formula field [`extraOAuthScopes`][extraOAuthScopes]. You can use it to specify additional scopes that are needed in order to run a specific formula.
 
 ```ts
 connector.setUserAuthentication({
@@ -178,7 +178,7 @@ connector.addFormula({
 });
 ```
 
-When the Pack above is installed the user will only be required to grant access to the `read` scope. However, when they try to use the `UpdateItem` action formula and it fails they will then be prompted to grant additional access to the `update` scope. This prompt is displayed as a pop-up dialog at the bottom of the doc:
+When the connector above is installed the user will only be required to grant access to the `read` scope. However, when they try to use the `UpdateItem` action formula and it fails they will then be prompted to grant additional access to the `update` scope. This prompt is displayed as a pop-up dialog at the bottom of the doc:
 
 {{screenshot("images/auth_oauth_incremental.png", "Prompting the user for additional permissions")}}
 
@@ -247,7 +247,7 @@ connector.addSyncTable({
 
 Some services host a unique domain or subdomain for each account, and require that API requests be sent there. The [account-specific endpoints][auth_endpoints] feature can be used to determine the endpoint for a given account, but it assumes that the user has already authenticated using a common set of OAuth URLs.
 
-It currently isn't possible to change the `authorizationUrl` and `tokenUrl` dynamically or prompt the user to specify them. One workaround is to create a copy of the Pack for each domain you want to connect to, but that obviously doesn't scale well.
+It currently isn't possible to change the `authorizationUrl` and `tokenUrl` dynamically or prompt the user to specify them. One workaround is to create a copy of the connector for each domain you want to connect to, but that obviously doesn't scale well.
 
 Additionally, in order to prevent abuse, the platform enforces that the `authorizationUrl` and `tokenUrl` configured have the same domain. This is almost always true, but in rare cases an API provider may use a different URL for each. To request an exemption from this restriction fill out the [Approval request form][support_network_domains].
 
@@ -262,7 +262,7 @@ Depending on the OAuth provider you are connecting to, you may need to utilize t
 
 ### Proof Key for Code Exchange (PKCE)
 
-Some OAuth providers offer or require the use of [Proof Key for Code Exchange (PKCE)][oauth_pkce] during the OAuth flow. It is an additional flow layered on top of the standard Authorization Code flow that increases security by helping prevent against certain forms of attack. To use it in a Pack you simply need to enable the feature using the `useProofKeyForCodeExchange` field of the authentication configuration.
+Some OAuth providers offer or require the use of [Proof Key for Code Exchange (PKCE)][oauth_pkce] during the OAuth flow. It is an additional flow layered on top of the standard Authorization Code flow that increases security by helping prevent against certain forms of attack. To use it in a connector you simply need to enable the feature using the `useProofKeyForCodeExchange` field of the authentication configuration.
 
 ```{.ts hl_lines="4"}
 connector.setUserAuthentication({
@@ -290,7 +290,7 @@ Some OAuth providers support [Dynamic Client Registration (DCR)][oauth_dcr], whi
 
 When DCR is enabled, the platform will automatically:
 
-1. Discover the authorization and token endpoints based on the pack's declared MCP servers and network domains.
+1. Discover the authorization and token endpoints based on the connector's declared MCP servers and network domains.
 2. Register OAuth client credentials (client ID and secret) with the provider.
 
 This means you don't need to manually obtain or enter a client ID and secret, and the `authorizationUrl` and `tokenUrl` fields become optional.
@@ -318,7 +318,7 @@ connector.setUserAuthentication({
 ```
 
 !!! warning "Not supported in local testing"
-    Dynamic Client Registration is not supported when [testing locally][cli] with the `packs execute` command. You will need to upload your Pack to test this feature.
+    Dynamic Client Registration is not supported when [testing locally][cli] with the `shp execute` command. You will need to upload your plugin to test this feature.
 
 
 ## Client credentials flow {: #client_credentials}
@@ -335,7 +335,7 @@ connector.setSystemAuthentication({
 });
 ```
 
-If using system-wide authentication you'll need to set the client ID and secret in the Pack settings. If using per-user authentication the user will be prompted for their client ID and secret when connecting their account.
+If using system-wide authentication you'll need to set the client ID and secret in the connector settings. If using per-user authentication the user will be prompted for their client ID and secret when connecting their account.
 
 Like with the Authorization Code flow, a variety of other advanced options are also available to support non-standard OAuth2 implementations. See the class [`OAuth2ClientCredentialsAuthentication`][OAuth2ClientCredentialsAuthentication] for more information.
 

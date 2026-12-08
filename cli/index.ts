@@ -4,6 +4,7 @@ import type {Argv} from 'yargs';
 import {ConnectorAccessOptions} from './connector_access';
 import {DEFAULT_API_ENDPOINT} from './config_storage';
 import {DEFAULT_GIT_TAG} from './config_storage';
+import {DEFAULT_MANIFEST_FILE} from './helpers';
 import {DEFAULT_MAX_ROWS} from '../testing/execution';
 import {DEFAULT_OAUTH_SERVER_PORT} from '../testing/auth';
 import {DEFAULT_TIMER_STRATEGY} from './config_storage';
@@ -40,7 +41,7 @@ const ApiTokenArg = {
 
 const ApiEndpointArg = {
   string: true,
-  desc: `API endpoint to use for the operation (default: ${DEFAULT_API_ENDPOINT}). Required for single-tenant instances. Can also be set persistently via \`packs setOption <manifestFile> apiEndpoint <url>\`.`,
+  desc: `API endpoint to use for the operation (default: ${DEFAULT_API_ENDPOINT}). Required for single-tenant instances. Can also be set persistently via \`setOption <manifestFile> apiEndpoint <url>\`.`,
   alias: 'codaApiEndpoint',
 };
 
@@ -58,18 +59,18 @@ const YesArg = {
 
 const CommandExamples: Record<string, Array<[string, string]>> = {
   execute: [
-    ['$0 execute pack.ts MyFormula "arg1"', 'Run a formula with mocked or live HTTP as configured.'],
-    ['$0 execute pack.ts MySyncTable --maxRows 10', 'Sync a table and cap the number of rows.'],
+    ['$0 execute index.ts MyFormula "arg1"', 'Run a formula with mocked or live HTTP as configured.'],
+    ['$0 execute index.ts MySyncTable --maxRows 10', 'Sync a table and cap the number of rows.'],
   ],
-  auth: [['$0 auth pack.ts', 'Start local auth setup for the Pack.']],
+  auth: [['$0 auth index.ts', 'Start local auth setup for the Pack.']],
   init: [
-    ['$0 init', 'Scaffold pack.ts and related starter files in the current directory.'],
-    ['$0 init --yes', 'Skip the overwrite prompt (replaces pack.ts and other starter files).'],
+    ['$0 init', 'Scaffold index.ts and related starter files in the current directory.'],
+    ['$0 init --yes', 'Skip the overwrite prompt (replaces index.ts and other starter files).'],
   ],
   extensions: [['$0 extensions vscode', 'Install VS Code snippets for Packs.']],
   clone: [
     ['$0 clone 1234', 'Download the latest Pack Studio source into this directory.'],
-    ['$0 clone https://docs.superhuman.com/p/1234 --yes', 'Overwrite pack.ts without prompting.'],
+    ['$0 clone https://docs.superhuman.com/p/1234 --yes', 'Overwrite index.ts without prompting.'],
     [
       '$0 clone https://my-company.coda.io/p/1234 --apiEndpoint https://my-company.coda.io',
       'Clone a Pack from a single-tenant instance.',
@@ -82,51 +83,51 @@ const CommandExamples: Record<string, Array<[string, string]>> = {
   ],
   whoami: [['$0 whoami', 'Print the account and token currently registered.']],
   agent: [
-    ['$0 agent chat pack.ts "what can you do?"', 'Run your installed agent and print its reply.'],
-    ['$0 agent chat pack.ts --new "start over"', 'Start a new chat instead of continuing the last one.'],
-    ['$0 agent install pack.ts', 'Install the latest uploaded agent version to your account.'],
-    ['$0 agent logs pack.ts', 'Show recent logs for the installed agent.'],
+    ['$0 agent chat index.ts "what can you do?"', 'Run your installed agent and print its reply.'],
+    ['$0 agent chat index.ts --new "start over"', 'Start a new chat instead of continuing the last one.'],
+    ['$0 agent install index.ts', 'Install the latest uploaded agent version to your account.'],
+    ['$0 agent logs index.ts', 'Show recent logs for the installed agent.'],
   ],
   build: [
-    ['$0 build pack.ts', 'Compile the Pack bundle locally.'],
-    ['$0 build pack.ts --outputDir dist', 'Write the bundle to a directory.'],
+    ['$0 build index.ts', 'Compile the Pack bundle locally.'],
+    ['$0 build index.ts --outputDir dist', 'Write the bundle to a directory.'],
   ],
   upload: [
-    ['$0 upload pack.ts', 'Build and upload a new Pack version.'],
-    ['$0 upload pack.ts --notes "Fix formula errors"', 'Upload with version notes.'],
+    ['$0 upload index.ts', 'Build and upload a new Pack version.'],
+    ['$0 upload index.ts --notes "Fix formula errors"', 'Upload with version notes.'],
   ],
   create: [
-    ['$0 create pack.ts --name "My Pack"', 'Create a Pack and write its id to .coda-pack.json.'],
-    ['$0 create pack.ts --allowedAgents', 'Create a connector that no agents can use.'],
+    ['$0 create index.ts --name "My Pack"', 'Create a Pack and write its id to .coda-pack.json.'],
+    ['$0 create index.ts --allowedAgents', 'Create a connector that no agents can use.'],
     [
-      '$0 create pack.ts --allowedAgents 1234 5678',
+      '$0 create index.ts --allowedAgents 1234 5678',
       'Create a connector that only the specified agent Pack IDs can use.',
     ],
-    ['$0 create pack.ts --workspace ws-abc123', 'Create the Pack in a specific workspace.'],
+    ['$0 create index.ts --workspace ws-abc123', 'Create the Pack in a specific workspace.'],
   ],
   settings: [
-    ['$0 settings get pack.ts', 'Read Pack settings from the server.'],
-    ['$0 settings update pack.ts --name "My Pack"', 'Update Pack settings after confirmation.'],
+    ['$0 settings get index.ts', 'Read Pack settings from the server.'],
+    ['$0 settings update index.ts --name "My Pack"', 'Update Pack settings after confirmation.'],
     ['$0 settings get --packIdOrUrl 1234', 'Read settings for a specific Pack.'],
     [
-      '$0 settings update pack.ts --allowedAgents 1234',
+      '$0 settings update index.ts --allowedAgents 1234',
       'Replace the whole agent list. Agents not in the list lose access.',
     ],
-    ['$0 settings update pack.ts --allowAllAgents', 'Let every agent use the connector.'],
+    ['$0 settings update index.ts --allowAllAgents', 'Let every agent use the connector.'],
   ],
   link: [
     ['$0 link . 1234', 'Associate this directory with an existing Pack.'],
     ['$0 link . 5678 --yes', 'Overwrite an existing Pack id without prompting.'],
   ],
-  validate: [['$0 validate pack.ts', 'Validate the Pack definition without uploading.']],
+  validate: [['$0 validate index.ts', 'Validate the Pack definition without uploading.']],
   release: [
-    ['$0 release pack.ts 1.2.3 --notes "Bug fixes"', 'Release a specific uploaded version.'],
-    ['$0 release pack.ts --notes "Bug fixes" --yes', 'Release from a non-main branch without prompting.'],
-    ['$0 release pack.ts --use-latest --notes "Bug fixes"', 'Release the latest uploaded version.'],
+    ['$0 release index.ts 1.2.3 --notes "Bug fixes"', 'Release a specific uploaded version.'],
+    ['$0 release index.ts --notes "Bug fixes" --yes', 'Release from a non-main branch without prompting.'],
+    ['$0 release index.ts --use-latest --notes "Bug fixes"', 'Release the latest uploaded version.'],
   ],
   setOption: [
-    ['$0 setOption pack.ts gitTag true', 'Create git tags on future releases.'],
-    ['$0 setOption pack.ts apiEndpoint https://my-company.coda.io', 'Pin a single-tenant API endpoint.'],
+    ['$0 setOption index.ts gitTag true', 'Create git tags on future releases.'],
+    ['$0 setOption index.ts apiEndpoint https://my-company.coda.io', 'Pin a single-tenant API endpoint.'],
   ],
 };
 
@@ -163,7 +164,7 @@ export const commands: yargs.CommandModule[] = [
     builder: {
       fetch: {
         boolean: true,
-        desc: 'Actually fetch http requests instead of using mocks. Run "packs auth" first to set up credentials.',
+        desc: 'Actually fetch http requests instead of using mocks. Run `auth` first to set up credentials.',
         default: true,
       },
       vm: {
@@ -219,11 +220,7 @@ export const commands: yargs.CommandModule[] = [
       agent: {
         boolean: true,
         default: false,
-        desc: 'Scaffold an agent pack (sdk.newAgent()) instead of a formula pack. No git or network template install needed.',
-      },
-      name: {
-        string: true,
-        desc: 'Agent name used in the scaffolded pack.ts (with --agent). Defaults to the directory name.',
+        desc: 'Scaffold an agent pack (sdk.newAgent()) instead of a formula pack.',
       },
     },
     handler: handleInit as any,
@@ -435,7 +432,7 @@ export const commands: yargs.CommandModule[] = [
           command: 'get [manifestFile]',
           describe: 'Read Pack settings',
           builder: {
-            manifestFile: {string: true, default: 'pack.ts', describe: 'Pack definition file.'},
+            manifestFile: {string: true, default: DEFAULT_MANIFEST_FILE, describe: 'Pack definition file.'},
             packIdOrUrl: {
               string: true,
               requiresArg: true,
@@ -451,7 +448,7 @@ export const commands: yargs.CommandModule[] = [
           describe:
             'Update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Pack Studio.',
           builder: {
-            manifestFile: {string: true, default: 'pack.ts', describe: 'Pack definition file.'},
+            manifestFile: {string: true, default: DEFAULT_MANIFEST_FILE, describe: 'Pack definition file.'},
             packIdOrUrl: {
               string: true,
               requiresArg: true,
@@ -512,7 +509,7 @@ export const commands: yargs.CommandModule[] = [
       gitTag: {
         boolean: true,
         alias: 'g',
-        describe: `Create a git tag for this release (default: ${DEFAULT_GIT_TAG}). Can also be enabled by default via \`packs setOption <manifestFile> gitTag true\``,
+        describe: `Create a git tag for this release (default: ${DEFAULT_GIT_TAG}). Can also be enabled by default via \`shp setOption <manifestFile> gitTag true\``,
       },
       apiToken: ApiTokenArg,
       apiEndpoint: ApiEndpointArg,

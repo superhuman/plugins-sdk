@@ -452,7 +452,7 @@ To associate an error with a row return it at the corresponding index in the `re
 
 ## Require additional OAuth scopes
 
-If your Pack uses [OAuth authentication][oauth] it may require that the user to approve additional permissions (scopes) in order to make the edits. Users can be hesitant to allow Packs to made changes to their data, so it can be useful to only request these scopes when the user begins making edits using two-way sync. This can be done by using incremental authorization, and you can learn more in the [OAuth guide][incremental_two_way].
+If your connector uses [OAuth authentication][oauth] it may require that the user to approve additional permissions (scopes) in order to make the edits. Users can be hesitant to allow connectors to made changes to their data, so it can be useful to only request these scopes when the user begins making edits using two-way sync. This can be done by using incremental authorization, and you can learn more in the [OAuth guide][incremental_two_way].
 
 
 [sync_tables]: index.md

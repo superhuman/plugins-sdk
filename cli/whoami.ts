@@ -18,7 +18,7 @@ export async function handleWhoami({apiToken, apiEndpoint}: ArgumentsCamelCase<W
   if (!apiToken) {
     apiToken = getApiKey(apiEndpoint);
     if (!apiToken) {
-      return printAndExit('Error: Missing API token.\n  packs register --apiToken <token>');
+      return printAndExit('Error: Missing API token.\n  shp register --apiToken <token>');
     }
   }
 

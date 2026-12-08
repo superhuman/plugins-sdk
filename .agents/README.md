@@ -14,7 +14,7 @@ The bundle contains no MCP server and needs no credentials to install.
 | `connector-tools`       | Add formulas, actions, and sync tables to a connector.                 |
 | `connector-test-upload` | Execute, validate, upload, and test a connector in Go.                 |
 
-The skills use the `plugins` CLI and support older SDK versions, which name it `packs`.
+The skills use the `shp` CLI. If `node_modules/.bin/shp` is missing, they use `packs`.
 
 ## Install
 
@@ -31,7 +31,7 @@ Restart the ChatGPT desktop app. Open the Plugins Directory, choose the
 **Superhuman** marketplace, and install **Superhuman Plugins SDK**. To install
 from the terminal instead, run `codex plugin add plugins-sdk@superhuman`. A
 checkout of the SDK repository opened in Codex also shows this marketplace. The skills run
-Node.js and the `plugins` CLI, so use them in a local thread.
+Node.js and the `shp` CLI, so use them in a local thread.
 
 To install only the skills in Codex, copy them into your user skill directory. Review any existing
 folders with the same names before replacing them. If you followed an earlier version

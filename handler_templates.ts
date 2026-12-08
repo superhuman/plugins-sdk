@@ -393,8 +393,8 @@ export function untransformBody(body: any, schema: Schema | undefined): any {
 }
 
 /**
- * Reverses the transformation of schema object keys to the values expected by the pack.
- * Useful when passing in a list of keys from Superhuman Docs -> Pack, such as when sending the aggregated
+ * Reverses the transformation of schema object keys to the values expected by the plugin.
+ * Useful when passing in a list of keys from Superhuman Docs -> plugin, such as when sending the aggregated
  * sync table update payload.
  */
 export function untransformKeys(keys: string[], schema: Schema | undefined): string[] {

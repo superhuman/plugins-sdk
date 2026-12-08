@@ -12,4 +12,4 @@ search:
 
 > **DefaultTriggerDefinition** = [`EventTriggerDefinition`](EventTriggerDefinition.md) \| [`ScheduleTriggerDefinition`](../interfaces/ScheduleTriggerDefinition.md) \| [`WhileWritingTriggerDefinition`](../interfaces/WhileWritingTriggerDefinition.md)
 
-A trigger included with a pack's agent by default.
+A trigger included with a plugin's agent by default.

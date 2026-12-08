@@ -26,6 +26,7 @@ import {parsePackSettingsUpdate} from '../cli/pack_settings';
 import path from 'path';
 import {rejects} from 'assert';
 import sinon from 'sinon';
+import templates from '../documentation/generated/templates.json';
 import * as testingHelpers from '../testing/helpers';
 import {tmpdir} from 'os';
 import {tryGetIvm} from '../testing/ivm_wrapper';
@@ -60,7 +61,7 @@ describe('Headless CLI', () => {
       confirmOrFail({
         yes: true,
         prompt: 'Overwrite? (y/N)',
-        example: 'packs clone 1234 --yes',
+        example: 'shp clone 1234 --yes',
         interactive: false,
       });
     });
@@ -69,15 +70,15 @@ describe('Headless CLI', () => {
       try {
         confirmOrFail({
           yes: false,
-          prompt: 'Overwrite pack.ts? (y/N)',
-          example: 'packs clone 1234 --yes',
+          prompt: 'Overwrite index.ts? (y/N)',
+          example: 'shp clone 1234 --yes',
           interactive: false,
         });
         assert.fail('expected printAndExit');
       } catch {
         assert.equal(exitCode, 1);
         assert.include(exitMessage, 'Pass --yes to continue without a prompt.');
-        assert.include(exitMessage, 'packs clone 1234 --yes');
+        assert.include(exitMessage, 'shp clone 1234 --yes');
       }
     });
   });
@@ -86,7 +87,7 @@ describe('Headless CLI', () => {
     for (const allowedAgentIds of [[], [1234, 5678], undefined]) {
       it(`sets connector access when allowedAgentIds is ${JSON.stringify(allowedAgentIds)}`, async () => {
         const manifestDir = await fsExtra.mkdtemp(path.join(tmpdir(), 'packs-create-'));
-        const manifestFile = path.join(manifestDir, 'pack.ts');
+        const manifestFile = path.join(manifestDir, 'index.ts');
         await fsExtra.writeFile(manifestFile, '');
         sinon.stub(configStorage, 'getPackId').returns(undefined);
         const storePackId = sinon.stub(configStorage, 'storePackId');
@@ -138,7 +139,7 @@ describe('Headless CLI', () => {
         try {
           const args = {
             ...flags,
-            manifestFile: '/pack/pack.ts',
+            manifestFile: '/pack/index.ts',
             packIdOrUrl: '1234',
             apiEndpoint: 'https://coda.io',
             apiToken: 'token',
@@ -169,7 +170,7 @@ describe('Headless CLI', () => {
     ]) {
       it(`parses connector access for ${operation}: ${flags.join(' ')}`, async () => {
         const manifestDir = await fsExtra.mkdtemp(path.join(tmpdir(), 'packs-access-'));
-        const manifestFile = path.join(manifestDir, 'pack.ts');
+        const manifestFile = path.join(manifestDir, 'index.ts');
         await fsExtra.writeFile(manifestFile, '');
         sinon.stub(configStorage, 'getPackId').returns(undefined);
         sinon.stub(configStorage, 'storePackId');
@@ -674,7 +675,7 @@ describe('Headless CLI', () => {
           const args = [
             'settings',
             operation,
-            '/my-pack/pack.ts',
+            '/my-pack/index.ts',
             '--apiEndpoint',
             'https://tenant.example.com',
             '--apiToken',
@@ -724,7 +725,7 @@ describe('Headless CLI', () => {
           .command(commands)
           .strict()
           .exitProcess(false)
-          .parseAsync(['settings', 'get', '/my-pack/pack.ts', '--apiToken', 'token']);
+          .parseAsync(['settings', 'get', '/my-pack/index.ts', '--apiToken', 'token']);
       } catch {
         // printAndExit
       }
@@ -806,7 +807,7 @@ describe('Headless CLI', () => {
       {
         name: 'points to settings get when the values cannot be reread',
         rereadFails: true,
-        expected: 'packs settings get',
+        expected: 'shp settings get',
       },
     ]) {
       it(name, async () => {
@@ -855,18 +856,12 @@ describe('Headless CLI', () => {
       originalDirectory = process.cwd();
       projectDirectory = fsExtra.mkdtempSync(path.join(tmpdir(), 'packs-clone-'));
       process.chdir(projectDirectory);
-      fsExtra.outputJsonSync('node_modules/@superhuman/plugins-examples/package.json', {
-        devDependencies: {typescript: '5.1.6'},
-      });
-      fsExtra.outputFileSync('node_modules/@superhuman/plugins-examples/examples/template/pack.ts', templateSource);
-      fsExtra.outputFileSync('node_modules/mold-source-map/package.json', '{\n"main": "index.js"\n}');
       spawnStub = sinon.stub(helpers, 'spawnProcess').returns({status: 0} as any);
-      spawnStub.withArgs('npm -v', {stdio: 'pipe'}).returns({status: 0, stdout: Buffer.from('10.0.0\n')} as any);
       spawnStub
         .withArgs('npm list @superhuman/plugins-sdk @codahq/packs-sdk --depth=0 --json --long', {stdio: 'pipe'})
         .returns({status: 1, stdout: Buffer.from('{}')} as any);
       sinon.stub(helpers, 'isTestCommand').returns(true);
-      getPackSourceCode = sinon.stub().resolves({files: [{filename: 'pack.ts', url: 'https://example.com/pack.ts'}]});
+      getPackSourceCode = sinon.stub().resolves({files: [{filename: 'index.ts', url: 'https://example.com/index.ts'}]});
       sinon.stub(helpers, 'createCodaClient').returns({
         listPackVersions: sinon.stub().resolves({items: [{packVersion: '1.0.0'}]}),
         getPackSourceCode,
@@ -962,7 +957,7 @@ describe('Headless CLI', () => {
         }
 
         assert.equal(exitCode, 0, exitMessage);
-        assert.equal(fsExtra.readFileSync('pack.ts', 'utf-8'), source);
+        assert.equal(fsExtra.readFileSync('index.ts', 'utf-8'), source);
         assert.isTrue(
           spawnStub.calledWithExactly(
             `npm install --save-exact @superhuman/plugins-sdk@${sdkVersion} ` +
@@ -994,8 +989,8 @@ describe('Headless CLI', () => {
           });
         }
 
-        assert.equal(fsExtra.readFileSync('pack.ts', 'utf-8'), templateSource);
-        assert.isTrue(spawnStub.calledWithExactly('npm install --save @superhuman/plugins-sdk'));
+        assert.equal(fsExtra.readFileSync('index.ts', 'utf-8'), templates['connector.ts']);
+        assert.isTrue(spawnStub.calledWithExactly(`npm install --save @superhuman/plugins-sdk@${sdkVersion}`));
         assert.isFalse(spawnStub.args.some(args => args[0].includes('@codahq/packs-sdk')));
       });
     }
@@ -1006,8 +1001,8 @@ describe('Headless CLI', () => {
     // overwrite guard without doing any real npm work.
     const SPAWN_SENTINEL = 'spawnProcess was called';
 
-    it('aborts before doing any work when pack.ts already exists and is not confirmed', async () => {
-      sinon.stub(fsExtra, 'existsSync').callsFake(p => String(p).endsWith('pack.ts'));
+    it('aborts before doing any work when index.ts already exists and is not confirmed', async () => {
+      sinon.stub(fsExtra, 'existsSync').callsFake(p => String(p).endsWith('index.ts'));
       sinon.stub(confirm, 'isInteractive').returns(false);
       const spawnStub = sinon.stub(helpers, 'spawnProcess');
 
@@ -1019,12 +1014,12 @@ describe('Headless CLI', () => {
       }
 
       assert.equal(exitCode, 1);
-      assert.include(exitMessage, 'pack.ts file already exists');
+      assert.include(exitMessage, 'index.ts file already exists');
       assert.isFalse(spawnStub.called, 'should not run npm work after aborting');
     });
 
-    it('asks to confirm the overwrite and passes yes through when pack.ts exists', async () => {
-      sinon.stub(fsExtra, 'existsSync').callsFake(p => String(p).endsWith('pack.ts'));
+    it('asks to confirm the overwrite and passes yes through when index.ts exists', async () => {
+      sinon.stub(fsExtra, 'existsSync').callsFake(p => String(p).endsWith('index.ts'));
       const confirmStub = sinon.stub(confirm, 'confirmOrFail');
       sinon.stub(helpers, 'spawnProcess').throws(new Error(SPAWN_SENTINEL));
 
@@ -1037,10 +1032,53 @@ describe('Headless CLI', () => {
       assert.isTrue(confirmStub.calledOnce);
       const args = confirmStub.firstCall.firstArg;
       assert.equal(args.yes, true);
-      assert.include(args.prompt, 'pack.ts file already exists');
+      assert.include(args.prompt, 'index.ts file already exists');
     });
 
-    it('does not ask to confirm when pack.ts does not exist', async () => {
+    describe('scaffolding', () => {
+      let originalDirectory: string;
+      let projectDirectory: string;
+      let spawnStub: sinon.SinonStub;
+      let sdkVersion: string;
+
+      before(async () => {
+        const packageJson = await import('' + '../package.json');
+        sdkVersion = packageJson.version as string;
+      });
+
+      beforeEach(() => {
+        originalDirectory = process.cwd();
+        projectDirectory = fsExtra.mkdtempSync(path.join(tmpdir(), 'packs-init-'));
+        process.chdir(projectDirectory);
+        spawnStub = sinon.stub(helpers, 'spawnProcess').returns({status: 0} as any);
+        spawnStub.withArgs('npm list @superhuman/plugins-sdk --depth=0').returns({status: 1} as any);
+        sinon.stub(helpers, 'isTestCommand').returns(true);
+      });
+
+      afterEach(() => {
+        process.chdir(originalDirectory);
+        fsExtra.removeSync(projectDirectory);
+      });
+
+      for (const {description, agent, template} of [
+        {description: 'connector', agent: false, template: templates['connector.ts']},
+        {description: 'agent', agent: true, template: templates['agent.ts']},
+      ]) {
+        it(`writes the ${description} template with the same setup as any other init`, async () => {
+          await handleInit({agent});
+
+          assert.equal(fsExtra.readFileSync('index.ts', 'utf-8'), template);
+          assert.include(fsExtra.readFileSync('.gitignore', 'utf-8'), '.coda-credentials.json');
+          assert.isFalse(fsExtra.existsSync('tsconfig.json'));
+          assert.deepEqual(
+            spawnStub.args.map(args => args[0]),
+            ['npm list @superhuman/plugins-sdk --depth=0', `npm install --save @superhuman/plugins-sdk@${sdkVersion}`],
+          );
+        });
+      }
+    });
+
+    it('does not ask to confirm when index.ts does not exist', async () => {
       sinon.stub(fsExtra, 'existsSync').returns(false);
       const confirmStub = sinon.stub(confirm, 'confirmOrFail');
       sinon.stub(helpers, 'spawnProcess').throws(new Error(SPAWN_SENTINEL));
@@ -1069,18 +1107,18 @@ describe('Headless CLI', () => {
       }
       assert.equal(exitCode, 1);
       assert.include(exitMessage, 'No API token specified.');
-      assert.include(exitMessage, 'packs register --apiToken <token>');
+      assert.include(exitMessage, 'shp register --apiToken <token>');
     });
   });
 
   describe('release', () => {
     const PROJECT_DIR = '/myproject';
-    const MANIFEST_FILE = `${PROJECT_DIR}/pack.ts`;
+    const MANIFEST_FILE = `${PROJECT_DIR}/index.ts`;
 
     beforeEach(() => {
       mockFs({
         [PROJECT_DIR]: {
-          'pack.ts': 'export const pack = {};',
+          'index.ts': 'export const pack = {};',
           '.coda-pack.json': JSON.stringify({packId: 12345}),
         },
       });
@@ -1196,7 +1234,7 @@ describe('Headless CLI', () => {
 
     async function install(args: Partial<Parameters<typeof handleAgentInstall>[0]>) {
       await handleAgentInstall({
-        manifestPath: path.join(manifestDir, 'pack.ts'),
+        manifestPath: path.join(manifestDir, 'index.ts'),
         apiEndpoint,
         apiToken: 'test-token',
         $0: '',
@@ -1354,7 +1392,7 @@ describe('Headless CLI', () => {
       try {
         // 60 polls trip the 5-minute cap and end the loop; earlier polls exercise the follow logic.
         const done = handleAgentLogs({
-          manifestPath: 'pack.ts',
+          manifestPath: 'index.ts',
           tenant: 'bt-1',
           instance: 'agent-1',
           tail: true,
@@ -1391,7 +1429,7 @@ describe('Headless CLI', () => {
 
       try {
         await handleAgentLogs({
-          manifestPath: 'pack.ts',
+          manifestPath: 'index.ts',
           apiEndpoint,
           apiToken: 'test-token',
           $0: '',
@@ -1417,7 +1455,7 @@ describe('Headless CLI', () => {
 
       try {
         await handleAgentLogs({
-          manifestPath: 'pack.ts',
+          manifestPath: 'index.ts',
           apiEndpoint,
           apiToken: 'test-token',
           $0: '',
@@ -1429,7 +1467,7 @@ describe('Headless CLI', () => {
       }
 
       sinon.assert.notCalled(createClient);
-      assert.include(exitMessage, 'packs agent install pack.ts');
+      assert.include(exitMessage, 'shp agent install index.ts');
     });
 
     it('rejects a lone instance flag instead of pairing it with a looked-up tenant', async () => {
@@ -1438,7 +1476,7 @@ describe('Headless CLI', () => {
 
       try {
         await handleAgentLogs({
-          manifestPath: 'pack.ts',
+          manifestPath: 'index.ts',
           instance: 'agent-1',
           apiEndpoint,
           apiToken: 'test-token',
@@ -1465,7 +1503,7 @@ describe('Headless CLI', () => {
 
     function writeAgentPack() {
       dir = fsExtra.mkdtempSync(path.join(__dirname, 'packs', '.tmp-validate-connectors-'));
-      manifestFile = path.join(dir, 'pack.ts');
+      manifestFile = path.join(dir, 'index.ts');
       fsExtra.writeFileSync(
         manifestFile,
         [
@@ -1553,7 +1591,7 @@ describe('Headless CLI', () => {
       await rejects(validate({checkConnectors: false}), /Pack initialization failed/);
 
       assert.equal(exitCode, 1);
-      assert.include(exitMessage, 'pack.ts:3:7');
+      assert.include(exitMessage, 'index.ts:3:7');
       assert.include(exitMessage, 'Unable to compile Pack: Error: Pack initialization failed');
       sinon.assert.calledOnce(printAndExitStub);
       assert.deepEqual(createdClientArgs, []);

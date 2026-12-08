@@ -5,7 +5,7 @@ description: Teach your connector how to crawl the data structures during indexi
 
 # Crawl related tables
 
-Users want to access all their essential data in the knowledge layer, ideally with as little setup as possible. If your connector can sync all of the records the user has access to by default, then no further work is required. However, suppose some of your sync tables return only a subset of records per sync. In that case, you'll need to provide additional metadata in your Pack to enable the knowledge layer to crawl the entire dataset.
+Users want to access all their essential data in the knowledge layer, ideally with as little setup as possible. If your connector can sync all of the records the user has access to by default, then no further work is required. However, suppose some of your sync tables return only a subset of records per sync. In that case, you'll need to provide additional metadata in your connector to enable the knowledge layer to crawl the entire dataset.
 
 ## Example
 

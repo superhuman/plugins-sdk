@@ -1,4 +1,3 @@
-dist
 documentation
 # Pipenv writes 4-space JSON lockfiles.
 Pipfile.lock

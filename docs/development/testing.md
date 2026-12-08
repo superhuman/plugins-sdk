@@ -1,35 +1,35 @@
 ---
 nav: Testing
-description: Make sure your Pack is working correctly by testing it in a doc or locally.
+description: Make sure your plugin is working correctly by testing it in a doc or locally.
 ---
 
 # Testing your code
 
 ## In the browser
 
-Packs built using the web editor in the Pack Studio can only be run and tested in a live doc. Since users will always use a released version of your Pack, you can continue to build and test new versions without affecting existing users. To configure a doc to always use the latest version of your Pack, regardless of what's released, follow these steps:
+Plugins built using the web editor in the Pack Studio can only be run and tested in a live doc. Since users will always use a released version of your plugin, you can continue to build and test new versions without affecting existing users. To configure a doc to always use the latest version of your plugin, regardless of what's released, follow these steps:
 
 1. Open the doc you want to use for testing.
-1. Open the Pack in the sidebar.
-1. Open the **Settings** tab of the Pack.
+1. Open the plugin in the sidebar.
+1. Open the **Settings** tab of the plugin.
 1. Click on the **View logs** button.
 1. Click the gear icon (:octicons-gear-16:) to open the **Pack maker settings** dialog.
 1. In the **Installed in this doc** dropdown select **Latest Version**.
 
-We recommend building out a dedicated doc for testing, which you can use to validate that your Pack is working as expected. Use your Pack with a variety of inputs, and compare the output to an expected value.
+We recommend building out a dedicated doc for testing, which you can use to validate that your plugin is working as expected. Use your plugin with a variety of inputs, and compare the output to an expected value.
 
 ## On your local machine {: #local}
 
-When developing locally using the [`packs` CLI][cli], you can leverage some utilities in the SDK to help you write unit tests and integration tests for your Pack. These utilities include:
+When developing locally using the [plugins CLI][cli], you can leverage some utilities in the SDK to help you write unit tests and integration tests for your plugin. These utilities include:
 
-- Helper functions to execute a specific formula or sync from your pack definition.
+- Helper functions to execute a specific formula or sync from your plugin definition.
 - Mock fetchers (using `sinon`) to simulate HTTP requests and responses.
 - Validation of formula inputs and return values to help catch bugs both in your test code and your formula logic.
 - Hooks to apply authentication to HTTP requests for integration tests.
 
-You'll find testing and development utilities in `packs-sdk/dist/development`.
+You'll find testing and development utilities in `@superhuman/plugins-sdk/dist/development`.
 
-The primary testing utilities are `executeFormulaFromPackDef` and `executeSyncFormula`. You provide the name of a formula, a reference to your Pack definition, and a parameter list, and the utility will execute the formula for you, validate the return value, and return it to you for further assertions. These utilities provide sane default execution contexts, and in the case of a sync, will execute your sync formula repeatedly for each page of results, simulating what a real sync will do.
+The primary testing utilities are `executeFormulaFromPackDef` and `executeSyncFormula`. You provide the name of a formula, a reference to your plugin definition, and a parameter list, and the utility will execute the formula for you, validate the return value, and return it to you for further assertions. These utilities provide sane default execution contexts, and in the case of a sync, will execute your sync formula repeatedly for each page of results, simulating what a real sync will do.
 
 By default, these utilities will use an execution environment that includes a mock fetcher that will not actually make HTTP requests. You can pass your own mock fetcher if you wish to configure and inspect the mock requests.
 
@@ -54,7 +54,7 @@ describe('Simple Formula', () => {
 
 ### Formula unit test with mock fetcher
 
-A more interesting example is for a Pack that does make some kind of HTTP request using the fetcher. Here we set up a mock execution context, register a fake response on it, and pass our pre-configured mock fetcher when executing our formula.
+A more interesting example is for a plugin that does make some kind of HTTP request using the fetcher. Here we set up a mock execution context, register a fake response on it, and pass our pre-configured mock fetcher when executing our formula.
 
 ```ts
 import type {MockExecutionContext} from '@superhuman/plugins-sdk/dist/development';
@@ -138,7 +138,7 @@ describe('Sync Formula', () => {
 
 ### Integration test {: #integration}
 
-If you wish to write an end-to-end integration test that actually hits the third-party API that you Pack interacts with, you can simply pass `useRealFetcher: true` when using these test utilities. The execution context will include a fetcher that will make real HTTP requests to whatever urls they are given. For example:
+If you wish to write an end-to-end integration test that actually hits the third-party API that you plugin interacts with, you can simply pass `useRealFetcher: true` when using these test utilities. The execution context will include a fetcher that will make real HTTP requests to whatever urls they are given. For example:
 
 ```ts
 import {assert} from 'chai';
@@ -158,13 +158,13 @@ describe('Formula integration test', () => {
 });
 ```
 
-The fetcher will apply authentication to these requests if you have configured authentication locally using `packs auth`. For this to work you must specify the `manifestPath` and set it to the path of your Pack definition file. Credentials are loaded from `.coda-credentials.json` in that file's directory.
+The fetcher will apply authentication to these requests if you have configured authentication locally using `shp auth`. For this to work you must specify the `manifestPath` and set it to the path of your plugin definition file. Credentials are loaded from `.coda-credentials.json` in that file's directory.
 
 ### Return value validation
 
-By default, these testing utility functions will validate return values after executing your Pack formulas. This validation checks that the values you actually return from your formula implementations match the schema you have written. This helps find bugs in your code and also helps catch subtle issues in how your values might be interpreted in the application when your Pack is executed for real.
+By default, these testing utility functions will validate return values after executing your plugin formulas. This validation checks that the values you actually return from your formula implementations match the schema you have written. This helps find bugs in your code and also helps catch subtle issues in how your values might be interpreted in the application when your plugin is executed for real.
 
-This validation can also help ensure that your test code correctly simulates responses from the API that you're integrating with. For instance, while developing our Pack, you may have been regularly exercising your formula code by running `packs execute` frequently and you're confident that your code works correctly when run against the real API. Then you go to write unit tests for you Pack and you define some fake response objects, but you forget some required fields or you specified a field as an array when it should be a comma-separated list. If your fake response result in your Pack is returning a value that doesn't match the schema you defined, the validator will catch these and notify you.
+This validation can also help ensure that your test code correctly simulates responses from the API that you're integrating with. For instance, while developing our plugin, you may have been regularly exercising your formula code by running `shp execute` frequently and you're confident that your code works correctly when run against the real API. Then you go to write unit tests for you plugin and you define some fake response objects, but you forget some required fields or you specified a field as an array when it should be a comma-separated list. If your fake response result in your plugin is returning a value that doesn't match the schema you defined, the validator will catch these and notify you.
 
 The validator will check for things like:
 
@@ -173,7 +173,7 @@ The validator will check for things like:
 - Are all properties that are declared as `required` in the schema present and non-empty?
 - If the schema for a property declares a `codaType` type hint, can the value actually be interpreted as the hinted type? For example, if you declare a property as a string and give a hint type of `ValueType.DateTime`, the validator will try to parse the value as a datetime and give an error if that fails.
 
-The validator does not perfectly represent how the platform will process your return values at runtime but is intended to help catch the most common bugs so that you can fix them before uploading your Pack.
+The validator does not perfectly represent how the platform will process your return values at runtime but is intended to help catch the most common bugs so that you can fix them before uploading your plugin.
 
 If desired, you can disable return value validation by passing `validateResult: false` in the `ExecuteOptions` argument of these testing utilities.
 

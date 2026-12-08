@@ -65,7 +65,7 @@ Supported formats:
 - **Text**, such as TXT, Markdown, CSV, and code files
 - **Office documents**, such as DOCX, XLSX, PPTX, and PDF
 
-The file content arrives with the rest of the context. Nothing in the Pack turns this on.
+The file content arrives with the rest of the context.
 
 !!! warning "Files stay in the conversation"
     The agent can read an uploaded file. It can't hand that file to a connector, for example to upload it to a storage service or attach it to a ticket.

@@ -9,7 +9,7 @@ cSpell:words: FedEx textarea DLP
 
 # Build your first agent for Superhuman Go
 
-This tutorial builds an agent with the Packs SDK and installs it in :superhuman-go: Go. You'll set up a project, write the code, and try the result.
+This tutorial builds an agent with the Plugins SDK and installs it in :superhuman-go: Go. You'll set up a project, write the code, and try the result.
 
 !!! abstract "Goal"
     Build a while-writing agent that watches the page for package tracking numbers and shows a status card for each one.
@@ -28,7 +28,7 @@ This tutorial builds an agent with the Packs SDK and installs it in :superhuman-
 
 ## :fontawesome-solid-laptop-code: Write the code
 
-Now let's add some code to the Pack. If you're using the CLI replace the contents of `pack.ts`, and in the Pack Studio replace the contents of the editor.
+Now let's add some code to the agent. If you're using the CLI replace the contents of `index.ts`, and in the Pack Studio replace the contents of the editor.
 
 === ":material-numeric-1-circle: Add the boilerplate"
 

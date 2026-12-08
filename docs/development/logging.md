@@ -6,7 +6,7 @@ description: How to view and use logs to monitor and debug your connectors and a
 
 Logs are the primary way to debug and troubleshoot your connectors and agents once they are running. Depending on what you're building and where it runs, there are a few different kinds of logs available.
 
-Viewing any of these logs requires **Pack admin** or **Can test** privileges on the underlying Pack. The entries you can see are scoped to a container.
+Viewing any of these logs requires **Pack admin** or **Can test** privileges on the underlying plugin. The entries you can see are scoped to a container.
 
 - **:superhuman-go: Go** - The container is the chat session, so you'll only see entries from your own sessions.
 - **:superhuman-docs: Docs** - The container is the document, so you'll see entries from activity in a document you have access to, even if someone else triggered it.
@@ -30,7 +30,7 @@ The drawer lists recent runs. Expand an **Agent Execution** entry and click **Sh
 These logs can also be accessed using the CLI:
 
 ```sh
-npx packs agent logs pack.ts
+npx shp agent logs index.ts
 ```
 
 The agent logs include tool calls, but only the inputs and outputs. For more detailed logs about those tool calls, including the requests they made, check the [connector logs](#connector-logs) for those connectors.
@@ -59,7 +59,7 @@ Connector logs show the execution of the individual building blocks in a connect
     The connector logs contain information about each time a building block was run in a doc. This includes the formula engine executing a formula, a user triggering an action, or a sync table refreshing. To view them, open the doc with the connector installed and then use one of the options below:
 
     - Open the [Pack maker tools][navigation_connector_maker_tools]{ data-preview } panel
-    - Open the [Pack side panel][navigation_connector_panel]{ data-preview } and click the **View logs** button
+    - Open the [plugin side panel][navigation_connector_panel]{ data-preview } and click the **View logs** button
     - Hover over the broken connector formula and click the **View error details** link
 
     The logs are grouped by invocation, with the latest entries at the top. New log entries are displayed automatically, usually a few seconds after the connector is run, so there's no need to refresh the page or reopen the panel.
@@ -96,7 +96,7 @@ let items = response.body.items;
 console.log("Retrieved %s items.", items.length);
 ```
 
-This is useful for debugging both during development and in production. The Packs runtime only includes a subset of the [full `console` methods][mdn_console], specifically:
+This is useful for debugging both during development and in production. The plugins runtime only includes a subset of the [full `console` methods][mdn_console], specifically:
 
 - `console.debug()`
 - `console.error()`

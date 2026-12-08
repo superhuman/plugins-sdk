@@ -27,7 +27,7 @@ Before a sync table can pull in data it must be added and configured.
 
 === ":superhuman-docs: Docs"
 
-    Sync tables are added directly to the document, usually by dragging them in from the side panel. Navigate to {{ custom.pack_panel_clicks }} and drag the table into the canvas.
+    Sync tables are added directly to the document, usually by dragging them in from the side panel. Open the [connector's side panel][navigation_connector_panel]{ data-preview } and drag the table into the canvas.
 
     <video style="width:auto" loop muted autoplay alt="Recording of adding a sync table." class="screenshot"><source src="site:images/sync_table_use.mp4" type="video/mp4"></source></video>
 
@@ -78,7 +78,7 @@ Each row in a sync table corresponds to an item in an external data source. For 
 
 The item is displayed as a chip in the first column of the sync table, and it contains the complete set of synced data. Properties of the schema designated as [`featuredProperties`][featured] are automatically broken out into their own columns, but these can be removed or added to by the user later.
 
-The schema used in a sync table can be shared by other building blocks in your Pack, like a formula or column format. Even when the schema is only used by the sync table, we recommend you define it as a separate variable in your code for readability and future reuse.
+The schema used in a sync table can be shared by other building blocks in your connector, like a formula or column format. Even when the schema is only used by the sync table, we recommend you define it as a separate variable in your code for readability and future reuse.
 
 ```ts
 const TaskSchema = sdk.makeObjectSchema({
@@ -160,7 +160,7 @@ The name of a sync table is visible to the user, and can only contain letters, n
   {: .yes}
 - For multiple words, use upper camel case. For example, `BugReports`.
   {: .yes}
-- Don't include the Pack name in the name of the table. For example, use `Tasks` instead of `TodoistTasks`.
+- Don't include the connector name in the name of the table. For example, use `Tasks` instead of `TodoistTasks`.
   {: .no}
 - Don't use adjectives in sync table names. For example, `ActiveProducts` or `RecentSales`.<br>
   In these cases it is better to have a single sync table for all items of the same type, and then add parameters that allow users to filter by certain criteria.
@@ -169,7 +169,7 @@ The name of a sync table is visible to the user, and can only contain letters, n
 In some areas of the UI, such as the settings pane, the name will be rewritten to add spaces ("BugReports" => "Bug Reports") for readability.
 
 !!! warning
-    Changing the name of a sync table will break any existing docs that use it. When creating your Pack select your names carefully.
+    Changing the name of a sync table will break any existing docs that use it. When creating your connector select your names carefully.
 
 
 ## Identity {: #identity}
@@ -214,7 +214,7 @@ subgraph coda [ ]
   run(Run sync formula)
   table(Sync table)
   exists{Exists?}
-  subgraph pack [Pack]
+  subgraph pack [Connector]
     request(Fetcher request)
     response(Response)
     results(Results)
@@ -276,7 +276,7 @@ Learn more about this approach in the [two-way sync guide][two_way_sync].
 
 ## Reference rows from other sync tables {: #references}
 
-It's often the case that the different synced items in a Pack are related to each other. For example, a Pack may have sync tables for projects and tasks, where each task belongs to a single project. Using references you can connect these two tables together. References in sync tables work like [relation columns][hc_relations] in regular tables.
+It's often the case that the different synced items in a connector are related to each other. For example, a connector may have sync tables for projects and tasks, where each task belongs to a single project. Using references you can connect these two tables together. References in sync tables work like [relation columns][hc_relations] in regular tables.
 
 A reference must specify the identity of the target table as well as the ID of the target row. If that row has already been synced to the doc, then the reference is replaced with the data from that row. Otherwise a grayed out chip is displayed, indicating that the referenced row hasn't been synced yet.
 
@@ -319,7 +319,7 @@ For very large schemas all of these unused properties can come with a performanc
 
 Users can choose from top-level properties in the schema, and only those they select will be persisted in the document during the sync.
 
-While there is no harm in your Pack retrieving properties that won't be persisted, in some cases you can optimize your sync if you know the exact set of fields the user is requesting. This can be determined by inspecting the value of `context.sync.schema`. This will be a copy of the original schema, but with only properties that the user selected.
+While there is no harm in your connector retrieving properties that won't be persisted, in some cases you can optimize your sync if you know the exact set of fields the user is requesting. This can be determined by inspecting the value of `context.sync.schema`. This will be a copy of the original schema, but with only properties that the user selected.
 
 Since the properties themselves may use the [`fromKey`][fromKey] option to load their value from a different field in the row objects, it can be somewhat involved to map the properties back to API fields. To assist with this there is a helper function [`sdk.getEffectivePropertyKeysFromSchema()`][getEffectivePropertyKeysFromSchema] that will do the conversion for you.
 
@@ -333,6 +333,7 @@ Since the properties themselves may use the [`fromKey`][fromKey] option to load 
 [indexing_properties]: indexing/schema.md#properties-to-index
 [incremental]: indexing/incremental.md
 [source_detection]: ../../../support/migration/superhuman-go.md#source-application-detection
+[navigation_connector_panel]: ../../../support/navigation.md#connector-panel
 [ingestion_logs]: ../../../development/logging.md#ingestion-logs
 [help_center]: https://help.coda.io/hc/en-us/articles/39555773352461-Sync-data-with-Pack-tables
 [sample_todoist]: ../../../connectors/examples/complete/todoist.md

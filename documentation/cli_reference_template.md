@@ -10,14 +10,14 @@ search:
 
 # CLI Reference
 
-Reference documentation for the `packs` CLI.
+Reference documentation for the `shp` CLI.
 
 {{#each commands}}
 ## {{name}}
 
 {{{describe}}}
 
-**Usage:** `packs {{{command}}}`
+**Usage:** `shp {{{command}}}`
 
 {{#if options.length}}
 **Options:**

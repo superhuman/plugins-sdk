@@ -27,7 +27,7 @@ Skills are no longer used. Connectors should not set tools.
 
 > `optional` **serverNames**: `string`[]
 
-The names of the MCP servers added to this pack that this tool can connect to.
+The names of the MCP servers added to this plugin that this tool can connect to.
 
 ***
 

@@ -107,7 +107,8 @@ connector.setUserAuthentication({
 });
 
 // Allow access to the Google domains.
-// Note: Using multiple domains in a Pack requires approval from Superhuman.
+// Note: Using multiple domains in a connector requires approval from
+// Superhuman.
 connector.addNetworkDomain("googleapis.com");
 connector.addNetworkDomain("docs.google.com");
 connector.addNetworkDomain("googleusercontent.com");

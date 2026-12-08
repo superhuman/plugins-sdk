@@ -376,7 +376,7 @@ describe('pack export aliases', () => {
       validateExports?: boolean,
     ) {
       const directory = fs.mkdtempSync(path.join(__dirname, 'packs', '.tmp-pack-export-'));
-      const manifestPath = path.join(directory, 'pack.ts');
+      const manifestPath = path.join(directory, 'index.ts');
       fs.writeFileSync(manifestPath, source);
       try {
         const compiled = await packCompiler.compilePackBundle({

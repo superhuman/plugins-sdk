@@ -1,6 +1,6 @@
 ---
 nav: Errors
-description: A list of common errors your Pack may encounter, and how to handle them.
+description: A list of common errors your plugin may encounter, and how to handle them.
 ---
 
 # Common errors
@@ -9,7 +9,7 @@ description: A list of common errors your Pack may encounter, and how to handle 
 
 - `The given domain <domain> does not resolve to a public IP`
 
-This error indicates that the domain you provided in an `addNetworkDomain()` call doesn't resolve to an accessible IP address. This could be due to a typo in the domain name. However there are some cases where a service assigns IP addresses to subdomains (`foo.example.com`) but not the root domain you are trying to add (`example.com`). If that is the case, either add the subdomain or [contact support][support] to have the root domain manually added to your Pack.
+This error indicates that the domain you provided in an `addNetworkDomain()` call doesn't resolve to an accessible IP address. This could be due to a typo in the domain name. However there are some cases where a service assigns IP addresses to subdomains (`foo.example.com`) but not the root domain you are trying to add (`example.com`). If that is the case, either add the subdomain or [contact support][support] to have the root domain manually added to your plugin.
 
 
 ## Missing required developer tooling
@@ -33,7 +33,7 @@ This error will appear at the bottom of the screen after pressing a button, and 
 
 - `RESOURCE_EXHAUSTED: Received message larger than max`
 
-This error indicates that a fetcher request got back a response that is larger than the Packs runtime allows. If you are querying an external API for records, see if you can use a limit or paging parameter to get back a smaller response. If you need to work with large files you'll need to build an application outside of Packs that processes them.
+This error indicates that a fetcher request got back a response that is larger than the plugins runtime allows. If you are querying an external API for records, see if you can use a limit or paging parameter to get back a smaller response. If you need to work with large files you'll need to build an application outside of plugins that processes them.
 
 If you only need a small increase in the size limit you can [contact support][support_approval] to request an adjustment.
 
@@ -42,7 +42,7 @@ If you only need a small increase in the size limit you can [contact support][su
 
 - `dyld: Symbol not found: _SecTrustEvaluateWithError`
 
-The Pack CLI uses the `esbuild` library to compile your local code, and [this error][esbuild_error] is coming from that library. If you are getting this error on a Mac try updating to macOS 10.13 or later.
+The plugins CLI uses the `esbuild` library to compile your local code, and [this error][esbuild_error] is coming from that library. If you are getting this error on a Mac try updating to macOS 10.13 or later.
 
 
 [support]: index.md

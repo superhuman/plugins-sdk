@@ -9392,7 +9392,7 @@ describe('Pack metadata Validation', async () => {
       assert.deepEqual(result.defaultTriggers, [contextualTrigger]);
     });
 
-    // `packs upload` validates the JSON the server receives, not the in-memory metadata.
+    // `shp upload` validates the JSON the server receives, not the in-memory metadata.
     it('validates a default while-writing trigger that has been through JSON', async () => {
       const metadata = createFakeAgentMetadata({
         agent: {instructions: 'Do a thing.', tools: []},
@@ -9642,7 +9642,7 @@ describe('Pack metadata Validation', async () => {
       assert.deepEqual(result.defaultTriggers, [mailTrigger]);
     });
 
-    // `packs upload` validates the JSON the server receives, not the in-memory metadata.
+    // `shp upload` validates the JSON the server receives, not the in-memory metadata.
     it('validates a mail event trigger with filters that has been through JSON', async () => {
       const metadata = createFakeAgentMetadata({
         agent: {instructions: 'Do a thing.', tools: []},
@@ -9998,7 +9998,7 @@ describe('Pack metadata Validation', async () => {
       assert.isNotEmpty(err.validationErrors);
     });
 
-    // `packs upload` validates the JSON the server receives, not the in-memory metadata.
+    // `shp upload` validates the JSON the server receives, not the in-memory metadata.
     it('validates a notetaker trigger with filters that has been through JSON', async () => {
       const metadata = createFakeAgentMetadata({
         agent: {instructions: 'Do a thing.', tools: []},

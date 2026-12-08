@@ -5,14 +5,14 @@ description: Design schemas to represent rich data, for use in formulas and sync
 
 # Structure data with schemas
 
-To return structured data in a Pack you must first define the shape of that data using a schema. Schemas describe the type of data that will be returned, as well as metadata about how Superhuman Docs should render it, but not the data itself. Pack formulas and sync tables specify which schema they are using and return data that matches it.
+To return structured data in a connector you must first define the shape of that data using a schema. Schemas describe the type of data that will be returned, as well as metadata about how Superhuman Docs should render it, but not the data itself. Connector formulas and sync tables specify which schema they are using and return data that matches it.
 
 [View example code][samples]{ .md-button }
 
 
 ## When to use schemas
 
-When building a Pack there are a few times when you need to specify a schema.
+When building a connector there are a few times when you need to specify a schema.
 
 
 ### Object return types
@@ -79,7 +79,7 @@ connector.addFormula({
 ```
 
 !!! tip
-    We recommend against defining object schemas inline, as they can get quite long and are likely to be reused within the Pack.
+    We recommend against defining object schemas inline, as they can get quite long and are likely to be reused within the connector.
 
 
 ## Data types
@@ -240,7 +240,7 @@ connector.addFormula({
 });
 ```
 
-However sometimes the names in the API aren't the most user-friendly, and it would be nicer to use a different name in your Pack. To do so, give your property a better name and then use the `fromKey` field of the schema to map it back to the API response.
+However sometimes the names in the API aren't the most user-friendly, and it would be nicer to use a different name in your connector. To do so, give your property a better name and then use the `fromKey` field of the schema to map it back to the API response.
 
 ```ts
 let LocationSchema = sdk.makeObjectSchema({
@@ -363,7 +363,7 @@ connector.addFormula({
 
 ### Property name normalization {: #normalization}
 
-To ensure compatibility with the Superhuman formula language and consistency across Packs, all property names are normalized to a standard format before they are shown to the user. This process removes all punctuation and whitespace and reformats the name to upper camel case (AKA PascalCase). For example, `fooBar`, `foo_bar`, and `foo bar` will all be normalized to `FooBar`. This normalization happens after your Pack is run, and you should refer to the non-normalized property names throughout your code.
+To ensure compatibility with the Superhuman formula language and consistency across connectors, all property names are normalized to a standard format before they are shown to the user. This process removes all punctuation and whitespace and reformats the name to upper camel case (AKA PascalCase). For example, `fooBar`, `foo_bar`, and `foo bar` will all be normalized to `FooBar`. This normalization happens after your connector is run, and you should refer to the non-normalized property names throughout your code.
 
 The normalized name of a property is shown in the formula editor, but it also impacts the display name of that property elsewhere in the doc. In the hover dialog and in sync table columns the normalized name is again converted, this time from upper camel case to space-separated. For example, the normalized property `FooBar` will be displayed as "Foo Bar". See the section [Column Names](#column-names) to learn how to explicitly set column names and preserve special characters.
 
@@ -374,7 +374,7 @@ The normalized name of a property is shown in the formula editor, but it also im
 
     Attribution is only supported in :superhuman-docs: Docs.
 
-The terms of service for some APIs require you to provide visual attribution when you display their data. This can be accommodated in Packs using the `attribution` field of the schema. You can include a mix of text, links, and images which will be displayed when the user hovers over the object's chip.
+The terms of service for some APIs require you to provide visual attribution when you display their data. This can be accommodated in connectors using the `attribution` field of the schema. You can include a mix of text, links, and images which will be displayed when the user hovers over the object's chip.
 
 ```ts
 let TaskSchema = sdk.makeObjectSchema({
@@ -457,7 +457,7 @@ let MovieSchema = sdk.makeObjectSchema({
 });
 ```
 
-Alternatively, you can use the helper function `sdk.withIdentity()` to make a copy of the schema with the identity set. This can allow for better reuse of schemas across your Pack.
+Alternatively, you can use the helper function `sdk.withIdentity()` to make a copy of the schema with the identity set. This can allow for better reuse of schemas across your connector.
 
 ```ts
 let MovieSchema = sdk.makeObjectSchema({
@@ -534,7 +534,7 @@ let PersonReferenceSchema = sdk.makeObjectSchema({
 });
 ```
 
-You can then use the reference schema in other sync table schemas in your Pack.
+You can then use the reference schema in other sync table schemas in your connector.
 
 ```ts
 let MovieSchema = sdk.makeObjectSchema({

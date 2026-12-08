@@ -52,14 +52,14 @@ A connector is a thin wrapper around the MCP server, so start by pinning down wh
 
 ## :fontawesome-solid-laptop-code: Write the code
 
-The code is the same either way. In the CLI replace the contents of `pack.ts`, and in the Pack Studio replace the contents of the editor. Build it up one step at a time.
+The code is the same either way. In the CLI replace the contents of `index.ts`, and in the Pack Studio replace the contents of the editor. Build it up one step at a time.
 
 === ":material-numeric-1-circle: Add the boilerplate"
 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Start with the import of the SDK and the Pack definition that everything else attaches to.
+    Start with the import of the SDK and the connector definition that everything else attaches to.
 
     </div>
     <div markdown>
@@ -172,7 +172,7 @@ The code is the same either way. In the CLI replace the contents of `pack.ts`, a
 
 !!! warning "MCP can't be tested locally"
 
-    The CLI's `packs execute` command can be used to run a Pack locally, but it currently doesn't support MCP servers or DCR. Currently the only way to test the code is to upload it and run it in :superhuman-go: Go.
+    The CLI's `shp execute` command can be used to run a connector locally, but it currently doesn't support MCP servers or DCR. Currently the only way to test the code is to upload it and run it in :superhuman-go: Go.
 
 
 ## :material-cloud-upload: Upload

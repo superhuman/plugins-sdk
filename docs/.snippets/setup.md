@@ -12,31 +12,31 @@
         npm install --save @superhuman/plugins-sdk
         ```
 
-        The SDK bundles the `packs` CLI along with the libraries used to build a Pack.
+        The SDK bundles the plugins CLI along with the libraries used to build a {{ kind }}.
 
-    1.  Scaffold the files for a new Pack.
+    1.  Scaffold the files for a new {{ kind }}.
 
         ```sh
-        npx packs init{% if kind == "agent" %} --agent --name "{{ pack_name }}"{% endif %}
+        npx shp init{% if kind == "agent" %} --agent{% endif %}
         ```
 
-        This creates a `pack.ts` with some starter code, which you'll replace in the next section.
+        This creates an `index.ts` with some starter code, which you'll replace in the next section.
 
     1.  Register an API token, which the CLI uses to talk to the platform.
 
         ```sh
-        npx packs register
+        npx shp register
         ```
 
         You'll be prompted to generate a token in your browser. Name the token, copy it, and paste it back into the terminal. The token is saved to `.coda.json`, and only needs to be done once per directory.
 
-    1.  Create the empty Pack that will hold the {{ kind }}.
+    1.  Create the empty plugin that will hold the {{ kind }}.
 
         ```sh
-        npx packs create pack.ts --name "{{ pack_name }}"
+        npx shp create index.ts --name "{{ pack_name }}"
         ```
 
-        This prints the Pack Studio URL and writes the new Pack's ID to `.coda-pack.json`.
+        This prints the Pack Studio URL and writes the new plugin's ID to `.coda-pack.json`.
 
 === ":octicons-browser-16: Pack Studio"
 

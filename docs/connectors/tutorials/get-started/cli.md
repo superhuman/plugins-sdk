@@ -1,20 +1,20 @@
 ---
 nav: On your local machine
-description: Build your first Pack on your local machine using the CLI.
+description: Build your first connector on your local machine using the CLI.
 icon: octicons/terminal-16
 ---
 
 # Get started on your local machine
 
-Although it takes a little longer to get started, building Packs on your local machine has some advantages over the web-based editor:
+Although it takes a little longer to get started, building connectors on your local machine has some advantages over the web-based editor:
 
 - You can use your own code editing tools, such as [Visual Studio Code][vs_code].
 - You can use your own version control system, such as [GitHub][github].
 - You can use popular JavaScript libraries[^1], such as those in [NPM][npm].
 
-[^1]: Not all libraries available on NPM are compatible with the Pack SDK. See the [Using libraries][libraries] guide for more information.
+[^1]: Not all libraries available on NPM are compatible with the Plugins SDK. See the [Using libraries][libraries] guide for more information.
 
-Local development is enabled through the `packs` command line tool (CLI). Keep reading to learn how to install the CLI and use it to build a Pack.
+Local development is enabled through the plugins CLI. Keep reading to learn how to install the CLI and use it to build a connector.
 
 
 ## Before you get started
@@ -26,14 +26,14 @@ Make sure you have `node` and `npm` available on your machine. These two tools o
 
 ## Create a directory
 
-Installing the SDK and creating a Pack creates multiple files, so you'll want to make sure you are working in a clean directory.
+Installing the SDK and creating a connector creates multiple files, so you'll want to make sure you are working in a clean directory.
 
 ```sh
-mkdir my-pack
-cd my-pack
+mkdir my-plugin
+cd my-plugin
 ```
 
-## Initialize the Pack
+## Initialize the connector
 
 1. Initialize the project.
 
@@ -41,33 +41,30 @@ cd my-pack
     npm init
     ```
 
-1. Install the Pack SDK.
+1. Install the Plugins SDK.
 
     ```sh
     npm install --save @superhuman/plugins-sdk
     ```
 
-    The Pack SDK includes both the `packs` CLI as well as the libraries and type definitions needed to build Packs.
+    The Plugins SDK includes both the plugins CLI and the libraries and type definitions needed to build connectors.
 
-1. Create the file structure for your Pack.
+1. Create the file structure for your connector.
 
     ```sh
-    npx packs init
+    npx shp init
     ```
 
-    The `packs init` command creates the basic skeleton of a Pack based off of our [template Pack][template_pack]. It's not required, but it's a fast way to get started.
+When it's complete you should see an `index.ts` file in your directory.
 
 
-When it's complete you should see a `pack.ts` file in your directory.
+## Add code to the connector
 
+Now that you've got the basic structure of a connector it's time to add some code. In this tutorial you'll be creating a simple "Hello World" connector with a single formula.
 
-## Add code to the Pack
+Replace the contents of `index.ts` with the following code, which adds a "Hello" formula:
 
-Now that you've got the basic structure of a Pack it's time to add some code. In this tutorial you'll be creating a simple "Hello World" Pack with a single formula.
-
-Replace the contents of `pack.ts` with the following code, which adds a "Hello" formula:
-
-=== "pack.ts"
+=== "index.ts"
     ```ts
     --8<-- "samples/packs/hello_world/hello_world.ts"
     ```
@@ -75,7 +72,7 @@ Replace the contents of `pack.ts` with the following code, which adds a "Hello" 
 Take a moment to read through the code and comments and get an understanding of how a formula is structured.
 
 
-## Test the Pack
+## Test the connector
 
 --8<-- "connectors/tutorials/get-started/.cli-test.md"
 
@@ -89,4 +86,3 @@ Take a moment to read through the code and comments and get an understanding of 
 [libraries]: ../../../development/libraries.md
 [npm_install]: https://docs.npmjs.com/downloading-and-installing-node-js-and-npm
 [isolated_vm_requirements]: https://github.com/laverdet/isolated-vm#requirements
-[template_pack]: https://github.com/coda/packs-examples/tree/main/examples/template

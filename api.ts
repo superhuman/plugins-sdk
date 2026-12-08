@@ -336,10 +336,10 @@ export class ResponseSizeTooLargeError extends Error {
 /**
  * A map of named property options methods for a particular sync table. The names need to match
  * the values stored in the object schema. For the name, we use the property's name so that
- * it'll be consistent across pack versions. In the future if we want to support packs
+ * it'll be consistent across plugin versions. In the future if we want to support plugins
  * being able to rename an existing property, we could try to set the names to the old
  * property names. Alternatively, we could just say that property options will briefly stop
- * working until the sync table is refereshed so its schema matches the current pack release's
+ * working until the sync table is refereshed so its schema matches the current plugin release's
  * schema.
  */
 interface SyncTablePropertyOptions {
@@ -1790,7 +1790,7 @@ export interface OnErrorFormulaOptions {
    * function with the error, instead of letting them throw and the formula failing.
    *
    * This is helpful for writing common error handling into a singular helper function
-   * that can then be applied to many different formulas in a pack.
+   * that can then be applied to many different formulas in a plugin.
    */
   onError?(error: Error): any;
 }

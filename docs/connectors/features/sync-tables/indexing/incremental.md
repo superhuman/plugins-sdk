@@ -8,7 +8,7 @@ Rather than syncing the full result set every time, tables can be updated to sup
 
 ## Add support
 
-To add support for incremental sync in your Pack, you'll need to:
+To add support for incremental sync in your connector, you'll need to:
 
 1. Return a `completion` object at the end of the final sync execution, which contains the metadata needed to perform the next incremental sync.
 2. Update your `execute` method to detect a `previousCompletion` in the context, and if found, use it to perform an incremental sync.
@@ -76,7 +76,7 @@ sdk.makeParameter({
 
 ## Periodic full syncs
 
-Not all APIs provide perfect fidelity in their incremental syncs, so to ensure accurate information, the knowledge layer will periodically perform a full sync instead. No changes are required to your Pack, as the sync engine will omit the `incrementalContinuation` when running your sync table.
+Not all APIs provide perfect fidelity in their incremental syncs, so to ensure accurate information, the knowledge layer will periodically perform a full sync instead. No changes are required to your connector, as the sync engine will omit the `incrementalContinuation` when running your sync table.
 
 Full syncs are currently scheduled to run once a week, but this may change.
 

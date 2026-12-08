@@ -18,7 +18,8 @@ An MCP tool an agent can call through a connector. Use the name listed by the MC
 
 > `optional` **serverName**: `string`
 
-The MCP server that provides the tool. If omitted, the name is matched against every MCP server the pack declares.
+The MCP server that provides the tool. If omitted, the name is matched against every MCP server the plugin
+declares.
 
 ***
 

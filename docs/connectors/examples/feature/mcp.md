@@ -125,7 +125,7 @@ connector.addNetworkDomain("miro.com");
 {% endraw %}
 ```
 ## With other building blocks
-A Pack that uses an MCP for most tools, but includes a sync table for indexing. This sample syncs information from Todoist.
+A connector that uses an MCP for most tools, but includes a sync table for indexing. This sample syncs information from Todoist.
 
 ```ts
 {% raw %}

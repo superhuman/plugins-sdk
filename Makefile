@@ -182,6 +182,8 @@ compile-ts:
 	rm -rf dist/
 	# Generate static JSON Schemas without Zod in consumer bundles.
 	TS_NODE_COMPILER_OPTIONS='{"module":"commonjs"}' ${ROOTDIR}/node_modules/.bin/ts-node scripts/generate_suggestion_contract.ts
+	# Generate template files used by the CLI's init command.
+	node -r ts-node/register documentation/scripts/generate_cli_templates.ts
 	${ROOTDIR}/node_modules/.bin/tsc --project tsconfig.build.json
 
 	$(MAKE) compile-thunk
@@ -234,7 +236,7 @@ compile-documentation-scripts:
 	${ROOTDIR}/node_modules/.bin/tsc --project tsconfig.scripts.json
 
 .PHONY: compile-samples
-compile-samples:
+compile-samples: compile
 	${ROOTDIR}/node_modules/.bin/tsc --project ./documentation/samples/tsconfig.json
 
 REPL_SIZE := $(shell [ "$$(uname -s)" = Linux ] || printf '%s' -S1024)

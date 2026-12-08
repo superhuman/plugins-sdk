@@ -5,35 +5,35 @@ description: Execute, validate, build, and upload a Superhuman connector, or tes
 
 # Validate and upload a connector
 
-The SDK uses the `plugins` CLI and a `pack.ts` entry point.
+The SDK uses the `shp` CLI and an `index.ts` entry point.
 
 ## Local checks
 
-From the plugin directory, confirm that `@superhuman/plugins-sdk` is installed before running a CLI command. If the SDK is missing, install it before continuing. Use `npx plugins` with SDK 1.20.0 or later. With an older SDK, use `npx packs` for every command in this skill. If the SDK executable is missing, npm can resolve an unrelated package with the same name. Run the selected CLI with `<command> --help` to check the installed version’s arguments.
+From the plugin directory, confirm that `@superhuman/plugins-sdk` is installed before running a CLI command. If the SDK is missing, install it before continuing. Use `npx shp`. If `node_modules/.bin/shp` is missing, use `npx packs` for every command in this skill. If the SDK executable is missing, npm can resolve an unrelated package with the same name. Run the selected CLI with `<command> --help` to check the installed version’s arguments.
 
 ```sh
-npx plugins execute pack.ts ExchangeRate USD EUR
-npx plugins validate pack.ts
-npx plugins build pack.ts --outputDir dist
+npx shp execute index.ts ExchangeRate USD EUR
+npx shp validate index.ts
+npx shp build index.ts --outputDir dist
 ```
 
 Replace the example formula and arguments with the plugin's actual tool. Sync tables can also be executed locally. Execution can make real network requests and actions can change external data, so choose a read operation or a disposable test account unless the user has authorized the write.
 
-For authenticated execution, have the user run `npx plugins auth pack.ts` and enter credentials at the prompt. Keep `.coda-credentials.json` out of version control. Do not read or print its contents. Local execution does not exercise Go's skill routing or indexing.
+For authenticated execution, have the user run `npx shp auth index.ts` and enter credentials at the prompt. Keep `.coda-credentials.json` out of version control. Do not read or print its contents. Local execution does not exercise Go's skill routing or indexing.
 
 ## Upload
 
 Upload when the user requests it. Each upload creates a server version.
 
-If registration is needed, have the user run `npx plugins register` in their terminal and enter the token at the prompt. Do not accept tokens in chat or put them in command arguments. Keep `.coda.json` out of version control. Use `npx plugins whoami` to check registration.
+If registration is needed, have the user run `npx shp register` in their terminal and enter the token at the prompt. Do not accept tokens in chat or put them in command arguments. Keep `.coda.json` out of version control. Use `npx shp whoami` to check registration.
 
-For a new listing, run `npx plugins create pack.ts --help`, then create it with the user's chosen name and description. For an existing listing, use the installed CLI's link command. Validate successfully before uploading.
+For a new listing, run `npx shp create index.ts --help`, then create it with the user's chosen name and description. For an existing listing, use the installed CLI's link command. Validate successfully before uploading.
 
 ```sh
-npx plugins upload pack.ts --notes "Describe the change."
+npx shp upload index.ts --notes "Describe the change."
 ```
 
-Only run `npx plugins release` when the user explicitly asks to release. A release affects installed users. Upload authorization alone does not authorize release.
+Only run `npx shp release` when the user explicitly asks to release. A release affects installed users. Upload authorization alone does not authorize release.
 
 ## Test in Go
 

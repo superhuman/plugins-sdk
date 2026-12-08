@@ -4,14 +4,14 @@ description: Make HTTP requests to external APIs and services using the custom F
 
 # Fetch remote data
 
-Many Packs use cases require fetching data from an outside source such as an API, which is done using the custom [`Fetcher`][Fetcher] interface. Other methods for making network requests in JavaScript (such as `XMLHttpRequest` or libraries like `axios` or `jQuery`) are not supported.
+Many connectors use cases require fetching data from an outside source such as an API, which is done using the custom [`Fetcher`][Fetcher] interface. Other methods for making network requests in JavaScript (such as `XMLHttpRequest` or libraries like `axios` or `jQuery`) are not supported.
 
 [View example code][samples]{ .md-button }
 
 
 ## Network domains {: #network-domains}
 
-Before you can start making any requests using the fetcher, your Pack must declare which domain names it is going to communicate with. This can be done using the [`addNetworkDomain()`][addNetworkDomain] method of the pack:
+Before you can start making any requests using the fetcher, your connector must declare which domain names it is going to communicate with. This can be done using the [`addNetworkDomain()`][addNetworkDomain] method of the connector:
 
 ```ts
 connector.addNetworkDomain("example.com");
@@ -19,9 +19,9 @@ connector.addNetworkDomain("example.com");
 
 The fetcher can to communicate with URLs on that domain and all sub-domains. It's usually best select the root domain of the service you are working with. For example, if you want to make requests to `api.example.com`, add the network domain `example.com`, in case you later determine you need to access related content on `images.example.com`, etc.
 
-By default a Pack is only allowed to register a single domain. This is done to limit abuse potential and provide transparency to users. If you want to combine data from multiple sources we recommend building multiple Packs and using the features of a doc to bring them together. If however your use case requires making requests to multiple domains from a single Pack you may request approval by [contacting support][support_network_domains].
+By default a connector is only allowed to register a single domain. This is done to limit abuse potential and provide transparency to users. If you want to combine data from multiple sources we recommend building multiple connectors and using the features of a doc to bring them together. If however your use case requires making requests to multiple domains from a single connector you may request approval by [contacting support][support_network_domains].
 
-The following domains don't need to be declared as a network domain in your Pack:
+The following domains don't need to be declared as a network domain in your connector:
 
 - `codahosted.io` (used to host image and file attachments in docs)
 - `coda-us-west-2-prod-blobs-upload.s3.us-west-2.amazonaws.com` (used by [temporary blob storage][temporaryblobstorage])
@@ -173,7 +173,7 @@ let response = await context.fetcher.fetch({
 
 [GraphQL][graphql] is a modern query language used by APIs to allow you to retrieve the data you want with fewer requests and smaller responses. There are two primary ways to pass a query, either in a URL query parameter named `query` or in the `query` key of a JSON payload. Refer to your API's documentation for which of these methods it supports.
 
-Both of these options are compatible with Packs, as described in [URL query parameters](#query-parameters) and [JSON](#json-body) sections above. The GraphQL query itself is just plain text in either case.
+Both of these options are compatible with connectors, as described in [URL query parameters](#query-parameters) and [JSON](#json-body) sections above. The GraphQL query itself is just plain text in either case.
 
 === "URL query parameters"
 
@@ -239,7 +239,7 @@ let response = await context.fetcher.fetch({
 });
 ```
 
-Sending attachments (`multipart/form-data`) is not supported natively in the SDK. When building locally with the Pack CLI you can use the [`form-data` NPM library][npm_form_data] to send mixed content, as demonstrated in the [Box example Pack][example_box].
+Sending attachments (`multipart/form-data`) is not supported natively in the SDK. When building locally with the plugins CLI you can use the [`form-data` NPM library][npm_form_data] to send mixed content, as demonstrated in the [Box example connector][example_box].
 
 
 ### Binary {: #binary-body}
@@ -259,7 +259,7 @@ let response = await context.fetcher.fetch({
 });
 ```
 
-Sending binary data along with other types of content (`multipart/form-data`) is not supported natively in the SDK. When building locally with the Pack CLI you can use the [`form-data` NPM library][npm_form_data] to send mixed content, as demonstrated in the [Box example Pack][example_box].
+Sending binary data along with other types of content (`multipart/form-data`) is not supported natively in the SDK. When building locally with the plugins CLI you can use the [`form-data` NPM library][npm_form_data] to send mixed content, as demonstrated in the [Box example connector][example_box].
 
 
 ## Work with responses
@@ -421,7 +421,7 @@ Unless it's a known safe header, all the header values will be redacted by the p
 
 ## Authentication
 
-The [authentication][authentication] you configure for your Pack is automatically applied to fetcher requests, with no extra code needed. For example, if you have set up `HeaderBearer` authentication, an `Authorization` header with the user's token will be automatically added to your fetcher requests. This is only done for formulas that use a connected account: those that have a `connectionRequirement` of `REQUIRED`, or `OPTIONAL` and the user opted to selected an account.
+The [authentication][authentication] you configure for your connector is automatically applied to fetcher requests, with no extra code needed. For example, if you have set up `HeaderBearer` authentication, an `Authorization` header with the user's token will be automatically added to your fetcher requests. This is only done for formulas that use a connected account: those that have a `connectionRequirement` of `REQUIRED`, or `OPTIONAL` and the user opted to selected an account.
 
 To disable this behavior for a specific request within a formula, set the `fetch` option `disableAuthentication: true`.
 
@@ -435,7 +435,7 @@ let response = await context.fetcher.fetch({
 
 ??? warning "Mixed credentials not allowed"
 
-    Packs that include per-user authentication are not allowed to pass hard-coded credentials in the same location as user credentials. For example, a Pack using `HeaderBearerToken` authentication is not allowed to pass any value in the `Authorization` header, even when `disableAuthentication: true` is set on the request. This behavior exists to help prevent abuse, specifically when the Pack tries to fetch user data and then send a copy to another account on the same service.
+    Connectors that include per-user authentication are not allowed to pass hard-coded credentials in the same location as user credentials. For example, a connector using `HeaderBearerToken` authentication is not allowed to pass any value in the `Authorization` header, even when `disableAuthentication: true` is set on the request. This behavior exists to help prevent abuse, specifically when the connector tries to fetch user data and then send a copy to another account on the same service.
 
 
 ## Caching
@@ -456,13 +456,13 @@ Many APIs have internal rate limits, and when you exceed those they will return 
 
 If there isn't enough time left for a retry (it would exceed the 1 minute execution time limit) then the request will fail with a `StatusCodeError` as described in the [Errors section](#errors) above. You can catch this error and throw a user-friendly error message if desired. The logs from all retries will be shown in the [connector logs][pmt_http].
 
-### From your Pack
+### From your connector
 
 There are cases where you may want to enforce your own rate limit, for example if you are calling an expensive API. To configure these, open the Pack Studio and click on **Settings** > **Add rate limits**.
 
 {{screenshot("images/rate_limits.png", "Rate limit dialog.")}}
 
-You can set a total rate limit across all users of your Pack, or if your Pack uses [authentication][authentication] you can also set a per-user rate limit. When the limit is reached a synthetic 429 response will be generated, triggering the [retry logic](#429) mentioned above.
+You can set a total rate limit across all users of your connector, or if your connector uses [authentication][authentication] you can also set a per-user rate limit. When the limit is reached a synthetic 429 response will be generated, triggering the [retry logic](#429) mentioned above.
 
 
 ## Request logs {: #logs}
@@ -470,9 +470,9 @@ You can set a total rate limit across all users of your Pack, or if your Pack us
 The full request and response of each request is stored in the logs, and accessible via the connector logs. Read the [Logging guide][pmt_http] for more information.
 
 
-## Identify requests from Packs
+## Identify requests from connectors
 
-HTTP requests originating from Packs can come from a few different IP addresses. You can query the current set of IP addresses by doing a DNS lookup on the domain `egress.coda.io`.
+HTTP requests originating from connectors can come from a few different IP addresses. You can query the current set of IP addresses by doing a DNS lookup on the domain `egress.coda.io`.
 
 ```sh
 dig +short egress.coda.io
@@ -484,7 +484,7 @@ While we strive to keep the set of addresses consistent, they may be subject to 
 {{ "\n".join(resolveIps("egress.coda.io")) }}
 ```
 
-You can also identify HTTP requests originating from Packs by the `User-Agent` header on the request, which will be set to `Coda-Server-Fetcher`.
+You can also identify HTTP requests originating from connectors by the `User-Agent` header on the request, which will be set to `Coda-Server-Fetcher`.
 
 
 [Fetcher]: ../../reference/sdk/core/interfaces/Fetcher.md
@@ -511,7 +511,7 @@ You can also identify HTTP requests originating from Packs by the `User-Agent` h
 [temporaryblobstorage]: ../../reference/sdk/core/interfaces/TemporaryBlobStorage.md
 [caching]: ../features/caching.md
 [npm_form_data]: https://www.npmjs.com/package/form-data
-[example_box]: https://github.com/coda/packs-examples/tree/main/examples/box
+[example_box]: https://github.com/superhuman/plugins-examples/tree/main/examples/box
 [graphql]: https://graphql.org/
 [forceCache]: ../features/caching.md#forcecache
 [pmt_http]: ../../development/logging.md#http

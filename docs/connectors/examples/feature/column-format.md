@@ -11,7 +11,7 @@ note: |-
 
 A **column format** is a custom column type that you apply to any column in any table. A column format tells Superhuman Docs to interpret the value in a cell by executing a **formula** using that value, typically looking up data related to that value from an external API.
 
-For example, the Weather pack has a column format `Current Weather`; when applied to a column, if you type a city or address into a cell in that column, that location will be used as an input to a formula that fetches the current weather at that location, and the resulting object with weather info will be shown in the cell.
+For example, the Weather connector has a column format `Current Weather`; when applied to a column, if you type a city or address into a cell in that column, that location will be used as an input to a formula that fetches the current weather at that location, and the resulting object with weather info will be shown in the cell.
 
 Column formats are only supported in Superhuman Docs.
 
@@ -41,7 +41,7 @@ A column format that formats text. This sample displays the text in the cell in 
 import * as sdk from "@superhuman/plugins-sdk";
 export const connector = sdk.newConnector();
 
-// Adds a column format to the Pack, which will display the contents of the
+// Adds a column format to the connector, which will display the contents of the
 // column in reverse order.
 connector.addColumnFormat({
   name: "Reversed Text",
@@ -51,8 +51,8 @@ connector.addColumnFormat({
   formulaName: "Reverse",
 });
 
-// Adds a formula to this Pack to reverse text. It is used by the column format
-// above, but can also be used on its own anywhere in the doc.
+// Adds a formula to this connector to reverse text. It is used by the column
+// format above, but can also be used on its own anywhere in the doc.
 connector.addFormula({
   resultType: sdk.ValueType.String,
   name: "Reverse",
@@ -91,7 +91,7 @@ A column format that formats a number as text. This sample displays the number i
 import * as sdk from "@superhuman/plugins-sdk";
 export const connector = sdk.newConnector();
 
-// Adds a column format to the Pack, which will display the contents of the
+// Adds a column format to the connector, which will display the contents of the
 // column as Roman numerals.
 connector.addColumnFormat({
   name: "Roman Numeral",
@@ -99,9 +99,9 @@ connector.addColumnFormat({
   formulaName: "RomanNumeral",
 });
 
-// Adds a formula to this Pack to convert a number to a Roman numeral. It is
-// used by the column format above, but can also be used on its own anywhere in
-// the doc.
+// Adds a formula to this connector to convert a number to a Roman numeral. It
+// is used by the column format above, but can also be used on its own anywhere
+// in the doc.
 connector.addFormula({
   name: "RomanNumeral",
   description: "Converts a number to the equivalent Roman numeral.",
@@ -153,7 +153,7 @@ A column format that formats a number as graphic. This sample displays the numbe
 import * as sdk from "@superhuman/plugins-sdk";
 export const connector = sdk.newConnector();
 
-// Adds a column format to the Pack, which will display the contents of the
+// Adds a column format to the connector, which will display the contents of the
 // column as a progress bar.
 connector.addColumnFormat({
   name: "Progress Bar",
@@ -161,9 +161,9 @@ connector.addColumnFormat({
   formulaName: "ProgressBar",
 });
 
-// Adds a formula to this Pack to draw a number as a progress bar. It is used by
-// the column format above, but can also be used on its own anywhere in the
-// doc.
+// Adds a formula to this connector to draw a number as a progress bar. It is
+// used by the column format above, but can also be used on its own anywhere in
+// the doc.
 connector.addFormula({
   name: "ProgressBar",
   description: "Draws a progress bar.",

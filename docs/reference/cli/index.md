@@ -10,13 +10,13 @@ search:
 
 # CLI Reference
 
-Reference documentation for the `packs` CLI.
+Reference documentation for the `shp` CLI.
 
 ## agent chat
 
 Run your installed agent from the terminal and print its reply
 
-**Usage:** `packs agent chat <manifestPath> <prompt>`
+**Usage:** `shp agent chat <manifestPath> <prompt>`
 
 **Options:**
 
@@ -51,7 +51,7 @@ Run your installed agent from the terminal and print its reply
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -61,7 +61,7 @@ Run your installed agent from the terminal and print its reply
 
 Install an uploaded agent version to your account
 
-**Usage:** `packs agent install <manifestPath>`
+**Usage:** `shp agent install <manifestPath>`
 
 **Options:**
 
@@ -86,7 +86,7 @@ Install an uploaded agent version to your account
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -96,7 +96,7 @@ Install an uploaded agent version to your account
 
 Show recent logs for an installed agent instance
 
-**Usage:** `packs agent logs <manifestPath>`
+**Usage:** `shp agent logs <manifestPath>`
 
 **Options:**
 
@@ -131,7 +131,7 @@ Show recent logs for an installed agent instance
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -141,7 +141,7 @@ Show recent logs for an installed agent instance
 
 Set up authentication for a Pack
 
-**Usage:** `packs auth <manifestPath>`
+**Usage:** `shp auth <manifestPath>`
 
 **Options:**
 
@@ -161,7 +161,7 @@ Set up authentication for a Pack
 
 Build your Pack locally (not required; for debugging purposes only)
 
-**Usage:** `packs build <manifestFile>`
+**Usage:** `shp build <manifestFile>`
 
 **Options:**
 
@@ -185,7 +185,7 @@ Build your Pack locally (not required; for debugging purposes only)
 
 Clone an existing Pack that was created using Pack Studio
 
-**Usage:** `packs clone <packIdOrUrl>`
+**Usage:** `shp clone <packIdOrUrl>`
 
 **Options:**
 
@@ -195,7 +195,7 @@ Clone an existing Pack that was created using Pack Studio
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -210,7 +210,7 @@ Clone an existing Pack that was created using Pack Studio
 
 Register a new Pack with the server
 
-**Usage:** `packs create <manifestFile>`
+**Usage:** `shp create <manifestFile>`
 
 **Options:**
 
@@ -245,7 +245,7 @@ Register a new Pack with the server
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -255,12 +255,12 @@ Register a new Pack with the server
 
 Execute a formula
 
-**Usage:** `packs execute <manifestPath> <formulaName> [params..]`
+**Usage:** `shp execute <manifestPath> <formulaName> [params..]`
 
 **Options:**
 
 `--fetch`
-:   Actually fetch http requests instead of using mocks. Run "packs auth" first to set up credentials.
+:   Actually fetch http requests instead of using mocks. Run `auth` first to set up credentials.
 
     **Type:** boolean | **Default:** `true`
 
@@ -295,7 +295,7 @@ Execute a formula
 
 Installs developer extensions for working with Packs.
 
-**Usage:** `packs extensions <tools..>`
+**Usage:** `shp extensions <tools..>`
 
 ---
 
@@ -303,7 +303,7 @@ Installs developer extensions for working with Packs.
 
 Scaffold a Pack in the current directory
 
-**Usage:** `packs init`
+**Usage:** `shp init`
 
 **Options:**
 
@@ -313,14 +313,9 @@ Scaffold a Pack in the current directory
     **Type:** boolean | **Default:** `false`
 
 `--agent`
-:   Scaffold an agent pack (sdk.newAgent()) instead of a formula pack. No git or network template install needed.
+:   Scaffold an agent pack (sdk.newAgent()) instead of a formula pack.
 
     **Type:** boolean | **Default:** `false`
-
-`--name`
-:   Agent name used in the scaffolded pack.ts (with --agent). Defaults to the directory name.
-
-    **Type:** string
 
 ---
 
@@ -328,7 +323,7 @@ Scaffold a Pack in the current directory
 
 Link to a pre-existing Pack ID on the server
 
-**Usage:** `packs link <manifestDir> <packIdOrUrl>`
+**Usage:** `shp link <manifestDir> <packIdOrUrl>`
 
 **Options:**
 
@@ -338,7 +333,7 @@ Link to a pre-existing Pack ID on the server
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -353,12 +348,12 @@ Link to a pre-existing Pack ID on the server
 
 Register API token to publish a Pack
 
-**Usage:** `packs register [apiToken]`
+**Usage:** `shp register [apiToken]`
 
 **Options:**
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -378,7 +373,7 @@ Register API token to publish a Pack
 
 Set the Pack version that is installable for users. You may specify a specific version, or omit a version to use the version currently in the manifest file. The version must always be higher than that of any previous release.
 
-**Usage:** `packs release <manifestFile> [packVersion]`
+**Usage:** `shp release <manifestFile> [packVersion]`
 
 **Options:**
 
@@ -388,7 +383,7 @@ Set the Pack version that is installable for users. You may specify a specific v
     **Type:** string | **Required**
 
 `--gitTag`, `-g`
-:   Create a git tag for this release (default: false). Can also be enabled by default via `packs setOption <manifestFile> gitTag true`
+:   Create a git tag for this release (default: false). Can also be enabled by default via `shp setOption <manifestFile> gitTag true`
 
     **Type:** boolean
 
@@ -398,7 +393,7 @@ Set the Pack version that is installable for users. You may specify a specific v
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -418,7 +413,7 @@ Set the Pack version that is installable for users. You may specify a specific v
 
 Set a persistent build option for the pack (.coda-pack.json)
 
-**Usage:** `packs setOption <manifestFile> <option> <value>`
+**Usage:** `shp setOption <manifestFile> <option> <value>`
 
 ---
 
@@ -426,14 +421,14 @@ Set a persistent build option for the pack (.coda-pack.json)
 
 Read Pack settings
 
-**Usage:** `packs settings get [manifestFile]`
+**Usage:** `shp settings get [manifestFile]`
 
 **Options:**
 
 `--manifestFile`
 :   Pack definition file.
 
-    **Type:** string | **Default:** `pack.ts`
+    **Type:** string | **Default:** `index.ts`
 
 `--packIdOrUrl`
 :   Pack ID or URL. Overrides the ID in .coda-pack.json.
@@ -446,7 +441,7 @@ Read Pack settings
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -456,14 +451,14 @@ Read Pack settings
 
 Update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Pack Studio.
 
-**Usage:** `packs settings update [manifestFile]`
+**Usage:** `shp settings update [manifestFile]`
 
 **Options:**
 
 `--manifestFile`
 :   Pack definition file.
 
-    **Type:** string | **Default:** `pack.ts`
+    **Type:** string | **Default:** `index.ts`
 
 `--packIdOrUrl`
 :   Pack ID or URL. Overrides the ID in .coda-pack.json.
@@ -536,7 +531,7 @@ Update the Pack listing fields used in the Superhuman Store and Go. To change th
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -546,7 +541,7 @@ Update the Pack listing fields used in the Superhuman Store and Go. To change th
 
 Build and upload your Pack version to the server
 
-**Usage:** `packs upload <manifestFile>`
+**Usage:** `shp upload <manifestFile>`
 
 **Options:**
 
@@ -569,7 +564,7 @@ Build and upload your Pack version to the server
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -584,7 +579,7 @@ Build and upload your Pack version to the server
 
 Validate your Pack definition
 
-**Usage:** `packs validate <manifestFile>`
+**Usage:** `shp validate <manifestFile>`
 
 **Options:**
 
@@ -604,7 +599,7 @@ Validate your Pack definition
     **Type:** string
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 
@@ -614,12 +609,12 @@ Validate your Pack definition
 
 Looks up information about the API token that is registered in this environment
 
-**Usage:** `packs whoami [apiToken]`
+**Usage:** `shp whoami [apiToken]`
 
 **Options:**
 
 `--apiEndpoint`, `--codaApiEndpoint`
-:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `packs setOption <manifestFile> apiEndpoint <url>`.
+:   API endpoint to use for the operation (default: https://coda.io). Required for single-tenant instances. Can also be set persistently via `setOption <manifestFile> apiEndpoint <url>`.
 
     **Type:** string
 

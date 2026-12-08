@@ -1,5 +1,5 @@
 ---
-description: Embed external content using Packs and optimize your app for embedding.
+description: Embed external content using connectors and optimize your app for embedding.
 ---
 
 # Embed content
@@ -8,7 +8,7 @@ description: Embed external content using Packs and optimize your app for embedd
 
     Embedding content is only supported in :superhuman-docs: Docs. The :superhuman-go: Go chat can't render embedded content like iframes.
 
-Packs typically operate purely on data and actions, leaving the display up to the document. However there are times in which you may want to provide a richer experience, which can be accomplished by embedding a portion of an application directly within the doc.
+Connectors typically operate purely on data and actions, leaving the display up to the document. However there are times in which you may want to provide a richer experience, which can be accomplished by embedding a portion of an application directly within the doc.
 
 Superhuman Docs uses the 3rd party service [Iframely][iframely] to handle embeds. Many popular apps and websites are already supported, and you can use their site to [check if a URL already supports embedding][iframely_check].
 
@@ -19,12 +19,12 @@ If you want to add embed support to your own application follow the instructions
 The iframe containing the embed is sandboxed by default has limited permissions (for example, it can't present content full screen). If you need access to additional iframe sandbox permissions please [contact support][support].
 
 !!! note "User embeds"
-    Users can [embed content in their docs][help_center_embed] directly, without Packs, using the `/embed` slash command or the `=Embed()` formula. Even if you aren't planning to build a Pack you may want to support embeds for your users that manually embed the content in their docs.
+    Users can [embed content in their docs][help_center_embed] directly, without connectors, using the `/embed` slash command or the `=Embed()` formula. Even if you aren't planning to build a connector you may want to support embeds for your users that manually embed the content in their docs.
 
 
 ## Generate an embed
 
-Pack formulas can generate an embed by returning a URL with the `Embed` value hint.
+Connector formulas can generate an embed by returning a URL with the `Embed` value hint.
 
 ```ts
 connector.addFormula({

@@ -10,7 +10,7 @@ search:
 
 # Module: Testing
 
-Utilities that aid in writing unit tests and integration tests for Packs.
+Utilities that aid in writing unit tests and integration tests for plugins.
 They are only available when developing locally using the CLI.
 
 This module is imported using the following code:

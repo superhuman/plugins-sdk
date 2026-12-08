@@ -10,7 +10,7 @@ search:
 
 # Interface: MailEventTriggerMetadata
 
-A mail event trigger as it appears in an uploaded pack. `addDefaultRoutine()` stores
+A mail event trigger as it appears in an uploaded plugin. `addDefaultRoutine()` stores
 [MailEventTriggerDefinition.eventType](MailEventTriggerDefinition.md#eventtype) here as `mailEventType`.
 
 ## Extends

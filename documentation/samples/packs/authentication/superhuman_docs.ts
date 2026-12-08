@@ -7,7 +7,7 @@ export const connector = sdk.newConnector();
 connector.setUserAuthentication({
   type: sdk.AuthenticationType.CodaApiHeaderBearerToken,
 
-  // Creates the token automatically when the Pack is installed.
+  // Creates the token automatically when the connector is installed.
   shouldAutoAuthSetup: true,
 });
 

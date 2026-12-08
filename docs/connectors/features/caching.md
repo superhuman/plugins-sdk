@@ -13,11 +13,11 @@ For performance reasons the platform uses a variety of caching techniques to sto
 
 ## Formula cache {: #formula}
 
-Before the platform executes your [Pack formula][formulas], it first checks a cache of previous formula results. If a matching entry is found, it is returned instead of re-running your code. When a cached result is returned, the logs entry will end with **returned a prior result from the cache** and the **Cache hit** field will be set to **true**.
+Before the platform executes your [connector formula][formulas], it first checks a cache of previous formula results. If a matching entry is found, it is returned instead of re-running your code. When a cached result is returned, the logs entry will end with **returned a prior result from the cache** and the **Cache hit** field will be set to **true**.
 
 {{screenshot("images/cache_formula_logs.png", "Cached formula in the logs")}}
 
-Formula result caching is enabled by default for all Pack formulas. You can adjust the caching behavior by setting the [`cacheTtlSecs`][formulas_cacheTtlSecs] field on the formula definition, which specifies for how many seconds the result should be cached. To disable caching for a formula set that value to zero.
+Formula result caching is enabled by default for all connector formulas. You can adjust the caching behavior by setting the [`cacheTtlSecs`][formulas_cacheTtlSecs] field on the formula definition, which specifies for how many seconds the result should be cached. To disable caching for a formula set that value to zero.
 
 The following types of formulas are never cached:
 
@@ -28,11 +28,11 @@ The following types of formulas are never cached:
 
 ## Fetcher cache {: #fetcher}
 
-When making an HTTP request with the [fetcher][fetcher], the Packs runtime first checks a cache of previous responses. If a matching entry is found, it is returned instead of making a request to the server. When a cached response is returned, the logs entry will be labeled with **(Cached)** and the **Cache hit** field will be set to **true**.
+When making an HTTP request with the [fetcher][fetcher], the runtime first checks a cache of previous responses. If a matching entry is found, it is returned instead of making a request to the server. When a cached response is returned, the logs entry will be labeled with **(Cached)** and the **Cache hit** field will be set to **true**.
 
 {{screenshot("images/cache_fetcher_logs.png", "Cached fetcher requests in the logs")}}
 
-By default the Packs runtime caches the HTTP responses for `GET` requests, meaning that your code may not always be getting the latest response from the server. You can adjust this behavior by setting the [`cacheTtlSecs`][fetcher_cacheTtlSecs] field in the fetch request, which specifies for how many seconds the response should be cached. To disable caching for a request set that value to zero.
+By default the runtime caches the HTTP responses for `GET` requests, meaning that your code may not always be getting the latest response from the server. You can adjust this behavior by setting the [`cacheTtlSecs`][fetcher_cacheTtlSecs] field in the fetch request, which specifies for how many seconds the response should be cached. To disable caching for a request set that value to zero.
 
 Fetcher caching is disabled by default in the sync formula of a sync table. While caching makes sense for most formulas, sync tables only execute at a regular interval or when the user has explicitly started a sync, and in either case fresh results are expected.
 
@@ -61,7 +61,7 @@ let response = await context.fetcher.fetch({
 
 If multiple, identical `GET` requests are all made at the same time they will be de-duplicated into a single request. This means that only the first request will actually be sent to the server, and the result will be returned for all of the requests. This de-duplication happens even when caching is disabled, and it won't show up in the logs as a cached response.
 
-This is not an issue for most APIs, but if you are using a `GET` request to return a random or unique value then you could end up with duplicates. To bypass this de-duplication behavior simply add a unique query parameter to your URL for each request. The value in `context.invocationToken` is unique for each Pack execution and can be used for this purpose.
+This is not an issue for most APIs, but if you are using a `GET` request to return a random or unique value then you could end up with duplicates. To bypass this de-duplication behavior simply add a unique query parameter to your URL for each request. The value in `context.invocationToken` is unique for each connector execution and can be used for this purpose.
 
 
 ## Disable caching
@@ -88,7 +88,7 @@ connector.addFormula({
 
 The default time to live (TTL) for both caches is 5 minutes, and the maximum you can set is 24 hours. Both of these values are subject to change without warning. Setting a `cacheTtlSecs` value larger than the maximum will not result in an error, but will be reduced to the maximum. This TTL is best effort, and for a variety of reasons a cache entry may be evicted earlier.
 
-Both caches are scoped to the unique inputs (formula name and parameters, or fetcher URL and headers), the connected account if [authentication][authentication] is used, and the specific version of the Pack. Building or releasing a new version effectively invalidates the formula cache, so you get fresh results from your new code. In :superhuman-docs: Docs the formula cache is additionally scoped to the document it's used in.
+Both caches are scoped to the unique inputs (formula name and parameters, or fetcher URL and headers), the connected account if [authentication][authentication] is used, and the specific version of the connector. Building or releasing a new version effectively invalidates the formula cache, so you get fresh results from your new code. In :superhuman-docs: Docs the formula cache is additionally scoped to the document it's used in.
 
 
 ## Recommendations

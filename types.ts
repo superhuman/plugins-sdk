@@ -290,7 +290,7 @@ export interface BaseAuthentication {
 
   /**
    * Who supplies the endpoint URL when {@link BaseAuthentication.requiresEndpointUrl} is true. Omit it
-   * to keep the default: an endpoint the admin set in the pack configuration is used, and otherwise
+   * to keep the default: an endpoint the admin set in the plugin configuration is used, and otherwise
    * each member is asked when connecting.
    *
    * Requires `requiresEndpointUrl: true`. Can't be combined with `endpointKey` or a `SetEndpoint`
@@ -516,7 +516,7 @@ export interface MultiQueryParamTokenAuthentication extends BaseAuthentication {
 
 export interface BaseOAuthAuthentication extends BaseAuthentication {
   /**
-   * Scopes that are required to use this pack.
+   * Scopes that are required to use this plugin.
    *
    * Each API defines its own list of scopes, or none at all. You should consult
    * the documentation for the API you are connecting to.
@@ -571,8 +571,8 @@ export interface BaseOAuthAuthentication extends BaseAuthentication {
   resource?: string;
 
   /**
-   * What an organization's admin must enter in the pack configuration before members can connect.
-   * The pack is meant to stay unavailable in the organization until the admin does. This is typical
+   * What an organization's admin must enter in the plugin configuration before members can connect.
+   * The plugin is meant to stay unavailable in the organization until the admin does. This is typical
    * for services hosted on a per-customer domain (see {@link BaseAuthentication.requiresEndpointUrl}),
    * where no single OAuth app works for every customer.
    *
@@ -709,7 +709,7 @@ export interface OAuth2DynamicCodeAuthentication extends BaseOAuth2CodeAuthentic
 /**
  * Authenticate using the OAuth2 Authorization Code flow. You must specify the authorization URL,
  * token exchange URL, and scopes here as part of the connector definition. You'll provide the
- * application's client ID and client secret in the pack management UI, so that these can be stored
+ * application's client ID and client secret in the plugin management UI, so that these can be stored
  * securely.
  *
  * The API must use a (largely) standards-compliant implementation of OAuth2.
@@ -750,14 +750,14 @@ export interface OAuth2ClientCredentialsAuthentication extends BaseOAuthAuthenti
 }
 
 /**
- * Something an organization's admin must supply in the pack configuration before members can
+ * Something an organization's admin must supply in the plugin configuration before members can
  * connect. Used in {@link BaseOAuthAuthentication.requiresAdminSetup}.
  *
  * @hidden In early access, live in production but the shape may change.
  */
 export enum AdminSetupRequirement {
   /**
-   * The client ID and client secret of an OAuth app the admin registers with the service. The pack
+   * The client ID and client secret of an OAuth app the admin registers with the service. The plugin
    * has no OAuth app of its own. With client credentials authentication, the organization shares
    * one connection made with them.
    */
@@ -772,13 +772,13 @@ export enum AdminSetupRequirement {
 }
 
 /**
- * Who supplies a pack's endpoint URL. Used in {@link BaseAuthentication.endpointSetBy}.
+ * Who supplies a plugin's endpoint URL. Used in {@link BaseAuthentication.endpointSetBy}.
  *
  * @hidden In early access, live in production but the shape may change.
  */
 export enum EndpointSetBy {
   /**
-   * An organization's admin sets the endpoint URL once in the pack configuration. Members are never
+   * An organization's admin sets the endpoint URL once in the plugin configuration. Members are never
    * asked for it.
    */
   Admin = 'Admin',
@@ -1009,10 +1009,10 @@ export interface VariousAuthentication {
 }
 
 /**
- * The union of authentication types that all pack makers are allowed to use.
+ * The union of authentication types that all developers are allowed to use.
  *
  * The only types excluded here are Various (only for internal use) and NoAuthentication,
- * which should never need to be used by pack makers.
+ * which should never need to be used by developers.
  *
  * These authentication types all extend BaseAuthentication.
  */
@@ -1071,7 +1071,7 @@ export type AsAuthDef<T extends BaseAuthentication> = Omit<
 };
 
 /**
- * The union of authentication types that pack makers are allowed to use.
+ * The union of authentication types that developers are allowed to use.
  */
 export type AllowedAuthenticationDef =
   | AsAuthDef<HeaderBearerTokenAuthentication>
@@ -1169,12 +1169,12 @@ export type VariousSupportedAuthenticationTypes = $Values<Pick<VariousSupportedA
  */
 export enum ReservedAuthenticationNames {
   /**
-   * References the default user authentication of the pack.
+   * References the default user authentication of the plugin.
    */
   Default = 'defaultUserAuthentication',
 
   /**
-   * References the system authentication of the pack.
+   * References the system authentication of the plugin.
    */
   System = 'systemAuthentication',
 }
@@ -1327,7 +1327,7 @@ export interface Quota {
 }
 
 /**
- * @deprecated Define these in the pack management UI instead.
+ * @deprecated Define these in the plugin management UI instead.
  */
 export interface RateLimit {
   operationsPerInterval: number;
@@ -1335,7 +1335,7 @@ export interface RateLimit {
 }
 
 /**
- * @deprecated Define these in the pack management UI instead.
+ * @deprecated Define these in the plugin management UI instead.
  */
 export interface RateLimits {
   overall?: RateLimit;
@@ -1456,12 +1456,12 @@ export interface ConnectorTool extends BaseTool<ToolType.Pack> {
  */
 export enum KnowledgeToolSourceType {
   /**
-   * Use all knowledge from the pack.
+   * Use all knowledge from the plugin.
    * @hidden In development.
    */
   Global = 'Global',
   /**
-   * Use knowledge from a specific pack.
+   * Use knowledge from a specific plugin.
    */
   Pack = 'Pack',
 }
@@ -1478,13 +1478,13 @@ interface BaseKnowledgeToolSource<T extends KnowledgeToolSourceType> {
 }
 
 /**
- * Source for using knowledge from a specific pack.
+ * Source for using knowledge from a specific plugin.
  * @deprecated Skills are no longer used. Connectors should not set tools.
  */
 export interface PackKnowledgeToolSource extends BaseKnowledgeToolSource<KnowledgeToolSourceType.Pack> {
   /**
-   * The ID of the pack to use for knowledge, if referencing a different pack.
-   * Omit this to reference the current pack.
+   * The ID of the plugin to use for knowledge, if referencing a different plugin.
+   * Omit this to reference the current plugin.
    *
    * @hidden In development
    */
@@ -1573,13 +1573,13 @@ export interface ScreenAnnotationTool extends BaseTool<ToolType.ScreenAnnotation
  */
 export interface MCPTool extends BaseTool<ToolType.MCP> {
   /**
-   * The names of the MCP servers added to this pack that this tool can connect to.
+   * The names of the MCP servers added to this plugin that this tool can connect to.
    */
   serverNames?: string[];
 
   /**
-   * The ID of the pack that contains the MCP servers that this tool can connect to.
-   * By default looks in the current pack.
+   * The ID of the plugin that contains the MCP servers that this tool can connect to.
+   * By default looks in the current plugin.
    * @hidden
    */
   packId?: number;
@@ -1809,8 +1809,8 @@ export interface Skill {
  *
  * **Default tools** (when `tools` is omitted):
  *
- * - {@link ToolType.Pack} — the pack's own formulas (always included)
- * - {@link ToolType.Knowledge} — search over the pack's sync table data (included when the pack
+ * - {@link ToolType.Pack} — the plugin's own formulas (always included)
+ * - {@link ToolType.Knowledge} — search over the plugin's sync table data (included when the plugin
  *   defines sync tables)
  *
  * If you specify `tools`, the defaults above are replaced entirely with your list.
@@ -1861,7 +1861,7 @@ export interface SkillEntrypoints {
 
 /**
  * A suggested prompt that appears as a button when an agent or connector is opened in chat.
- * These are static prompts defined in the pack manifest that provide quick access to common actions.
+ * These are static prompts defined in the plugin manifest that provide quick access to common actions.
  * An agent or connector adds them with `addSuggestedAction()`, which also takes the `contextual` flag.
  * `addSuggestedPrompt()` still works and is deprecated.
  *
@@ -1963,7 +1963,8 @@ export interface AgentConnectorMcpTool {
    */
   toolName: string;
   /**
-   * The MCP server that provides the tool. If omitted, the name is matched against every MCP server the pack declares.
+   * The MCP server that provides the tool. If omitted, the name is matched against every MCP server the plugin
+   * declares.
    */
   serverName?: string;
 }
@@ -2292,7 +2293,7 @@ export interface MailEventFilters {
 }
 
 /**
- * A mail event trigger included with a pack's agent. The user needs a Mail plan and a configured mailbox.
+ * A mail event trigger included with a plugin's agent. The user needs a Mail plan and a configured mailbox.
  * The user's mailbox is bound at install.
  */
 export interface MailEventTriggerDefinition extends BaseEventTrigger<EventTriggerType.Mail> {
@@ -2443,7 +2444,7 @@ export interface NotetakerEventFilters {
 }
 
 /**
- * A default notetaker event trigger a pack's agent ships with.
+ * A default notetaker event trigger a plugin's agent ships with.
  *
  * @internal
  * @hidden
@@ -2456,7 +2457,7 @@ export interface NotetakerEventTriggerDefinition extends BaseEventTrigger<EventT
 }
 
 /**
- * An event trigger included with a pack's agent by default.
+ * An event trigger included with a plugin's agent by default.
  */
 export type EventTriggerDefinition =
   | MailEventTriggerDefinition
@@ -2464,7 +2465,7 @@ export type EventTriggerDefinition =
   | SlackEventTriggerDefinition;
 
 /**
- * A trigger included with a pack's agent by default.
+ * A trigger included with a plugin's agent by default.
  */
 export type DefaultTriggerDefinition =
   | EventTriggerDefinition
@@ -2488,7 +2489,7 @@ export interface AgentRoutineDefinition {
 }
 
 /**
- * A mail event trigger as it appears in an uploaded pack. `addDefaultRoutine()` stores
+ * A mail event trigger as it appears in an uploaded plugin. `addDefaultRoutine()` stores
  * {@link MailEventTriggerDefinition.eventType} here as `mailEventType`.
  */
 export interface MailEventTriggerMetadata extends Omit<MailEventTriggerDefinition, 'eventType'> {
@@ -2497,14 +2498,15 @@ export interface MailEventTriggerMetadata extends Omit<MailEventTriggerDefinitio
 }
 
 /**
- * A default trigger as it appears in an uploaded pack. Only mail triggers differ from {@link DefaultTriggerDefinition}.
+ * A default trigger as it appears in an uploaded plugin. Only mail triggers differ from
+ * {@link DefaultTriggerDefinition}.
  */
 export type DefaultTriggerMetadata =
   | Exclude<DefaultTriggerDefinition, MailEventTriggerDefinition>
   | MailEventTriggerMetadata;
 
 /**
- * A routine as it appears in an uploaded pack. `addDefaultRoutine()` stores each {@link AgentRoutineDefinition}
+ * A routine as it appears in an uploaded plugin. `addDefaultRoutine()` stores each {@link AgentRoutineDefinition}
  * in this shape.
  */
 export interface AgentRoutineMetadata extends Omit<AgentRoutineDefinition, 'trigger'> {
@@ -2520,23 +2522,23 @@ export interface AgentRoutineMetadata extends Omit<AgentRoutineDefinition, 'trig
 export interface PackVersionDefinition extends ComponentVersionDefinition {}
 
 /**
- * The definition of the contents of a Pack at a specific version. This is the
- * heart of the implementation of a Pack.
+ * The definition of the contents of a plugin at a specific version. This is the
+ * heart of the implementation of a plugin.
  *
  * A component is something a plugin exports, such as a connector or an agent.
  */
 export interface ComponentVersionDefinition {
   /**
-   * The semantic version of the pack. This must be valid semantic version of the form `1`, `1.2`, or `1.2.3`.
-   * When uploading a pack version, the semantic version must be greater than any previously uploaded version.
+   * The semantic version of the plugin. This must be valid semantic version of the form `1`, `1.2`, or `1.2.3`.
+   * When uploading a plugin version, the semantic version must be greater than any previously uploaded version.
    */
   version: string;
   /**
-   * If specified, the user must provide personal authentication credentials before using the pack.
+   * If specified, the user must provide personal authentication credentials before using the plugin.
    */
   defaultAuthentication?: Authentication;
   /**
-   * If specified, this pack requires system credentials to be set up via the admin console in order to work when no
+   * If specified, this plugin requires system credentials to be set up via the admin console in order to work when no
    * explicit connection is specified by the user.
    */
   systemConnectionAuthentication?: SystemAuthentication;
@@ -2548,12 +2550,12 @@ export interface ComponentVersionDefinition {
   adminAuthentications?: AdminAuthentication[];
 
   /**
-   * Any domain(s) to which this pack makes fetcher requests. The domains this pack connects to must be
-   * declared up front here, both to clearly communicate to users what a pack is capable of connecting to,
+   * Any domain(s) to which this plugin makes fetcher requests. The domains this plugin connects to must be
+   * declared up front here, both to clearly communicate to users what a plugin is capable of connecting to,
    * and for security reasons. These network domains are enforced at execution time: any fetcher request
    * to a domain not listed here will be rejected.
    *
-   * Only one network domain is allowed by default. If your pack has needs to connect to multiple domains
+   * Only one network domain is allowed by default. If your plugin has needs to connect to multiple domains
    * contact support for approval.
    */
   networkDomains?: string[];
@@ -2565,7 +2567,7 @@ export interface ComponentVersionDefinition {
    */
   formulaNamespace?: string; // TODO: @alan-fang remove
   /**
-   * Definitions of this pack's formulas. See {@link Formula}.
+   * Definitions of this plugin's formulas. See {@link Formula}.
    *
    * Note that button actions are also defined here. Buttons are simply formulas
    * with `isAction: true`.
@@ -2573,15 +2575,15 @@ export interface ComponentVersionDefinition {
    */
   formulas?: Formula[];
   /**
-   * Definitions of this pack's column formats. See {@link Format}.
+   * Definitions of this plugin's column formats. See {@link Format}.
    */
   formats?: Format[];
   /**
-   * Definitions of this pack's sync tables. See {@link SyncTable}.
+   * Definitions of this plugin's sync tables. See {@link SyncTable}.
    */
   syncTables?: SyncTable[];
   /**
-   * Definitions of skills that can be executed within this pack.
+   * Definitions of skills that can be executed within this plugin.
    * @deprecated Skills are no longer used. Connectors should not set tools.
    */
   skills?: Skill[];
@@ -2600,7 +2602,7 @@ export interface ComponentVersionDefinition {
    *
    * // Override just the prompt
    * connector.setChatSkill({
-   *   prompt: "You are an expert in this pack.",
+   *   prompt: "You are an expert in this plugin.",
    * });
    * ```
    * @deprecated No longer used, now that agents are connectors.
@@ -2624,7 +2626,7 @@ export interface ComponentVersionDefinition {
    */
   suggestedPrompts?: SuggestedAction[];
   /**
-   * Definitions of MCP servers that this pack can connect to.
+   * Definitions of MCP servers that this plugin can connect to.
    */
   mcpServers?: MCPServer[];
   /**
@@ -2633,11 +2635,11 @@ export interface ComponentVersionDefinition {
    */
   suggestionProviders?: SuggestionProvider[];
   /**
-   * The agent this pack defines. Create it with `sdk.newAgent()`.
+   * The agent this plugin defines. Create it with `sdk.newAgent()`.
    */
   agent?: AgentDefinition;
   /**
-   * The triggers this pack's agent ships with outside a routine.
+   * The triggers this plugin's agent ships with outside a routine.
    *
    * @hidden
    * @deprecated Author routines with `addDefaultRoutine` instead.
@@ -2652,8 +2654,8 @@ export interface ComponentVersionDefinition {
 /**
  * @deprecated Use {@link ComponentVersionDefinition}.
  *
- * The legacy complete definition of a Pack including un-versioned metadata.
- * This should only be used by legacy pack implementations.
+ * The legacy complete definition of a plugin including un-versioned metadata.
+ * This should only be used by legacy plugin implementations.
  */
 export interface PackDefinition extends PackVersionDefinition {
   id: PackId;
@@ -2669,7 +2671,7 @@ export interface PackDefinition extends PackVersionDefinition {
   quotas?: Partial<{[featureSet in FeatureSet]: Quota}>;
   rateLimits?: RateLimits;
   /**
-   * Whether this is a pack that will be used internally and not exposed directly to users.
+   * Whether this is a plugin that will be used internally and not exposed directly to users.
    */
   isSystem?: boolean;
 }

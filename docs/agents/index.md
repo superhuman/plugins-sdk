@@ -27,22 +27,22 @@ The user can open the agent in the :superhuman-go: Go side panel or desktop app 
 
 ## How to build an agent
 
-Agents are defined and distributed as Packs. With the SDK, you write a Pack that describes what your agent should do, which tools it can use, and which routines users can run. That definition shapes the agent they install.
+Agents are defined and distributed as plugins. With the SDK, you write a plugin that describes what your agent should do, which tools it can use, and which routines users can run. That definition shapes the agent they install.
 
-When you upload the Pack, Superhuman hosts the agent, manages its lifecycle, and runs it with the platform's LLM. You can focus on building the agent, with no infrastructure to maintain.
+When you upload the plugin, Superhuman hosts the agent, manages its lifecycle, and runs it with the platform's LLM. You can focus on building the agent, with no infrastructure to maintain.
 
 [Build your first agent][quickstart]{ .md-button .md-button--primary }
 
 !!! tip "Prototype in the Agent Builder"
 
-    You can also build agents using the [Agent Builder][builder], a chat and UI interface optimized for individuals and teams. It's a good way to prototype before you write the Pack.
+    You can also build agents using the [Agent Builder][builder], a chat and UI interface optimized for individuals and teams. It's a good way to prototype before you write the agent.
 
 
 ## Agents and connectors
 
 Most agents work with data from other applications, and they use connectors to access that data. Your agent can use any connector from the [Superhuman Store][store_connectors], but you may need to build new connectors for your agent to get the data it needs.
 
-Connectors are also built using this SDK, and each connector lives in a separate Pack. See the [Connectors][connectors] documentation for more information.
+Connectors are also built using this SDK, and each connector lives in a separate plugin. See the [Connectors][connectors] documentation for more information.
 
 [Connect an MCP server][mcp_tutorial]{ .md-button }
 

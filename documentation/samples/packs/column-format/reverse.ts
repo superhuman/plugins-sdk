@@ -1,7 +1,7 @@
 import * as sdk from "@superhuman/plugins-sdk";
 export const connector = sdk.newConnector();
 
-// Adds a column format to the Pack, which will display the contents of the
+// Adds a column format to the connector, which will display the contents of the
 // column in reverse order.
 connector.addColumnFormat({
   name: "Reversed Text",
@@ -11,8 +11,8 @@ connector.addColumnFormat({
   formulaName: "Reverse",
 });
 
-// Adds a formula to this Pack to reverse text. It is used by the column format
-// above, but can also be used on its own anywhere in the doc.
+// Adds a formula to this connector to reverse text. It is used by the column
+// format above, but can also be used on its own anywhere in the doc.
 connector.addFormula({
   resultType: sdk.ValueType.String,
   name: "Reverse",

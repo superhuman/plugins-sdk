@@ -1,17 +1,17 @@
 /**
- * This Pack provides a "Daylight" formula that determines the daylight,
+ * This connector provides a "Daylight" formula that determines the daylight,
  * sunrise, and sunset at a given location using the Sunrise Sunset API.
  * The results are returns as a rich object.
  * @see {@link https://sunrise-sunset.org/api|Sunrise Sunset API}
  */
 
-// This import statement provides access to all parts of the Packs SDK.
+// This import statement provides access to all parts of the Plugins SDK.
 import * as sdk from "@superhuman/plugins-sdk";
 
-// This line creates the new Pack.
+// This line creates the new connector.
 export const connector = sdk.newConnector();
 
-// The domain that the Pack will match fetcher requests to.
+// The domain that the connector will match fetcher requests to.
 connector.addNetworkDomain("sunrise-sunset.org");
 
 // Define a schema that will be used to bundle up the multiple pieces of data
@@ -40,7 +40,7 @@ const SunSchema = sdk.makeObjectSchema({
   displayProperty: "daylight",
 });
 
-// Add a "Daylight" formula to the Pack.
+// Add a "Daylight" formula to the connector.
 connector.addFormula({
   name: "Daylight",
   description: "Returns the sunrise and sunset for a given location.",

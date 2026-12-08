@@ -1,4 +1,4 @@
-This Pack allows you to fetch information about spells in th game Dungeons and Dragons using the [D&D 5e API][dnd]. The Pack provides:
+This connector allows you to fetch information about spells in th game Dungeons and Dragons using the [D&D 5e API][dnd]. The connector provides:
 
 - A formula for looking up a spell by name.
 - A column format that displays information about the spell name in the cell.

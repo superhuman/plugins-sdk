@@ -4,6 +4,12 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+### Changed
+
+- The CLI has been renamed to `shp`. The previous `packs` command continues to function for backwards compatibility.
+- `shp init` and `shp clone` now write the connector or agent to `index.ts` instead of `pack.ts`.
+- `shp init --agent` no longer accepts `--name`.
+
 ## [1.23.1] - 2026-12-02
 
 ### Changed

@@ -164,8 +164,8 @@ connector.addFormula({
   resultType: sdk.ValueType.Number,
   execute: async function ([imageUrl], context) {
     // Throw an error if the image isn't Superhuman-hosted. Image URL
-    // columns can contain images on any domain, but by default Packs can only
-    // access image attachments hosted on codahosted.io.
+    // columns can contain images on any domain, but by default connectors can
+    // only access image attachments hosted on codahosted.io.
     if (!imageUrl.match(HostedImageUrlRegex)) {
       throw new sdk.UserVisibleError("Not compatible with Image URL columns.");
     }
@@ -415,7 +415,7 @@ connector.addFormula({
 {% endraw %}
 ```
 ## Reusing parameters
-A Pack that reuses a parameter across multiple formulas. This sample includes mathematical formulas that operate on a list of numbers.
+A connector that reuses a parameter across multiple formulas. This sample includes mathematical formulas that operate on a list of numbers.
 
 ```ts
 {% raw %}
@@ -498,7 +498,7 @@ function gcd(a, b) {
 {% endraw %}
 ```
 ## Parameter validation
-A Pack with a sync table that validates parameter values. This sample includes a table of D&amp;D spells that can be filtered using parameters.
+A connector with a sync table that validates parameter values. This sample includes a table of D&amp;D spells that can be filtered using parameters.
 
 ```ts
 {% raw %}

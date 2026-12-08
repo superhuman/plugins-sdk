@@ -11,7 +11,7 @@ search:
 
 # ~~Interface: PackKnowledgeToolSource~~
 
-Source for using knowledge from a specific pack.
+Source for using knowledge from a specific plugin.
 
 ## Deprecated
 

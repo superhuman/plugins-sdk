@@ -25,7 +25,7 @@ You can get started quickly by generating a connector from the MCP URL.
 
 <video style="width:auto" loop muted autoplay alt="Recording of generating a connector from an MCP server." class="screenshot"><source src="site:images/mcp_generator.mp4" type="video/mp4"></source></video>
 
-This will create a new Pack, populated with generated code, released and ready to use. You can edit the code in the Pack Studio, or [migrate the code][migrate] to a local project. Later edits need their own [build and release][versions] before an installed connector picks them up.
+This will create a new connector, populated with generated code, released and ready to use. You can edit the code in the Pack Studio, or [migrate the code][migrate] to a local project. Later edits need their own [build and release][versions] before an installed connector picks them up.
 
 
 ## Write the connector yourself
@@ -152,7 +152,7 @@ Requests to MCP servers use the same [authentication system][authentication] as 
 
 !!! tip "Same authentication as the REST API is preferred"
 
-    When possible, configure the connector's authentication to support both the MCP server and the app's REST API (if available). A Pack can only include a single type of authentication, and advanced connector features may require using the app's REST API to implement them.
+    When possible, configure the connector's authentication to support both the MCP server and the app's REST API (if available). A connector can only include a single type of authentication, and advanced connector features may require using the app's REST API to implement them.
 
 
 ## User confirmation for actions
