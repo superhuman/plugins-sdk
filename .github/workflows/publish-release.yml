@@ -62,7 +62,8 @@ jobs:
           cache: 'false'
           frozen-lockfile: 'true'
       - uses: ./.github/actions/setup_python
-      - run: make compile test lint autoformat-all-no-fix validate-samples validate-no-changes
+      - run: make compile test lint autoformat-all-no-fix validate-samples
+      - run: make validate-no-changes
   publish:
     needs: [inspect, validate]
     if: >-
