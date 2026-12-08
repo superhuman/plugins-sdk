@@ -2,6 +2,7 @@ import {AllowedAgentIdsSchema} from './connector_access';
 import type {ArgumentsCamelCase} from 'yargs';
 import type {ConnectorAccessArgs} from './connector_access';
 import {ConnectorAccessOptions} from './connector_access';
+import {DEFAULT_MANIFEST_FILE} from './helpers';
 import type {Options} from 'yargs';
 import type {PublicApiPack} from '../helpers/external-api/v1';
 import {PublicApiPackAssetType} from '../helpers/external-api/v1';
@@ -165,7 +166,7 @@ function formatPackSettings(pack: PublicApiPack): string {
 
 export async function handleGetPackSettings({
   packIdOrUrl,
-  manifestFile = 'pack.ts',
+  manifestFile = DEFAULT_MANIFEST_FILE,
   apiEndpoint,
   apiToken,
 }: ArgumentsCamelCase<PackSettingsArgs>) {
@@ -182,7 +183,7 @@ export async function handleGetPackSettings({
 }
 
 export async function handleUpdatePackSettings(args: ArgumentsCamelCase<UpdatePackSettingsArgs>) {
-  const {packIdOrUrl, manifestFile = 'pack.ts', apiEndpoint, apiToken, yes} = args;
+  const {packIdOrUrl, manifestFile = DEFAULT_MANIFEST_FILE, apiEndpoint, apiToken, yes} = args;
   const payload = parsePackSettingsUpdate(args);
   const id =
     packIdOrUrl === undefined ? assertPackId(path.dirname(manifestFile), apiEndpoint) : assertPackIdOrUrl(packIdOrUrl);
@@ -219,7 +220,7 @@ export async function handleUpdatePackSettings(args: ArgumentsCamelCase<UpdatePa
   confirmOrFail({
     yes,
     prompt: `Update Pack ${id}? (y/N): `,
-    example: `packs settings update --packIdOrUrl ${id} ${options} --yes`,
+    example: `shp settings update --packIdOrUrl ${id} ${options} --yes`,
   });
 
   let request: PublicApiUpdatePackRequest;
@@ -348,7 +349,7 @@ async function describeValuesAfterFailure(client: CodaClient, id: number, payloa
     const pack = await client.getPack(id);
     return `Some changes may have been applied. Current values:\n${JSON.stringify(pickCurrentValues(pack, payload), null, 2)}`;
   } catch {
-    return 'Some changes may have been applied. Run `packs settings get` to check the current values.';
+    return 'Some changes may have been applied. Run `shp settings get` to check the current values.';
   }
 }
 

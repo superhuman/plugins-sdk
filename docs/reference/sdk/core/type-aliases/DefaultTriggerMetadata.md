@@ -12,4 +12,5 @@ search:
 
 > **DefaultTriggerMetadata** = `Exclude`\<[`DefaultTriggerDefinition`](DefaultTriggerDefinition.md), [`MailEventTriggerDefinition`](../interfaces/MailEventTriggerDefinition.md)\> \| [`MailEventTriggerMetadata`](../interfaces/MailEventTriggerMetadata.md)
 
-A default trigger as it appears in an uploaded pack. Only mail triggers differ from [DefaultTriggerDefinition](DefaultTriggerDefinition.md).
+A default trigger as it appears in an uploaded plugin. Only mail triggers differ from
+[DefaultTriggerDefinition](DefaultTriggerDefinition.md).

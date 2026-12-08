@@ -1,6 +1,6 @@
 ---
 nav: Call an API
-description: Learn how to call an external API from within a Pack.
+description: Learn how to call an external API from within a connector.
 icon: material/api
 hide:
 - toc
@@ -9,7 +9,7 @@ cSpell:words: exchangerate
 
 # Learn to call an API
 
-One of the primary use cases for a Pack is to integrate with an external API, allowing users to bring in data or functionality not native to Superhuman Docs. In this tutorial you'll create a formula that makes a request to an API and uses the response to calculate the result.
+One of the primary use cases for a connector is to integrate with an external API, allowing users to bring in data or functionality not native to Superhuman Docs. In this tutorial you'll create a formula that makes a request to an API and uses the response to calculate the result.
 
 !!! abstract "Goal"
     Build a `ToUSD` formula that uses an external API to convert currency values to US dollars.
@@ -22,9 +22,9 @@ Before starting this tutorial, make sure you have completed:
 
 ## :material-api: Select the API
 
-When building a Pack around data from an external API, it's usually best to first select the API and examine its capabilities and requirements, as those may have a large influence on the design of your formula.
+When building a connector around data from an external API, it's usually best to first select the API and examine its capabilities and requirements, as those may have a large influence on the design of your formula.
 
-For this Pack we'll be using the API provided by [ExchangeRate-API][exchangerate_home], which has a free plan that doesn't require any keys or credentials. As shown in their documentation, you can get the latest exchange rates using the following URL:
+For this connector we'll be using the API provided by [ExchangeRate-API][exchangerate_home], which has a free plan that doesn't require any keys or credentials. As shown in their documentation, you can get the latest exchange rates using the following URL:
 
 ```
 https://open.er-api.com/v6/latest/CAD
@@ -68,7 +68,7 @@ Now that we've got our API selected and formula designed we're ready to dive int
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Add the standard Pack boilerplate, including the import and Pack declaration.
+    Add the standard connector boilerplate, including the import and connector declaration.
 
     Define a formula called `ToUSD` which takes an `amount` and `from` parameter.
 
@@ -201,11 +201,11 @@ Now that we've got our API selected and formula designed we're ready to dive int
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    For security and transparency reasons, the platform requires that all Packs declare which domains they make requests to. Before your Pack will function property you must add that declaration to your code.
+    For security and transparency reasons, the platform requires that all connectors declare which domains they make requests to. Before your connector will function property you must add that declaration to your code.
 
-    The function `connector.addNetworkDomain` adds a domain to the Pack's declaration. This line can be added anywhere in your code after the boilerplate, but it's usually done at the top of the file.
+    The function `connector.addNetworkDomain` adds a domain to the connector's declaration. This line can be added anywhere in your code after the boilerplate, but it's usually done at the top of the file.
 
-    Your Pack is allowed to access any sub-domains off of this domain, so it's best to select the root domain of the URLs you are making requests to. In this case, use the root domain `er-api.com` instead of narrower API-specific domain of `open.er-api.com`.
+    Your connector is allowed to access any sub-domains off of this domain, so it's best to select the root domain of the URLs you are making requests to. In this case, use the root domain `er-api.com` instead of narrower API-specific domain of `open.er-api.com`.
 
     </div>
     <div markdown>
@@ -228,12 +228,12 @@ Now that we've got our API selected and formula designed we're ready to dive int
 
 ### Try it out
 
-Now that the Pack is written, let's see it in action.
+Now that the connector is written, let's see it in action.
 
 <section class="tutorial-row" markdown>
 <div markdown>
 
-Build the Pack and install it in a doc. Add the `ToUSD` formula to the page and fill in the parameters.
+Build the connector and install it in a doc. Add the `ToUSD` formula to the page and fill in the parameters.
 
 If everything is working correctly you should get back the currency value converted to dollars.
 
@@ -288,14 +288,14 @@ If everything is working correctly you should get back the currency value conver
 
 ## :material-view-list: View the logs
 
-The platform logs every API request that your Pack makes, and examining those logs can be very useful when troubleshooting.
+The platform logs every API request that your connector makes, and examining those logs can be very useful when troubleshooting.
 
 === ":material-numeric-1-circle: Open the logs"
 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    In the Pack's side panel click the **View logs** button to bring up the Pack maker tools. If you have navigated away from the Pack's panel, click {{ custom.pack_panel_clicks }}.
+    In the connector's side panel click the **View logs** button to bring up the Pack maker tools. If you have navigated away from the connector's panel, open the [connector's side panel][navigation_connector_panel]{ data-preview } again.
 
     </div>
     <div markdown>
@@ -346,7 +346,7 @@ Now that you have an understanding of how to call an external API, here are some
 
 - [Fetcher guide][fetcher] - More in-depth information about how to use the fetcher.
 - [Example code][samples_fetcher] - A collection of examples that show how to use the fetcher.
-- [Pack maker tools guide][pmt] - More information on how to view the logs for your Pack.
+- [Pack maker tools guide][pmt] - More information on how to view the logs for your connector.
 
 
 [quickstart_web]: ../get-started/web.md
@@ -356,5 +356,6 @@ Now that you have an understanding of how to call an external API, here are some
 [fetcher]: ../../features/fetcher.md
 [samples_fetcher]: ../../../connectors/examples/feature/fetcher.md
 [pmt]: ../../../development/logging.md
+[navigation_connector_panel]: ../../../support/navigation.md#connector-panel
 [autocomplete]: ../../features/parameters/autocomplete.md
 [uservisibleerror]: ../../../reference/sdk/core/classes/UserVisibleError.md

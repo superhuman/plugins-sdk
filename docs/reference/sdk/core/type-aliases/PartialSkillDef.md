@@ -21,8 +21,8 @@ Fields that are not provided will use default values at runtime.
 
 **Default tools** (when `tools` is omitted):
 
-- [ToolType.Pack](../enumerations/ToolType.md#pack) — the pack's own formulas (always included)
-- [ToolType.Knowledge](../enumerations/ToolType.md#knowledge) — search over the pack's sync table data (included when the pack
+- [ToolType.Pack](../enumerations/ToolType.md#pack) — the plugin's own formulas (always included)
+- [ToolType.Knowledge](../enumerations/ToolType.md#knowledge) — search over the plugin's sync table data (included when the plugin
   defines sync tables)
 
 If you specify `tools`, the defaults above are replaced entirely with your list.

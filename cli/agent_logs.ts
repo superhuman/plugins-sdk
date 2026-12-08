@@ -70,7 +70,7 @@ function logKey(item: PublicApiPackLog, fallback: string): string {
 function missingIdentityError(): never {
   return printAndExit(
     'Error: agent logs need a tenant and an agent instance.\n' +
-      '  packs agent install pack.ts\n' +
+      '  shp agent install index.ts\n' +
       '  Or pass --tenant and --instance.',
   );
 }
@@ -133,7 +133,7 @@ export async function handleAgentLogs({
       throw err;
     }
     if (!sessionId) {
-      return printAndExit('No agent runs yet for this instance.\n  packs agent chat pack.ts "hello"');
+      return printAndExit('No agent runs yet for this instance.\n  shp agent chat index.ts "hello"');
     }
   }
 

@@ -144,7 +144,7 @@ export async function handleAgentInstall({
     confirmOrFail({
       yes,
       prompt: `Reinstall version ${resolvedVersion}? This rebinds tool grants and triggers (y/N)? `,
-      example: 'packs agent install pack.ts --reinstall --yes',
+      example: 'shp agent install index.ts --reinstall --yes',
     });
   }
 

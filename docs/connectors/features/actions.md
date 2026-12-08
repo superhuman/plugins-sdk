@@ -5,14 +5,14 @@ description: Use actions to create, update, or delete records in APIs and extern
 
 # Add custom actions for buttons and automations
 
-In Superhuman Docs, users can take actions directly within their documents, using native [buttons][help_buttons] and [automations][help_automations]. Packs can provide custom actions which users can use when building out their doc. These actions often use the [fetcher][fetcher] to send data to an external API, but they can also be used for other one-time calculations.
+In Superhuman Docs, users can take actions directly within their documents, using native [buttons][help_buttons] and [automations][help_automations]. Connectors can provide custom actions which users can use when building out their doc. These actions often use the [fetcher][fetcher] to send data to an external API, but they can also be used for other one-time calculations.
 
 [View example code][samples]{ .md-button }
 
 
 ## Actions in use
 
-Once your Pack is installed, its actions are available for users to run.
+Once your connector is installed, its actions are available for users to run.
 
 === ":superhuman-go: Go"
 
@@ -22,7 +22,7 @@ Once your Pack is installed, its actions are available for users to run.
 
 === ":superhuman-docs: Docs"
 
-    Actions provided by Packs appear as choices in the button and automation dialogs alongside built-in actions. Actions can also be used in the formula editor for those buttons and automations.
+    Actions provided by connectors appear as choices in the button and automation dialogs alongside built-in actions. Actions can also be used in the formula editor for those buttons and automations.
 
     === "In a button"
         {{screenshot("images/actions_button.png", "Selecting an action for a button")}}
@@ -34,7 +34,7 @@ Once your Pack is installed, its actions are available for users to run.
 
 ## Create actions {: #creating-actions}
 
-Actions are just a special type of formula, and to create an action simply add a formula to your Pack with the property `isAction: true`.
+Actions are just a special type of formula, and to create an action simply add a formula to your connector with the property `isAction: true`.
 
 ```ts
 connector.addFormula({
@@ -56,15 +56,15 @@ Like all formulas, action formula names can only contain letters, numbers, and u
 
 - Select a verb-noun pair that corresponds to the corresponding action and target of the action. For example, `DeleteFile` or `AddTask`.<br>
   {: .yes}
-- If your Pack primarily works with a single type of item, you may omit the noun. For example, `Tweet` or `MarkComplete`.<br>
+- If your connector primarily works with a single type of item, you may omit the noun. For example, `Tweet` or `MarkComplete`.<br>
   {: .yes}
 - For multiple words, use upper camel case. For example, `SendEmail` or `CreateBugReport`.
   {: .yes}
-- Don't include the Pack name in the name of the action. For example, use `CreateTask` instead of `CreateTodoistTask`.
+- Don't include the connector name in the name of the action. For example, use `CreateTask` instead of `CreateTodoistTask`.
   {: .no}
 
 !!! warning
-    Changing the name of an action formula will break any existing docs that use it. When creating your Pack select your names carefully.
+    Changing the name of an action formula will break any existing docs that use it. When creating your connector select your names carefully.
 
 
 ## Parameters
@@ -118,7 +118,7 @@ Unlike other formulas, actions are never cached or automatically recalculated. T
 
     Updating sync table rows from an action is only supported in :superhuman-docs: Docs. In :superhuman-go: Go the synced records live in the knowledge layer and can only be updated by reindexing.
 
-It's common for a Pack to have a [sync table][sync_table] that brings in records from an external API, and an action that allows the user to update those records. The changes made by the action will be reflected in the table the next time it syncs, but you can update the row immediately by selecting the correct return value for your formula.
+It's common for a connector to have a [sync table][sync_table] that brings in records from an external API, and an action that allows the user to update those records. The changes made by the action will be reflected in the table the next time it syncs, but you can update the row immediately by selecting the correct return value for your formula.
 
 If an action formula returns a [schema][schemas] with an identity matching an existing sync table, the platform will look up the corresponding row in the table and update it with the returned object. Use the helper function `sdk.withIdentity()` to add the identity information to the schema.
 

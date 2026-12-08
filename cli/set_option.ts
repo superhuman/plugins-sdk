@@ -26,7 +26,7 @@ function validateOption(option: string, value: string): PackOptions {
   if (!validOptions.includes(option)) {
     return printAndExit(
       `Error: Unsupported option "${option}". Valid options: ${validOptions.join(', ')}\n` +
-        `  packs setOption pack.ts gitTag true`,
+        `  shp setOption index.ts gitTag true`,
     );
   }
   const key = option as PackOptionKey;

@@ -9,7 +9,7 @@ note: |-
 
 # Authentication examples
 
-Adding authentication to your Pack allows you to pass credentials with your API requests. Simply specify the type of authentication to use and the platform will collect the credentials from the user, store them, and apply them to Fetcher requests. Per-user authentication is the most common, where each user connects to their own account, while system-wide authentication is used in cases where the Pack maker's keys are used for all users.
+Adding authentication to your connector allows you to pass credentials with your API requests. Simply specify the type of authentication to use and the platform will collect the credentials from the user, store them, and apply them to Fetcher requests. Per-user authentication is the most common, where each user connects to their own account, while system-wide authentication is used in cases where the developer's keys are used for all users.
 
 The platform supports a fixed set of authentication types which cover the most common patterns that APIs use. In addition you can define your own form of custom token authentication to support more complex scenarios. It's not possible to write completely custom authentication code however, as the platform alone has access to the user's credentials.
 
@@ -268,7 +268,7 @@ export const connector = sdk.newConnector();
 connector.setUserAuthentication({
   type: sdk.AuthenticationType.CodaApiHeaderBearerToken,
 
-  // Creates the token automatically when the Pack is installed.
+  // Creates the token automatically when the connector is installed.
   shouldAutoAuthSetup: true,
 });
 

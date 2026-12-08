@@ -5,7 +5,7 @@ description: Create a Superhuman connector with the Plugins SDK, including netwo
 
 # Create a Superhuman connector
 
-Connectors supply formulas, actions, and sync tables to Superhuman Docs, and tools and indexed data to Superhuman Go. The SDK uses the `plugins` CLI and a `pack.ts` entry point.
+Connectors supply formulas, actions, and sync tables to Superhuman Docs, and tools and indexed data to Superhuman Go. The SDK uses the `shp` CLI and an `index.ts` entry point.
 
 For an agent built with `sdk.newAgent()`, read [create-agent](../create-agent/SKILL.md).
 
@@ -13,7 +13,7 @@ Use the Node version supported by the installed SDK. Check `node --version` and 
 
 1. In the user's target directory, initialize npm and install `@superhuman/plugins-sdk`.
 2. From the plugin's directory, run `node -p "typeof require('@superhuman/plugins-sdk').newConnector"` to check the installed SDK. A `function` result selects the current SDK path; `undefined` selects the older-SDK fallback.
-3. Run `npx plugins init --help` and use the scaffold command supported by that version. On the older-SDK fallback, run `npx packs` in place of `npx plugins` here and in every later command; those SDKs have no `plugins` CLI, and npm would fetch an unrelated package by that name. Preserve an existing project instead of overwriting it.
+3. Check for `node_modules/.bin/shp`. If it exists, use `npx shp` for every CLI command. If it is missing, the installed SDK is older: use `npx packs` in its place, and never run `npx shp`, because npm would fetch an unrelated package by that name. Then run the chosen CLI with `init --help` and use the scaffold command supported by that version. Preserve an existing project instead of overwriting it.
 4. If `newConnector` is available, use `sdk.newConnector()` and export the definition as `connector`. Otherwise, use `sdk.newPack()`, export it as `pack`, and use `pack` for the builder calls.
 
 ```ts

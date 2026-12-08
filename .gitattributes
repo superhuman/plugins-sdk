@@ -1,4 +1,3 @@
-dist/** linguist-generated
 docs/reference/sdk/** linguist-generated
 docs/reference/cli/** linguist-generated
 docs/agents/examples/*/** linguist-generated

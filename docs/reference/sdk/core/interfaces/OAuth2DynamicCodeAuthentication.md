@@ -237,7 +237,7 @@ than `scope`.
 
 > `optional` **scopes**: `string`[]
 
-Scopes that are required to use this pack.
+Scopes that are required to use this plugin.
 
 Each API defines its own list of scopes, or none at all. You should consult
 the documentation for the API you are connecting to.

@@ -56,7 +56,7 @@ export async function resolveAgentContext({
     throw err;
   }
   if (!resolvedVersion) {
-    return printAndExit('Error: this pack has no uploaded versions yet.\n  packs upload <manifestFile>');
+    return printAndExit('Error: this pack has no uploaded versions yet.\n  shp upload <manifestFile>');
   }
   return {packId, resolvedVersion, apiToken: token};
 }
@@ -216,13 +216,13 @@ export function installedAgentLookupError(
   if (kind === 'chat') {
     return (
       'Error: agent chat needs an installed agent instance.\n' +
-      '  packs agent install pack.ts\n' +
+      '  shp agent install index.ts\n' +
       '  Or pass --agentInstanceId.'
     );
   }
   return (
     'Error: agent logs need a tenant and an agent instance.\n' +
-    '  packs agent install pack.ts\n' +
+    '  shp agent install index.ts\n' +
     '  Or pass --tenant and --instance.'
   );
 }

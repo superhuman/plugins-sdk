@@ -652,7 +652,7 @@ No longer used, now that agents are connectors.
 
 > **setSystemAuthentication**(`systemAuthentication`): `this`
 
-Sets this connector to use authentication provided by you as the maker of this connector.
+Sets this connector to use authentication provided by you as the developer of this connector.
 
 You will need to register credentials to use with this connector. When users use the
 connector, their requests will be authenticated with those system credentials, they need

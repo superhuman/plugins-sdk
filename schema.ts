@@ -284,7 +284,7 @@ interface BaseSchema {
   /**
    * A explanation of this object schema property shown to the user in the UI.
    *
-   * If your pack has an object schema with many properties, it may be useful to
+   * If your plugin has an object schema with many properties, it may be useful to
    * explain the purpose or contents of any property that is not self-evident.
    */
   description?: string;
@@ -940,10 +940,10 @@ export interface ObjectSchemaProperty {
   fixedId?: string;
 
   /**
-   * For internal use only, Pack makers cannot set this. It is auto-populated at build time
+   * For internal use only, developers cannot set this. It is auto-populated at build time
    * and if somehow there were a value here it would be overwritten.
    * Superhuman Docs table schemas use a normalized version of a property key, so this field is used
-   * internally to track what the Pack maker used as the property key, verbatim.
+   * internally to track what the developer used as the property key, verbatim.
    * E.g., if a sync table schema had `properties: { 'foo-bar': {type: sdk.ValueType.String} }`,
    * then the resulting column name would be "FooBar", but 'foo-bar' will be persisted as
    * the `originalKey`.
@@ -1733,7 +1733,7 @@ export interface DelegatedPermission {
 }
 
 /**
- * A reference to an item elsewhere in the Pack, typically another row in the same sync
+ * A reference to an item elsewhere in the plugin, typically another row in the same sync
  * table but also potentially a row in another sync table.
  *
  * This is specifically used only outside the context of an object schema, particularly
@@ -1797,7 +1797,7 @@ export interface ObjectSchema<K extends string, L extends string> extends Object
   identity?: Identity;
 
   /**
-   * Pack makers should never need to interact with this, it's just present for Superhuman Docs' internal plumbing.
+   * Developers should never need to interact with this, it's just present for Superhuman Docs' internal plumbing.
    */
   __packId?: number;
 }
@@ -2559,7 +2559,7 @@ export function withIdentity(schema: GenericObjectSchema, identityName: string):
 /**
  * If someone tries to put a js function into a getSchema result in a dynamic schema, it's not going to work.
  * This method is to detect this proactively and give a clear, user-visible error message. Otherwise the error
- * they'd get would be an internal error, and the pack maker tools logs would just mention that structured clone
+ * they'd get would be an internal error, and the Pack maker tools logs would just mention that structured clone
  * failed to copy a function.
  */
 export function throwOnDynamicSchemaWithJsOptionsFunction(dynamicSchema: any, parentKey?: string) {

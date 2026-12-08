@@ -54,7 +54,7 @@ This will show whether the sync is complete and how many records were found.
     - The schema is missing the metadata required for indexing. See the [Schema changes guide][indexing_schemas] for more information on how to add that metadata.
     - There is a lag between when the sync is complete and when the data becomes available to Go. It can take a few minutes, so wait a bit and refresh the page later.
 
-Making changes to your Pack or connection settings doesn't immediately trigger the indexing process. Instead, we recommend deleting and recreating the connection whenever you want to see the effects of a change.
+Making changes to your connector or connection settings doesn't immediately trigger the indexing process. Instead, we recommend deleting and recreating the connection whenever you want to see the effects of a change.
 
 
 [sync_tables]: ../index.md

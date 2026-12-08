@@ -9,11 +9,11 @@ description: Display structured information as rich cards.
 
     Cards are only supported in :superhuman-docs: Docs.
 
-Pack formulas can return structured data as [objects][data_types_objects], allowing a single call to return a variety of related information. By default these objects are presented as "mentions", shown as chips in the document that you can hover over to get the full set of information.
+Connector formulas can return structured data as [objects][data_types_objects], allowing a single call to return a variety of related information. By default these objects are presented as "mentions", shown as chips in the document that you can hover over to get the full set of information.
 
 {{screenshot("images/cards_demo_mention.png", "Schema shown as a mention", shadow=False)}}
 
-Cards are an alternative, more visual display format for objects that allow the user to easily consume key information. Additionally URLs pasted into a document can be automatically shown as cards, providing an easy way for users to discover and use your Pack.
+Cards are an alternative, more visual display format for objects that allow the user to easily consume key information. Additionally URLs pasted into a document can be automatically shown as cards, providing an easy way for users to discover and use your connector.
 
 {{screenshot("images/cards_demo_card.png", "Schema shown as a card", shadow=False)}}
 
@@ -24,13 +24,13 @@ Cards are an alternative, more visual display format for objects that allow the 
 
 Cards are shown as distinct type of building block, but any formula returning a compatible object can be displayed as a card. It will also be shown as an option for [matching links](#display).
 
-=== "Pack side panel"
-    {{screenshot("images/cards_use_side_panel.png", "Cards shown in the Pack side panel")}}
+=== "connector side panel"
+    {{screenshot("images/cards_use_side_panel.png", "Cards shown in the connector side panel")}}
 === "Object menu"
     {{screenshot("images/cards_use_display_as.png", "Changing a mention to show as a card in the display as menu")}}
 === "Link menu"
     {{screenshot("images/cards_link_installed.png", "Changing a mention to show as a card in the display as menu")}}
-=== "Link menu (Pack not installed)"
+=== "Link menu (connector not installed)"
     {{screenshot("images/cards_link_prompt.png", "Changing a mention to show as a card in the display as menu")}}
 
 
@@ -173,18 +173,18 @@ const ProductSchema = sdk.makeObjectSchema({
 
 ## Display a link as a card {: #display}
 
-One of the most common uses for cards is to display information about an item from an external application, usually identified by a URL. For example, the Slack Pack's contains a `Message` card takes in a message URL and displays the text, author, etc.
+One of the most common uses for cards is to display information about an item from an external application, usually identified by a URL. For example, the Slack connector's contains a `Message` card takes in a message URL and displays the text, author, etc.
 
-To make it easier to discover these cards, when a user pastes a link into a doc Superhuman Docs will show a list of compatible Packs. Clicking one of these will install the Pack and display the link as a card.
+To make it easier to discover these cards, when a user pastes a link into a doc Superhuman Docs will show a list of compatible connectors. Clicking one of these will install the connector and display the link as a card.
 
 {{screenshot("images/cards_link_prompt.png", "Dialog showing cards that can be used to display a link")}}
 
 !!! info "Built-in card option"
-    The link "Display as" menu may include an option for "Card", which displays a fix set of metadata for public URLs. This is distinct from Pack cards, which are shown as additional options below that.
+    The link "Display as" menu may include an option for "Card", which displays a fix set of metadata for public URLs. This is distinct from connector cards, which are shown as additional options below that.
 
-Superhuman Docs will automatically display a link as a card if it matches a Pack already installed in the doc, or for certain Superhuman-authored Packs.
+Superhuman Docs will automatically display a link as a card if it matches a connector already installed in the doc, or for certain Superhuman-authored connectors.
 
-To enable this feature for your Pack, add a [column format][column_format] pointing to a formula that accepts a URL and returns a card. Then add [`matchers`][column_format_matchers] (regular expressions) to the column format that determine which URLs the prompt should appear on.
+To enable this feature for your connector, add a [column format][column_format] pointing to a formula that accepts a URL and returns a card. Then add [`matchers`][column_format_matchers] (regular expressions) to the column format that determine which URLs the prompt should appear on.
 
 
 ```ts

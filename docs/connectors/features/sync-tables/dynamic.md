@@ -22,7 +22,7 @@ Using a dynamic sync table in a doc is similar to using a regular sync table, bu
 
 === ":superhuman-docs: Docs"
 
-    Start by navigating to {{ custom.pack_panel_clicks }} and clicking on the table in the side panel. This will expand a section below the table that displays the specific datasets that the user has access to. Then drag one of these datasets onto the page.
+    Start by opening the [connector's side panel][navigation_connector_panel]{ data-preview } and clicking on the table. This will expand a section below the table that displays the specific datasets that the user has access to. Then drag one of these datasets onto the page.
 
     <video style="width:auto" loop muted autoplay alt="Recording of adding a dynamic sync table." class="screenshot"><source src="site:images/dynamic_sync_table_usage.mp4" type="video/mp4"></source></video>
 
@@ -95,14 +95,14 @@ connector.addDynamicSyncTable({
 });
 ```
 
-You can choose any URL to represent the dataset, and is not directly exposed to the user. Most Packs choose an API endpoint URL for ease of development, but you could also select a more user-friendly URL. The URL shown to users is generated using the [`getDisplayUrl`](#display-url) method.
+You can choose any URL to represent the dataset, and is not directly exposed to the user. Most connectors choose an API endpoint URL for ease of development, but you could also select a more user-friendly URL. The URL shown to users is generated using the [`getDisplayUrl`](#display-url) method.
 
 The selected URL is made available to all further methods via [`context.sync.dynamicUrl`][dynamicUrl].
 
 
 ### Generate the table name
 
-The [`getName`][getName] function is responsible for generating the user-visible name of the sync table based on the dataset selected. The resulting value is used as the title shown above the sync table after it is added to the document.  This differs from the `name` field of the dynamic sync table definition, which is shown in the Pack side panel to identify the type of table.
+The [`getName`][getName] function is responsible for generating the user-visible name of the sync table based on the dataset selected. The resulting value is used as the title shown above the sync table after it is added to the document.  This differs from the `name` field of the dynamic sync table definition, which is shown in the connector side panel to identify the type of table.
 
 ```ts
 connector.addDynamicSyncTable({
@@ -263,7 +263,7 @@ For example, if you define a property with the name `GitHub (Beta)`, it will be 
 
 ## Property schemas
 
-Similar to property names, you must also determine the schema for each property. In many cases this involves a large `switch` statement that translates from the type descriptors in the dataset to the equivalent schemas in the Packs SDK. If a given field type doesn't have an equivalent schema it usually makes sense to fallback to a string.
+Similar to property names, you must also determine the schema for each property. In many cases this involves a large `switch` statement that translates from the type descriptors in the dataset to the equivalent schemas in the Plugins SDK. If a given field type doesn't have an equivalent schema it usually makes sense to fallback to a string.
 
 ```ts
 function getPropertySchema(
@@ -466,7 +466,7 @@ connector.addSyncTable({
 
 Dynamic sync tables include a lot of individual functions, but they are run at different times and with different frequencies. Below is an outline of the typical lifecycle of a dynamic sync table.
 
-1.  **The table is expanded in the Pack's side panel**[^1]
+1.  **The table is expanded in the connector's side panel**[^1]
     - The `listDynamicUrls` function is called to populate the list of data sources.
 1.  **The table is added to the page**
     - The `getDisplayUrl` function is called to calculate the display URL for the table.
@@ -495,3 +495,4 @@ Dynamic sync tables include a lot of individual functions, but they are run at d
 [sync_tables_identity]: index.md#identity
 [autocomplete_parameter]: ../../features/parameters/autocomplete.md#parameters
 [sync_tables_reference]: index.md#references
+[navigation_connector_panel]: ../../../support/navigation.md#connector-panel

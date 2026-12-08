@@ -47,13 +47,13 @@ Prefer active, present-tense sentences and concrete verbs. Write in a natural, a
 
 !!! success "Yes"
 
-    When you upload the Pack, Superhuman hosts the agent and runs it for you.
+    When you upload the plugin, Superhuman hosts the agent and runs it for you.
 
     Go shows a citation that users can open in their browser.
 
 !!! failure "No"
 
-    Upon upload of the Pack, hosting and execution of the agent are handled by Superhuman.
+    Upon upload of the plugin, hosting and execution of the agent are handled by Superhuman.
 
     A citation is displayed, and opening of it in a browser is possible.
 
@@ -64,7 +64,7 @@ Give each paragraph one main idea. Use lists for choices or parallel guidance, a
 
 !!! success "Yes"
 
-    You can build a Pack in the browser or on your local machine.
+    You can build a plugin in the browser or on your local machine.
 
     - In the browser, use Pack Studio without installing tools.
     - On your local machine, use your preferred editor and version control.
@@ -356,7 +356,7 @@ Even if a schema is only used in one formula, declare it separately.
     });
     ```
 
-A formula definition can already be quite long, and adding a schema can make it even harder to parse. Additionally, schemas are often reused in a pack (a formula and a sync table, for instance) so it is a best practice to separate them earlier.
+A formula definition can already be quite long, and adding a schema can make it even harder to parse. Additionally, schemas are often reused in a plugin (a formula and a sync table, for instance) so it is a best practice to separate them earlier.
 
 
 ### Use UpperCamelCase for schema variables
@@ -536,13 +536,13 @@ Do not insert line breaks to wrap Markdown text. The renderer wraps it to fit th
 !!! success "Yes"
 
     ```md
-    Pack Studio lets you build a Pack in your browser without installing tools.
+    Pack Studio lets you build a plugin in your browser without installing tools.
     ```
 
 !!! failure "No"
 
     ```md
-    Pack Studio lets you build a Pack in your browser
+    Pack Studio lets you build a plugin in your browser
     without installing tools.
     ```
 
@@ -567,7 +567,7 @@ Use two blank lines before a heading. Leave one blank line between paragraphs an
 
     ## Configure authentication
 
-    Add the account settings your Pack needs.
+    Add the account settings your plugin needs.
     ````
 
 !!! failure "No"
@@ -579,7 +579,7 @@ Use two blank lines before a heading. Leave one blank line between paragraphs an
     npm install --save @superhuman/plugins-sdk
     ```
     ## Configure authentication
-    Add the account settings your Pack needs.
+    Add the account settings your plugin needs.
     ````
 
 
@@ -631,6 +631,26 @@ The exception is a link to another section of the same page. Use an inline link 
 
     [images]: #images
     ```
+
+
+## Terminology
+
+### When to use plugin vs agent/connector
+
+Use "plugin" for the unit a developer builds and uploads, or when discussing topics that are common to all plugins. Prefer agent or connector when in the corresponding sections of the documentation, or when discussing the item the user installs and uses.
+
+!!! info "Allowed uses of \"Pack\""
+
+    Keep "Pack" only in the places below, where the product, the code, or the history still uses it. Everywhere else, use the current term.
+
+    - **Product UI labels** - Keep the label exactly as the product shows it, such as Pack Studio, Pack maker tools, Create Pack, Untitled Pack, the **Packs** menu, and the **Pack admin** permission.
+    - **Code identifiers** - Keep names the SDK and API expose, such as `PackDefinition`, `PackDefinitionBuilder`, `newPack()`, `ToolType.Pack`, `PackVersionDefinition`, etc.
+    - **Files** - The settings file stays `.coda-pack.json`.
+    - **Package name** - Keep the previous package name `@codahq/packs-sdk` when you describe what to migrate from.
+    - **Links and URLs** - Keep URL paths, such as `/packsAuth/oauth2/` and `/apis/v1/packs/`, as well as `pack.new` and link text that quotes a page title.
+    - **Published names** - Keep the titles of videos, webinars, and blog posts, and the "Making Packs" community category.
+    - **Legacy term** - Keep "Pack" in quotation marks when you explain that it is the former name, as in "Many of them use the legacy term "Pack"."
+    - **History** - Keep the wording in blog posts, the changelog, and migration guides for earlier SDK versions. These describe what the reader had before.
 
 
 [google_style]: https://developers.google.com/style

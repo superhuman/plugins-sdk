@@ -5,7 +5,7 @@ description: Configure authentication for an Amazon Web Services (AWS) API.
 
 # Authenticate using Amazon Web Services
 
-APIs that are part of Amazon Web Services (AWS) use a proprietary authentication scheme known as [AWS Signature Version 4][awsdocs_sv4]. The platform provides built-in support for this type of authentication, and to set it up you only need to write a few lines of simple code. You must specify which AWS service you are connecting to, and each Pack can only connect to a single service.
+APIs that are part of Amazon Web Services (AWS) use a proprietary authentication scheme known as [AWS Signature Version 4][awsdocs_sv4]. The platform provides built-in support for this type of authentication, and to set it up you only need to write a few lines of simple code. You must specify which AWS service you are connecting to, and each connector can only connect to a single service.
 
 The SDK supports two different ways of authenticating with an AWS service: access keys and by assuming a role.
 
@@ -32,7 +32,7 @@ You can learn more about how to generate access keys in the [AWS documentation][
 
 ## Assume role
 
-A more secure way to authenticate is by using the [`AssumeRole` feature][awsdocs_assumerole] of the Security Token Service (STS). Trust is first established between the AWS user running Packs code and a role you created in your AWS account. When the Pack is run, temporary credentials are generated and used to sign outgoing requests.
+A more secure way to authenticate is by using the [`AssumeRole` feature][awsdocs_assumerole] of the Security Token Service (STS). Trust is first established between the platform's AWS user and a role you created in your AWS account. When the connector is run, temporary credentials are generated and used to sign outgoing requests.
 
 To use this form of authentication, simply set the authentication type to [`AWSAssumeRole`][sdk_awsassumerole] and specify the AWS service you are connecting to.
 
@@ -52,7 +52,7 @@ You can learn more about how to create roles in the [AWS documentation][awsdocs_
 
 ### Trust policy
 
-In addition to supplying the role and external ID, the user authenticating the Pack must also create a trust relationship between the platform's AWS account and their role. This is done by setting a trust policy on the role, associating the role with the account and an external ID.
+In addition to supplying the role and external ID, the user authenticating the connector must also create a trust relationship between the platform's AWS account and their role. This is done by setting a trust policy on the role, associating the role with the account and an external ID.
 
 ```json
 {
@@ -69,7 +69,7 @@ In addition to supplying the role and external ID, the user authenticating the P
       "Action": "sts:AssumeRole",
       "Condition": {
         "StringEquals": {
-          "sts:ExternalId": "<PACK_ID>:<EXTERNAL_ID>"
+          "sts:ExternalId": "<PLUGIN_ID>:<EXTERNAL_ID>"
         }
       }
     }
@@ -77,14 +77,14 @@ In addition to supplying the role and external ID, the user authenticating the P
 }
 ```
 
-The platform's AWS account has the ID `arn:aws:iam::029208794193:root`, and this is same for all Packs.
+The platform's AWS account has the ID `arn:aws:iam::029208794193:root`, and this is same for all connectors.
 
-The external ID condition is used as a security measure, to ensure that other Packs can't also use the role. When signing a request, the platform will prepend the Pack ID to the user-supplied external ID value, with the format `<PACK_ID>:<EXTERNAL_ID>`. While AWS doesn't strictly require an external ID to use the `AssumeRole` flow, it is recommended for cross-account access scenarios like this and the platform enforces it as a best practice.
+The external ID condition is used as a security measure, to ensure that other connectors can't also use the role. When signing a request, the platform will prepend the plugin ID to the user-supplied external ID value, with the format `<PLUGIN_ID>:<EXTERNAL_ID>`. While AWS doesn't strictly require an external ID to use the `AssumeRole` flow, it is recommended for cross-account access scenarios like this and the platform enforces it as a best practice.
 
 
 ### Run locally
 
-If you are developing your Pack locally using the CLI, when you run your Pack using `packs execute` it won't be running under the platform's AWS account. Instead you'll need to create your own AWS user and setup your local environment to use it.
+If you are developing your connector locally using the CLI, when you run your connector using `shp execute` it won't be running under the platform's AWS account. Instead you'll need to create your own AWS user and setup your local environment to use it.
 
 First update your policy to include the ID of the user you created.
 
@@ -111,7 +111,7 @@ Then generate an access key and secret for the user, and pass these using the en
 
 ```sh
 AWS_ACCESS_KEY_ID="<ACCESS_KEY>" AWS_SECRET_ACCESS_KEY="<SECRET>" \
-npx packs execute pack.ts <FormulaName>
+npx shp execute index.ts <FormulaName>
 ```
 
 You can alternatively use the AWS CLI to manage these credentials for you.

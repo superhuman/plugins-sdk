@@ -1,7 +1,7 @@
 import * as sdk from "@superhuman/plugins-sdk";
 export const connector = sdk.newConnector();
 
-// Adds a column format to the Pack, which will display the contents of the
+// Adds a column format to the connector, which will display the contents of the
 // column as a progress bar.
 connector.addColumnFormat({
   name: "Progress Bar",
@@ -9,9 +9,9 @@ connector.addColumnFormat({
   formulaName: "ProgressBar",
 });
 
-// Adds a formula to this Pack to draw a number as a progress bar. It is used by
-// the column format above, but can also be used on its own anywhere in the
-// doc.
+// Adds a formula to this connector to draw a number as a progress bar. It is
+// used by the column format above, but can also be used on its own anywhere in
+// the doc.
 connector.addFormula({
   name: "ProgressBar",
   description: "Draws a progress bar.",

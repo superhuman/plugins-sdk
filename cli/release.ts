@@ -68,7 +68,7 @@ export async function handleRelease({
         prompt:
           `Warning: You are releasing from branch '${gitState.currentBranch}', not 'main'.\n` +
           `Continue anyway? (y/N) `,
-        example: `packs release ${manifestFile} --notes "<notes>" --yes`,
+        example: `shp release ${manifestFile} --notes "<notes>" --yes`,
       });
     }
   }
@@ -98,8 +98,8 @@ export async function handleRelease({
     if (!useLatest) {
       return missingFlagError(
         'No pack version specified.',
-        `packs release ${manifestFile} ${latestPackVersion} --notes "<notes>"`,
-        `Release the latest uploaded version: packs release ${manifestFile} --use-latest --notes "<notes>"`,
+        `shp release ${manifestFile} ${latestPackVersion} --notes "<notes>"`,
+        `Release the latest uploaded version: shp release ${manifestFile} --use-latest --notes "<notes>"`,
       );
     }
     packVersion = latestPackVersion;

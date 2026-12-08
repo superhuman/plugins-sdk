@@ -1,20 +1,20 @@
 ---
 nav: Overview
-description: Configure your Pack to request credentials from the user and pass them along with your fetcher requests.
+description: Configure your connector to request credentials from the user and pass them along with your fetcher requests.
 ---
 
 # Authenticate with other services
 
-One of the key use cases for Packs is integrating Superhuman with other apps and services, which often involves some form of authentication. When building a Pack you specify the type of authentication required by the API and the platform handles the credentials exchange, token storage, and account management.
+One of the key use cases for connectors is integrating Superhuman with other apps and services, which often involves some form of authentication. When building a connector you specify the type of authentication required by the API and the platform handles the credentials exchange, token storage, and account management.
 
 [View example code][samples]{ .md-button }
 
 
 ## Authentication in use
 
-Packs that use system-wide authentication (all users use the Pack makers's credentials) don't require any additional setup by the user, and can be used just like Packs without any authentication.
+Connectors that use system-wide authentication (all users use the developer's credentials) don't require any additional setup by the user, and can be used just like connectors without any authentication.
 
-Packs that support per-user authentication require some additional setup. Users must sign in to their accounts and connect them to Superhuman Docs, as well as choose which account to authenticate with when using the building blocks from that Pack.
+Connectors that support per-user authentication require some additional setup. Users must sign in to their accounts and connect them to Superhuman Docs, as well as choose which account to authenticate with when using the building blocks from that connector.
 
 
 ### Connect an account
@@ -29,9 +29,9 @@ Before a connector can use per-user authentication the user must sign in to conn
 
     The first time a user adds a building block that requires authentication they will be shown a **Connect an account** button. Upon clicking it the user will be launched into the sign-in flow.
 
-    <video style="width:auto" loop muted autoplay alt="Recording of authenticating with a Pack." class="screenshot"><source src="site:images/auth_sign_in.mp4" type="video/mp4"></source></video>
+    <video style="width:auto" loop muted autoplay alt="Recording of authenticating with a connector." class="screenshot"><source src="site:images/auth_sign_in.mp4" type="video/mp4"></source></video>
 
-    You can sign in to additional accounts from the **Settings** tab of the Pack's side panel.
+    You can sign in to additional accounts from the **Settings** tab of the connector's side panel.
 
 The sign in flow varies depending on the type of authentication used and the service being connected to. Connected accounts are shared across :superhuman-go: Go and :superhuman-docs: Docs, so an account you connect in one is available to choose in the other. You manage all of your connected accounts, including those used by Go connectors, from the [Account settings][account_settings] page of :superhuman-docs: Docs.
 
@@ -58,13 +58,13 @@ When a building block uses authentication, you choose which connected account it
         {{screenshot("images/auth_sync_table.png", "Account selection in the sync table settings")}}
 
 
-## Add authentication to your Pack
+## Add authentication to your connector
 
 There are two supported forms of authentication: per-user and system-wide.
 
 ### Per-user authentication {: #user}
 
-User authentication requires that users of the Pack provide their own credentials. This is the most common form of authentication, as it allows the Pack to access the private data of each user. To add per-user authentication use the `setUserAuthentication()` method:
+User authentication requires that users of the connector provide their own credentials. This is the most common form of authentication, as it allows the connector to access the private data of each user. To add per-user authentication use the `setUserAuthentication()` method:
 
 ```ts
 connector.setUserAuthentication({
@@ -78,7 +78,7 @@ The types of authentication supported, as well as the additional settings, are d
 
 ### System-wide authentication {: #system}
 
-System authentication requires the Pack maker to provide a single set of credentials that all users will share. This form of authentication is often used for APIs that require an API key or token, but don't provide access to private data. To add system-wide authentication use the `setSystemAuthentication()` method:
+System authentication requires you to provide a single set of credentials that all users will share. This form of authentication is often used for APIs that require an API key or token, but don't provide access to private data. To add system-wide authentication use the `setSystemAuthentication()` method:
 
 ```ts
 connector.setSystemAuthentication({
@@ -88,7 +88,7 @@ connector.setSystemAuthentication({
 });
 ```
 
-After adding the code, build a new version of your Pack and then navigate to the **Settings** tab. There you'll see an **Add system authentication** button you can use to set the credentials.
+After adding the code, build a new version of your connector and then navigate to the **Settings** tab. There you'll see an **Add system authentication** button you can use to set the credentials.
 
 {{screenshot("images/auth_system.png", "Entering system credentials")}}
 
@@ -97,7 +97,7 @@ The types of authentication supported, as well as the additional settings, are d
 
 ## Authentication types
 
-The platform supports a fixed set of authentication types which cover the most common patterns that APIs use. In addition you can define your own form of [custom token authentication](#custom-tokens) to support more complex scenarios. It's not possible to write completely custom authentication code however, as Packs don't have direct access to the user's credentials. If your API's authentication needs can't be met by any of these types please [contact support][support].
+The platform supports a fixed set of authentication types which cover the most common patterns that APIs use. In addition you can define your own form of [custom token authentication](#custom-tokens) to support more complex scenarios. It's not possible to write completely custom authentication code however, as connectors don't have direct access to the user's credentials. If your API's authentication needs can't be met by any of these types please [contact support][support].
 
 The sections below will cover some of the most common types of authentication, and you can see the full set in the [`AuthenticationType`][AuthenticationType] enum.
 
@@ -236,7 +236,7 @@ When using per-user authentication, the user will be prompted to enter their tok
 Some APIs require a combination of tokens to be used, or for them to be passed in the request body or URL. In these cases you can use the [`Custom`][Custom] authentication type.
 
 !!! warning "Approval required"
-    In order to use `Custom` authentication your Pack must get approval. [Contact support][support_network_domain] to request approval.
+    In order to use `Custom` authentication your connector must get approval. [Contact support][support_network_domain] to request approval.
 
 Consider this example, where a key is passed in the URL and an additional token is passed in the request body:
 
@@ -268,7 +268,7 @@ Each token defined within the `params` array will result in an additional prompt
 {{screenshot("images/auth_custom.png", "Entering tokens for custom authentication")}}
 
 {% raw %}
-Unlike with other authentication types where the values are added to your fetch requests automatically, with `Custom` authentication you must manually add these tokens to your request. Wherever you need to inject one of these tokens enter a placeholder value instead, and before your request is sent the platform will replace it with the value of the corresponding token. The placeholder format is `{{<paramName>-<invocationToken>}}`, where `<paramName>` is the name of the token you defined and `<invocationToken>` is the unique ID generated for that execution of your Pack.
+Unlike with other authentication types where the values are added to your fetch requests automatically, with `Custom` authentication you must manually add these tokens to your request. Wherever you need to inject one of these tokens enter a placeholder value instead, and before your request is sent the platform will replace it with the value of the corresponding token. The placeholder format is `{{<paramName>-<invocationToken>}}`, where `<paramName>` is the name of the token you defined and `<invocationToken>` is the unique ID generated for that execution of your connector.
 {% endraw %}
 
 {% raw %}
@@ -311,7 +311,7 @@ Host: api.example.com
 Authorization: Basic <base64 encoded username & password>
 ```
 
-You can support this by using [`WebBasic`][WebBasic] authentication in your Pack:
+You can support this by using [`WebBasic`][WebBasic] authentication in your connector:
 
 ```ts
 connector.setUserAuthentication({
@@ -338,12 +338,12 @@ connector.setUserAuthentication({
 
 ### Token exchange
 
-Some APIs use short-lived tokens which must be obtained through an credential exchange or approval process. The industry-wide standard for this is OAuth 2.0, which is supported in the Pack SDK. You can read more about it in the [OAuth guide][oauth_guide]. Other forms of token exchange are not currently supported.
+Some APIs use short-lived tokens which must be obtained through an credential exchange or approval process. The industry-wide standard for this is OAuth 2.0, which is supported in the Plugins SDK. You can read more about it in the [OAuth guide][oauth_guide]. Other forms of token exchange are not currently supported.
 
 
 ### Superhuman Docs API token
 
-Packs that connect to the Superhuman Docs API should use [`CodaApiHeaderBearerToken`][CodaApiHeaderBearerToken] authentication, which works much like `HeaderBearerToken` but is optimized for the Superhuman Docs API. It allows the user to easily create new Superhuman Docs API tokens directly from the sign-in flow, passing them in the `Authorization` header of outgoing requests. For example:
+Connectors that connect to the Superhuman Docs API should use [`CodaApiHeaderBearerToken`][CodaApiHeaderBearerToken] authentication, which works much like `HeaderBearerToken` but is optimized for the Superhuman Docs API. It allows the user to easily create new Superhuman Docs API tokens directly from the sign-in flow, passing them in the `Authorization` header of outgoing requests. For example:
 
 ```
 GET /apis/v1/whoami
@@ -371,7 +371,7 @@ Amazon Web Services (AWS) use a proprietary authentication scheme, and the platf
 
 ## Set connection requirements
 
-If a Pack includes any form of user authentication then by default all of the building blocks within that Pack are assumed to require a connected account. You can set the `connectionRequirement` property on individual formulas or sync tables to make an account optional or not used.
+If a connector includes any form of user authentication then by default all of the building blocks within that connector are assumed to require a connected account. You can set the `connectionRequirement` property on individual formulas or sync tables to make an account optional or not used.
 
 ```ts
 connector.setUserAuthentication({
@@ -439,7 +439,7 @@ This function is run after the user has entered their credentials, and the crede
 
 ## Account-specific endpoints {: #endpoints}
 
-Some services host a unique domain or subdomain for each account, and require that API requests be sent there. For example, a user may access the service at `vandelay.example.com` and the API requests should be sent to `vandelay.example.com/api`. This is supported in Packs using account-specific endpoints.
+Some services host a unique domain or subdomain for each account, and require that API requests be sent there. For example, a user may access the service at `vandelay.example.com` and the API requests should be sent to `vandelay.example.com/api`. This is supported in connectors using account-specific endpoints.
 
 The endpoint URL is determined using one of the methods in the sections below. Once set it's available in your formulas and functions via `context.endpoint`.
 
@@ -488,7 +488,7 @@ When the user connects to their account they will now also be asked to provide t
 [View example code][sample_manual_endpoint]{ .md-button }
 
 !!! warning "Not compatible with OAuth2"
-    Packs that use OAuth2 authentication don't support a manual prompt for the endpoint URL. They should instead use one of the alternate options listed below.
+    Connectors that use OAuth2 authentication don't support a manual prompt for the endpoint URL. They should instead use one of the alternate options listed below.
 
 
 ### Token exchange
@@ -555,9 +555,9 @@ The step's `getOptions` works like [dynamic autocomplete][autocomplete_dynamic],
 
 ### Network domains
 
-Typically a Pack can only make HTTP requests to the [network domains][network_domains] it declares. If the selected endpoint URL is outside of the Pack's declared domains then requests to it will fail. The `endpointDomain` field in the authentication settings can be used to validate manually entered endpoints provided by users, helping to prevent mistakes.
+Typically a connector can only make HTTP requests to the [network domains][network_domains] it declares. If the selected endpoint URL is outside of the connector's declared domains then requests to it will fail. The `endpointDomain` field in the authentication settings can be used to validate manually entered endpoints provided by users, helping to prevent mistakes.
 
-There are services however where each account is associated with a distinct domain, instead of a sub-domain of a common root domain. This makes it impossible to declare them ahead of time as network domains. In these cases you can omit network domain declaration from your Pack, which will allow it to make requests to the account's endpoint URL (and only that URL) regardless of domain.
+There are services however where each account is associated with a distinct domain, instead of a sub-domain of a common root domain. This makes it impossible to declare them ahead of time as network domains. In these cases you can omit network domain declaration from your connector, which will allow it to make requests to the account's endpoint URL (and only that URL) regardless of domain.
 
 
 [samples]: ../../../connectors/examples/feature/authentication.md

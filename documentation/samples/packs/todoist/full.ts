@@ -23,7 +23,7 @@ const TaskUrlPatterns: RegExp[] = [
 
 // #endregion
 
-// #region Pack setup
+// #region connector setup
 
 export const connector = sdk.newConnector();
 

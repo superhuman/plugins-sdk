@@ -10,7 +10,7 @@ search:
 
 # Interface: MailEventTriggerDefinition
 
-A mail event trigger included with a pack's agent. The user needs a Mail plan and a configured mailbox.
+A mail event trigger included with a plugin's agent. The user needs a Mail plan and a configured mailbox.
 The user's mailbox is bound at install.
 
 ## Extends

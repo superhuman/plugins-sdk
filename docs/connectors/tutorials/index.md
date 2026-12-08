@@ -7,7 +7,7 @@ hide:
 
 # Tutorials
 
-The tutorials below provide step-by-step instructions and example code to help you get started building Packs and learn key concepts.
+The tutorials below provide step-by-step instructions and example code to help you get started building connectors and learn key concepts.
 
 {% for section in page.parent.children|selectattr("is_section") %}
 
@@ -48,7 +48,7 @@ The tutorials below provide step-by-step instructions and example code to help y
 
 ## Videos
 
-Sometimes a video is worth a thousand tutorials. Check out recordings from some of our recent webinars as well as other videos on Pack building.
+Sometimes a video is worth a thousand tutorials. Check out recordings from some of our recent webinars as well as other videos on connector building.
 
 [Watch][videos]{ .md-button }
 

@@ -21,5 +21,5 @@ connector.setUserAuthentication({
   },
 });
 
-// Allow the Pack to access the Yahoo domain.
+// Allow the connector to access the Yahoo domain.
 connector.addNetworkDomain("yahoo.com");

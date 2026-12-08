@@ -16,14 +16,14 @@ A column format is a custom column type that you can apply to any column in any 
 
 ## Column formats in use
 
-Column formats provided by Packs appear as choices in the **Column type** menu.
+Column formats provided by connectors appear as choices in the **Column type** menu.
 
-{{screenshot("images/column_format_menu.png", "Pack column formats in the column type menu")}}
+{{screenshot("images/column_format_menu.png", "connector column formats in the column type menu")}}
 
 
 ## Create column formats
 
-A column format is just a thin wrapper around an existing formula in your Pack, instructing Superhuman Docs to run that formula on the column values before rendering them. The column format itself is just metadata, deferring the actual work of calculating the column value to the formula.
+A column format is just a thin wrapper around an existing formula in your connector, instructing Superhuman Docs to run that formula on the column values before rendering them. The column format itself is just metadata, deferring the actual work of calculating the column value to the formula.
 
 ```ts
 connector.addColumnFormat({
@@ -31,7 +31,7 @@ connector.addColumnFormat({
   instructions: "Whatever text you enter into this column will be reversed.",
   // The formula specified below will be run on the content of the column to
   // determine its display value. The formula must be defined within the same
-  // Pack.
+  // connector.
   formulaName: "Reverse",
 });
 
@@ -55,7 +55,7 @@ Unlike other building blocks, column format names can include spaces and special
   {: .yes}
 - For multiple words, use spaces and title case. For example, `Progress Bar` or `Reversed Text`.
   {: .yes}
-- Don't include the Pack name in the name of the column format. For example, use `Task` instead of `TodoistTask`.
+- Don't include the connector name in the name of the column format. For example, use `Task` instead of `TodoistTask`.
   {: .no}
 
 !!! info
@@ -83,7 +83,7 @@ Column formats can use authentication to access private resources. The account u
 
 ## Automatic formatting {: #matchers}
 
-When creating a new column, Superhuman Docs tries to guess the type of the column based on the first data entered. Column formats from Packs can be included in this process by declaring matchers. Matchers are [regular expressions][mdn_regex] that define which cell values the column format should be applied to. If one of the regular expressions matches the cell value the column format will be applied automatically.
+When creating a new column, Superhuman Docs tries to guess the type of the column based on the first data entered. Column formats from connectors can be included in this process by declaring matchers. Matchers are [regular expressions][mdn_regex] that define which cell values the column format should be applied to. If one of the regular expressions matches the cell value the column format will be applied automatically.
 
 ```ts
 connector.addColumnFormat({
@@ -98,14 +98,14 @@ connector.addColumnFormat({
 });
 ```
 
-Currently only URL patterns are fully supported, and the Pack must declare a corresponding [network domain][fetcher_network_domain].
+Currently only URL patterns are fully supported, and the connector must declare a corresponding [network domain][fetcher_network_domain].
 
-Only Packs already installed in the document will have their matchers used. If multiple column formats both match the cell input then Superhuman Docs will choose one arbitrarily. If the user doesn't want to use the column format they can manually change it afterwords.
+Only connectors already installed in the document will have their matchers used. If multiple column formats both match the cell input then Superhuman Docs will choose one arbitrarily. If the user doesn't want to use the column format they can manually change it afterwords.
 
 
 ## Link formatting
 
-If your column format has [matchers](#matchers) defined it can also affect how links are displayed on the canvas. When editing the display settings for a link, if it matches a column format there will be a new option to display it using the Pack.
+If your column format has [matchers](#matchers) defined it can also affect how links are displayed on the canvas. When editing the display settings for a link, if it matches a column format there will be a new option to display it using the connector.
 
 {{screenshot("images/column_format_canvas.png", "Selecting the account in the column format options")}}
 

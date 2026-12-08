@@ -5,7 +5,7 @@ description: Define parameters on formulas and sync tables to accept values from
 
 # Accept input with parameters
 
-The primary mechanism for passing data from the user or document into your Pack is via parameters. You define the parameters in your code and the user fills them with values when they use your Pack. The same parameter mechanism is used by formulas, actions, and sync tables.
+The primary mechanism for passing data from the user or document into your connector is via parameters. You define the parameters in your code and the user fills them with values when they use your connector. The same parameter mechanism is used by formulas, actions, and sync tables.
 
 [View example code][samples]{ .md-button }
 
@@ -147,7 +147,7 @@ JavaScript Date objects can only represent a specific moment in time. This means
 - **Time** and **Duration** values will be converted a datetime that is that much time past midnight on 1899-12-30[^1], in the document's timezone. For example, the duration "12 hours" in a document set to "America/New York" will be passed as `Sat Dec 30 1899 12:00:00 GMT-0500 (Eastern Standard Time)`.
 
 !!! warning "Timezone shifting"
-    Because of how timezones work in Superhuman Docs and JavaScript, the date passed into the parameter may appear different in your Pack code. See the [Timezones guide][timezones] for more information, including how the timezone is determined in Docs and Go.
+    Because of how timezones work in Superhuman Docs and JavaScript, the date passed into the parameter may appear different in your connector code. See the [Timezones guide][timezones] for more information, including how the timezone is determined in Docs and Go.
 
 ??? example "Example: Good New Years Eve glasses formula"
     ```ts
@@ -162,7 +162,7 @@ Use the `Image` parameter type to pass an image to your formula, and the `File` 
 Where that URL comes from differs between Go and Docs.
 
 - **:superhuman-go: Go** - The agent supplies the URL directly. The type acts as a semantic hint and the source of the URL isn't enforced, so a `File` parameter can receive any URL the agent has, not just an uploaded file.
-- **:superhuman-docs: Docs** - The URL comes from the doc. An `Image` parameter can use an image uploaded to the doc or an **Image URL** column, while a `File` parameter must come from an uploaded file. Uploaded files are hosted on the `codahosted.io` domain and don't require authentication to access, but their URLs are temporary and you shouldn't rely on them after the Pack execution has completed.
+- **:superhuman-docs: Docs** - The URL comes from the doc. An `Image` parameter can use an image uploaded to the doc or an **Image URL** column, while a `File` parameter must come from an uploaded file. Uploaded files are hosted on the `codahosted.io` domain and don't require authentication to access, but their URLs are temporary and you shouldn't rely on them after the connector execution has completed.
 
 If you need access to the binary content of the image or file you'll need to use the [fetcher][fetcher_binary_response] to retrieve it. The fetcher can always access the `codahosted.io` domain without declaring it as a [network domain][network_domains]. To fetch from any other domain, including an arbitrary URL passed in Go or one from an **Image URL** column, that domain must be declared as a network domain.
 
@@ -179,7 +179,7 @@ If you need access to the binary content of the image or file you'll need to use
     Content-Disposition: attachment; filename="cat1.png"
     ```
 
-    This filename is not populated in all cases, for instance when an image was pasted into a table from the clipboard. You can see an example of how to parse this header, and fallback in cases where the filename isn't present, in the [Box sample Pack][examples_box_filename].
+    This filename is not populated in all cases, for instance when an image was pasted into a table from the clipboard. You can see an example of how to parse this header, and fallback in cases where the filename isn't present, in the [Box sample connector][examples_box_filename].
 
 
 ### Lists
@@ -212,9 +212,9 @@ A :superhuman-docs: Docs document can contain many pages, and it's possible to p
 
 ### Objects
 
-Pack formulas can return structured data as [Objects][data_types_objects], but it's not possible to pass them as parameters. Users can't construct objects in the Superhuman formula language, so in general they don't make for a great input type.
+Connector formulas can return structured data as [Objects][data_types_objects], but it's not possible to pass them as parameters. Users can't construct objects in the Superhuman formula language, so in general they don't make for a great input type.
 
-If your Pack returns an object in one formula that you'd like to use an input to another formula, instead of passing the entire object you can just pass its unique ID. For example, the [Todoist Pack][samples_todoist] contains a `Tasks` sync table which returns `Task` objects. The `MarkAsComplete()` formula only takes the task's ID as input instead of the entire object.
+If your connector returns an object in one formula that you'd like to use an input to another formula, instead of passing the entire object you can just pass its unique ID. For example, the [Todoist connector][samples_todoist] contains a `Tasks` sync table which returns `Task` objects. The `MarkAsComplete()` formula only takes the task's ID as input instead of the entire object.
 
 
 ## Optional parameters
@@ -279,7 +279,7 @@ In this case the `cost` and `taxRate` parameters would be set, but the `quantity
 
 ## Suggested values {: #suggested}
 
-As a convenience to users of your Pack, you can provide a suggested value for a parameter. When they use your formula the default will be pre-populated in the formula editor, action dialog, etc. The user is then free to edit or replace it this value.
+As a convenience to users of your connector, you can provide a suggested value for a parameter. When they use your formula the default will be pre-populated in the formula editor, action dialog, etc. The user is then free to edit or replace it this value.
 
 To add a suggested value to a parameter set the field `suggestedValue` to the value you'd like to use. The suggested value must be of the same type as the parameter, for example a number parameter must have a number as its suggested default value.
 
@@ -304,7 +304,7 @@ Currently suggested values are only used for required parameters, and setting th
 
 !!! docs "Docs only"
 
-    Variable argument parameters are only supported in :superhuman-docs: Docs. The agent can't pass vararg values in :superhuman-go: Go, so avoid them if your Pack will be used in Go and use an [array parameter](#lists) instead.
+    Variable argument parameters are only supported in :superhuman-docs: Docs. The agent can't pass vararg values in :superhuman-go: Go, so avoid them if your connector will be used in Go and use an [array parameter](#lists) instead.
 
 For some formulas you may want to allow the user to enter multiple values for a parameter. You could use an array parameter for this case but a more user-friendly approach may be to use variable argument (vararg) parameters. These are parameters that you allow the user to repeat as many times as needed.
 
@@ -448,7 +448,7 @@ connector.addSyncTable({
 
 ## Reuse parameters
 
-It's often the case that many formulas in a Pack use the same parameter. For example, the [Google Calendar Pack][calendar_pack] has many formulas have a parameter for the calendar to operate on. Rather than redefine the same parameter for each formula, it can be more efficient to define the shared parameter once outside of a formula and then reuse it multiple times.
+It's often the case that many formulas in a connector use the same parameter. For example, the [Google Calendar connector][calendar_pack] has many formulas have a parameter for the calendar to operate on. Rather than redefine the same parameter for each formula, it can be more efficient to define the shared parameter once outside of a formula and then reuse it multiple times.
 
 
 ```ts
@@ -569,6 +569,6 @@ The table below shows the recommended parameter type to use with various types o
 [samples_todoist]: ../../../connectors/examples/complete/todoist.md
 [fetcher_binary_response]: ../../features/fetcher.md#binary-response
 [network_domains]: ../../features/fetcher.md#network-domains
-[examples_box_filename]: https://github.com/coda/packs-examples/blob/c565981293f14a4ca82bc2ddcf385ea9c7bbbad6/examples/box/helpers.ts#L31-L52
+[examples_box_filename]: https://github.com/superhuman/plugins-examples/blob/main/examples/box/helpers.ts#L31-L52
 [indexing]: ../../features/sync-tables/indexing/index.md
 [validateparameters]: ../../../reference/sdk/core/interfaces/CommonFormulaDef.md#validateparameters

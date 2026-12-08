@@ -132,9 +132,9 @@ Start by scaffolding out the structure of the sync table, coming back to some of
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Add the standard Pack boilerplate and declare the network domain.
+    Add the standard connector boilerplate and declare the network domain.
 
-    Then add a sync table definition to your Pack using the `addSyncTable()` method. This method takes in a set of [key-value pairs][javascript_key_value] that configure the various settings of the sync table.
+    Then add a sync table definition to your connector using the `addSyncTable()` method. This method takes in a set of [key-value pairs][javascript_key_value] that configure the various settings of the sync table.
 
     </div>
     <div markdown>
@@ -158,7 +158,7 @@ Start by scaffolding out the structure of the sync table, coming back to some of
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    The first key-value pairs to set are the name and description of the sync table, both of which will be visible to users of the Pack. For the name use a plural noun corresponding to what the rows represent, "Books" in this case.
+    The first key-value pairs to set are the name and description of the sync table, both of which will be visible to users of the connector. For the name use a plural noun corresponding to what the rows represent, "Books" in this case.
 
     Next set the field `identityName`. This acts as the unique ID for this sync table, which is used for creating references between sync tables. It is not visible to the user, but the normal convention is to use the singular version of the sync table name.
 
@@ -369,7 +369,7 @@ With the structure set up, you can now write the code that fetches the rows.
 
 ---
 
-Your Pack can now fetch the matching books and return them as rows. The code still won't build until you define the schema, so onwards!
+Your connector can now fetch the matching books and return them as rows. The code still won't build until you define the schema, so onwards!
 
 
 ## :material-format-list-group: Define the schema
@@ -501,7 +501,7 @@ Now that the schema is finished you're finally ready to see the sync table in ac
 <section class="tutorial-row" markdown>
 <div markdown>
 
-Build the Pack and install it in a doc. Drag the **Books** table on to the page and click the **Sync now** button.
+Build the connector and install it in a doc. Drag the **Books** table on to the page and click the **Sync now** button.
 
 If everything is working correctly you should get a table with 32 books in it. Hovering over the chip in the first column will show the title and ID of the book.
 
@@ -778,7 +778,7 @@ Let's see how your sync table looks with these additional properties.
 <section class="tutorial-row" markdown>
 <div markdown>
 
-Rebuild the Pack. Remove the existing **Books** sync table from the doc and drag it in again (featured columns are only used when you first drag in the table). Click **Sync now**.
+Rebuild the connector. Remove the existing **Books** sync table from the doc and drag it in again (featured columns are only used when you first drag in the table). Click **Sync now**.
 
 If everything is working correctly you should have additional columns in your table, correctly populated with the author, subjects, link and thumbnail.
 
@@ -870,7 +870,7 @@ To tell the platform that the sync is complete simply pass an `undefined` contin
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    The Pack is now returning the continuation appropriately, but unless you use the value stored within the Pack will keep fetching the first page of results over and over again.
+    The connector is now returning the continuation appropriately, but unless you use the value stored within the connector will keep fetching the first page of results over and over again.
 
     The continuation object is passed into the formula in `context.sync.continuation`. This value will be `undefined` for the first execution, and populated for all following executions.
 
@@ -924,7 +924,7 @@ Now that you've added in continuations, see if you can fetch the full set of res
 <section class="tutorial-row" markdown>
 <div markdown>
 
-Rebuild the Pack and then click refresh icon (:material-refresh:) in the sync table.
+Rebuild the connector and then click refresh icon (:material-refresh:) in the sync table.
 
 If everything is working correctly you should have more than 32 rows in your sync table.
 

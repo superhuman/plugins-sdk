@@ -14,7 +14,7 @@ For connectors that supply formulas or sync tables, use
 [create-connector](../create-connector/SKILL.md) and
 [connector-tools](../connector-tools/SKILL.md). This workflow is for `sdk.newAgent()`.
 
-An agent is defined almost entirely by three builder calls on `pack.ts`:
+An agent is defined almost entirely by three builder calls on `index.ts`:
 
 ```typescript
 import * as sdk from '@superhuman/plugins-sdk';
@@ -51,10 +51,9 @@ prompt, before writing triggers.
 
 Work in a directory that isn't a checkout of this SDK's own repo — a real plugin author doesn't have this
 repo checked out, they just install the **published** `@superhuman/plugins-sdk` package. This is what gives
-you the `plugins` CLI (`npx plugins <cmd>`). SDK versions before 1.20.0 name it `packs`: if
-`node_modules/.bin/plugins` does not exist after the install, run each command below as `npx packs`.
-Do not run `npx plugins` without the SDK installed, because npm then fetches an unrelated package
-named `plugins`.
+you the `shp` CLI (`npx shp <cmd>`). If `node_modules/.bin/shp` does not exist after the install, the installed SDK is older and names the CLI `packs`: run each command below as `npx packs`.
+Do not run `npx shp` without the SDK installed, because npm then fetches an unrelated package
+named `shp`.
 
 Each plugin lives in its own directory. The plugin ID (`.coda-pack.json`) is stored **per-directory**,
 not globally — see "Two plugins, or a second install" below before reusing a directory for a second
@@ -76,7 +75,7 @@ npm install --save-dev @superhuman/plugins-sdk@latest
 ### Register an API token (once per directory)
 
 ```bash
-npx plugins login
+npx shp login
 ```
 
 Opens your account page to create a plugin-scoped API token, then prompts
@@ -85,7 +84,7 @@ token in their own terminal. Keep it out of chat, source, and command arguments.
 For a custom-domain account, use `--codaApiEndpoint https://your-org.coda.io`.
 
 ```bash
-npx plugins whoami
+npx shp whoami
 ```
 
 Confirms the token by printing your name and email. Because the token is found via parent folders,
@@ -93,11 +92,11 @@ you only repeat `login` when you start a directory tree outside the one you alre
 
 ## Steps
 
-### 1. Write `pack.ts`
+### 1. Write `index.ts`
 
-`npx plugins init --agent --name "<name>"` scaffolds a `pack.ts` with `sdk.newAgent()`,
+`npx shp init --agent` scaffolds an `index.ts` with `sdk.newAgent()`,
 `setInstructions`, docs-only `setTools` presets, and a commented-out schedule routine — no git or
-template install needed. (Bare `npx plugins init` scaffolds an empty connector instead.)
+template install needed. (Bare `npx shp init` scaffolds an empty connector instead.)
 
 Use `agent` as the definition export for the current SDK. To check an older installation, run `node -p "typeof require('@superhuman/plugins-sdk').newConnector"` from the plugin's directory. If it returns `undefined`, keep `sdk.newAgent()` but export the definition as `pack` and use `pack` for its builder calls.
 
@@ -110,10 +109,10 @@ needs before writing this — don't guess a persona or connector IDs.
 ### 2. Validate (local, no token needed)
 
 ```bash
-npx plugins validate pack.ts
+npx shp validate index.ts
 ```
 
-This is the first command that actually imports `pack.ts`, so a too-old SDK surfaces here as
+This is the first command that actually imports `index.ts`, so a too-old SDK surfaces here as
 `sdk.newAgent is not a function` (fix: `npm install @superhuman/plugins-sdk@latest`). Exit code 0 with no
 output means it passed. Always run this after any edit, before uploading. Proceed when validation
 exits 0.
@@ -121,15 +120,15 @@ exits 0.
 ### 3. Build (only for debugging bundling issues)
 
 ```bash
-npx plugins build pack.ts
+npx shp build index.ts
 ```
 
-Only bundles the TypeScript — does not execute `pack.ts`. A too-old SDK is **not** caught here.
+Only bundles the TypeScript — does not execute `index.ts`. A too-old SDK is **not** caught here.
 
 ### 4. Create the plugin (once per plugin)
 
 ```bash
-npx plugins create pack.ts --name "<name>" --description "<description>"
+npx shp create index.ts --name "<name>" --description "<description>"
 ```
 
 Mints a new plugin ID and stores it in `.coda-pack.json` for this directory. Run this **once per plugin** —
@@ -143,20 +142,20 @@ happened.
 ### 5. Upload a version (writes the agent definition)
 
 ```bash
-npx plugins upload pack.ts --notes "<what changed>"
+npx shp upload index.ts --notes "<what changed>"
 ```
 
 Every upload **creates a new version** (1, 2, 3, ... auto-assigned) — it never overwrites a prior
 version. Because this is an agent, upload is what actually writes/updates the agent
-definition. Re-run this after every `pack.ts` edit (new tools, new instructions, new trigger, etc.) —
+definition. Re-run this after every `index.ts` edit (new tools, new instructions, new trigger, etc.) —
 there is no separate "save" step. Proceed when upload succeeds and reports the new version.
 
 ### 5b. Check from the terminal (no browser)
 
 ```bash
-npx plugins validate pack.ts   # single pre-upload check: schema, instructions, triggers, connector warnings
-npx plugins agent install pack.ts   # binds the latest upload
-npx plugins agent chat pack.ts "what can you do?"   # remote run
+npx shp validate index.ts   # single pre-upload check: schema, instructions, triggers, connector warnings
+npx shp agent install index.ts   # binds the latest upload
+npx shp agent chat index.ts "what can you do?"   # remote run
 ```
 
 Run `validate` after any edit, before uploading. For agents it also warns about
@@ -177,7 +176,7 @@ with "That chat is gone"; run again with `--new`.
 ### 6. Set the listing name/description (UI)
 
 Open `https://coda.io/p/<packId>?section=listing` to set/confirm the agent's name and description —
-these are listing fields, not part of `pack.ts`.
+these are listing fields, not part of `index.ts`.
 
 ### 7. Install and run (UI)
 
@@ -190,7 +189,7 @@ installation is unavailable, report the blocked verification rather than claimin
 ### 8. (Optional) Release — make a version broadly installable
 
 ```bash
-npx plugins release pack.ts <version> --notes "<release notes>"
+npx shp release index.ts <version> --notes "<release notes>"
 ```
 
 Needs `--notes` and a version greater than the latest release, plus a clean working tree if the plugin
@@ -204,7 +203,7 @@ uploads.** If you already installed an agent, then upload a new version that cha
 builder view won't reflect the change. To actually see a new routine/trigger/tool definition
 rendered in the builder, either:
 
-- Create a **fresh agent in a new directory** (`cp pack.ts` into it, `npm install`, `login`,
+- Create a **fresh agent in a new directory** (`cp index.ts` into it, `npm install`, `login`,
   `create` with a new name, `upload`) and install _that_, so the very first install already carries the
   new definition, or
 - Reinstall the existing agent after the new upload (if your product surface supports refreshing an

@@ -10,8 +10,8 @@ search:
 
 # Interface: ComponentVersionDefinition
 
-The definition of the contents of a Pack at a specific version. This is the
-heart of the implementation of a Pack.
+The definition of the contents of a plugin at a specific version. This is the
+heart of the implementation of a plugin.
 
 A component is something a plugin exports, such as a connector or an agent.
 
@@ -25,7 +25,7 @@ A component is something a plugin exports, such as a connector or an agent.
 
 > `optional` **agent**: [`AgentDefinition`](AgentDefinition.md)
 
-The agent this pack defines. Create it with `sdk.newAgent()`.
+The agent this plugin defines. Create it with `sdk.newAgent()`.
 
 ***
 
@@ -61,7 +61,7 @@ connector.setChatSkill({
 
 // Override just the prompt
 connector.setChatSkill({
-  prompt: "You are an expert in this pack.",
+  prompt: "You are an expert in this plugin.",
 });
 ```
 
@@ -75,7 +75,7 @@ No longer used, now that agents are connectors.
 
 > `optional` **defaultAuthentication**: [`Authentication`](../type-aliases/Authentication.md)
 
-If specified, the user must provide personal authentication credentials before using the pack.
+If specified, the user must provide personal authentication credentials before using the plugin.
 
 ***
 
@@ -91,7 +91,7 @@ Default routines for this agent. Add them with `sdk.newAgent().addDefaultRoutine
 
 > `optional` **formats**: [`Format`](Format.md)[]
 
-Definitions of this pack's column formats. See [Format](Format.md).
+Definitions of this plugin's column formats. See [Format](Format.md).
 
 ***
 
@@ -107,7 +107,7 @@ Definitions of this pack's column formats. See [Format](Format.md).
 
 > `optional` **formulas**: [`Formula`](../type-aliases/Formula.md)[]
 
-Definitions of this pack's formulas. See [Formula](../type-aliases/Formula.md).
+Definitions of this plugin's formulas. See [Formula](../type-aliases/Formula.md).
 
 Note that button actions are also defined here. Buttons are simply formulas
 with `isAction: true`.
@@ -118,7 +118,7 @@ with `isAction: true`.
 
 > `optional` **mcpServers**: [`MCPServer`](MCPServer.md)[]
 
-Definitions of MCP servers that this pack can connect to.
+Definitions of MCP servers that this plugin can connect to.
 
 ***
 
@@ -126,12 +126,12 @@ Definitions of MCP servers that this pack can connect to.
 
 > `optional` **networkDomains**: `string`[]
 
-Any domain(s) to which this pack makes fetcher requests. The domains this pack connects to must be
-declared up front here, both to clearly communicate to users what a pack is capable of connecting to,
+Any domain(s) to which this plugin makes fetcher requests. The domains this plugin connects to must be
+declared up front here, both to clearly communicate to users what a plugin is capable of connecting to,
 and for security reasons. These network domains are enforced at execution time: any fetcher request
 to a domain not listed here will be rejected.
 
-Only one network domain is allowed by default. If your pack has needs to connect to multiple domains
+Only one network domain is allowed by default. If your plugin has needs to connect to multiple domains
 contact support for approval.
 
 ***
@@ -152,7 +152,7 @@ No longer used, now that agents are connectors.
 
 > `optional` **skills**: [`Skill`](Skill.md)[]
 
-Definitions of skills that can be executed within this pack.
+Definitions of skills that can be executed within this plugin.
 
 #### Deprecated
 
@@ -177,7 +177,7 @@ Use `addSuggestedAction()` instead. The builder still serializes `suggestedPromp
 
 > `optional` **syncTables**: [`SyncTable`](../type-aliases/SyncTable.md)[]
 
-Definitions of this pack's sync tables. See [SyncTable](../type-aliases/SyncTable.md).
+Definitions of this plugin's sync tables. See [SyncTable](../type-aliases/SyncTable.md).
 
 ***
 
@@ -185,7 +185,7 @@ Definitions of this pack's sync tables. See [SyncTable](../type-aliases/SyncTabl
 
 > `optional` **systemConnectionAuthentication**: [`SystemAuthentication`](../type-aliases/SystemAuthentication.md)
 
-If specified, this pack requires system credentials to be set up via the admin console in order to work when no
+If specified, this plugin requires system credentials to be set up via the admin console in order to work when no
 explicit connection is specified by the user.
 
 ***
@@ -194,5 +194,5 @@ explicit connection is specified by the user.
 
 > **version**: `string`
 
-The semantic version of the pack. This must be valid semantic version of the form `1`, `1.2`, or `1.2.3`.
-When uploading a pack version, the semantic version must be greater than any previously uploaded version.
+The semantic version of the plugin. This must be valid semantic version of the form `1`, `1.2`, or `1.2.3`.
+When uploading a plugin version, the semantic version must be greater than any previously uploaded version.

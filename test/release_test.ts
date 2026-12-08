@@ -8,7 +8,7 @@ import sinon from 'sinon';
 import * as testingHelpers from '../testing/helpers';
 
 const PROJECT_DIR = '/myproject';
-const MANIFEST_FILE = `${PROJECT_DIR}/pack.ts`;
+const MANIFEST_FILE = `${PROJECT_DIR}/index.ts`;
 const PACK_ID = 12345;
 
 const mockReleaseResponse: PublicApiPackRelease = {
@@ -28,7 +28,7 @@ describe('Release command', () => {
   beforeEach(() => {
     mockFs({
       [PROJECT_DIR]: {
-        'pack.ts': 'export const pack = {};',
+        'index.ts': 'export const pack = {};',
         '.coda-pack.json': JSON.stringify({packId: PACK_ID}),
       },
     });

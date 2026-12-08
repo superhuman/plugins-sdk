@@ -214,20 +214,20 @@ describe('Config storage', () => {
     describe('apiEndpoint', () => {
       it('uses CLI flag when provided', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.apiEndpoint]: 'https://stored.coda.io'});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, apiEndpoint: 'https://flag.coda.io'};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, apiEndpoint: 'https://flag.coda.io'};
         backfillFromPackConfig(argv);
         assert.equal(argv.apiEndpoint, 'https://flag.coda.io');
       });
 
       it('falls back to stored config when flag is undefined', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.apiEndpoint]: 'https://stored.coda.io'});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, apiEndpoint: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, apiEndpoint: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.apiEndpoint, 'https://stored.coda.io');
       });
 
       it('falls back to default when no flag and no config', () => {
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, apiEndpoint: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, apiEndpoint: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.apiEndpoint, DEFAULT_API_ENDPOINT);
       });
@@ -236,20 +236,20 @@ describe('Config storage', () => {
     describe('timerStrategy', () => {
       it('uses CLI flag when provided', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.timerStrategy]: TimerShimStrategy.Fake});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, timerStrategy: TimerShimStrategy.Error};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, timerStrategy: TimerShimStrategy.Error};
         backfillFromPackConfig(argv);
         assert.equal(argv.timerStrategy, TimerShimStrategy.Error);
       });
 
       it('falls back to stored config when flag is undefined', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.timerStrategy]: TimerShimStrategy.Fake});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, timerStrategy: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, timerStrategy: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.timerStrategy, TimerShimStrategy.Fake);
       });
 
       it('falls back to default when no flag and no config', () => {
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, timerStrategy: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, timerStrategy: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.timerStrategy, DEFAULT_TIMER_STRATEGY);
       });
@@ -258,34 +258,34 @@ describe('Config storage', () => {
     describe('gitTag', () => {
       it('uses CLI flag when provided', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.gitTag]: true});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, gitTag: false};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, gitTag: false};
         backfillFromPackConfig(argv);
         assert.equal(argv.gitTag, false);
       });
 
       it('falls back to stored config when flag is undefined', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.gitTag]: true});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, gitTag: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, gitTag: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.gitTag, true);
       });
 
       it('falls back to legacy enableGitTags config', () => {
         storePackOptions(PROJECT_DIR, {[DeprecatedPackOptionKey.enableGitTags]: true});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, gitTag: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, gitTag: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.gitTag, true);
       });
 
       it('gitTag config takes priority over legacy enableGitTags', () => {
         storePackOptions(PROJECT_DIR, {[DeprecatedPackOptionKey.enableGitTags]: true, [PackOptionKey.gitTag]: false});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, gitTag: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, gitTag: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.gitTag, false);
       });
 
       it('falls back to default when no flag and no config', () => {
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, gitTag: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, gitTag: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.gitTag, DEFAULT_GIT_TAG);
       });
@@ -294,14 +294,14 @@ describe('Config storage', () => {
     describe('manifest directory resolution', () => {
       it('derives directory from manifestFile', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.apiEndpoint]: 'https://from-file.coda.io'});
-        const argv: any = {manifestFile: `${PROJECT_DIR}/pack.ts`, apiEndpoint: undefined};
+        const argv: any = {manifestFile: `${PROJECT_DIR}/index.ts`, apiEndpoint: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.apiEndpoint, 'https://from-file.coda.io');
       });
 
       it('derives directory from manifestPath', () => {
         storePackOptions(PROJECT_DIR, {[PackOptionKey.apiEndpoint]: 'https://from-path.coda.io'});
-        const argv: any = {manifestPath: `${PROJECT_DIR}/pack.ts`, apiEndpoint: undefined};
+        const argv: any = {manifestPath: `${PROJECT_DIR}/index.ts`, apiEndpoint: undefined};
         backfillFromPackConfig(argv);
         assert.equal(argv.apiEndpoint, 'https://from-path.coda.io');
       });
@@ -319,11 +319,11 @@ describe('Config storage', () => {
         storePackOptions(dir1, {[PackOptionKey.apiEndpoint]: 'https://env1.coda.io'});
         storePackOptions(dir2, {[PackOptionKey.apiEndpoint]: 'https://env2.coda.io'});
 
-        const argv1: any = {manifestFile: `${dir1}/pack.ts`, apiEndpoint: undefined};
+        const argv1: any = {manifestFile: `${dir1}/index.ts`, apiEndpoint: undefined};
         backfillFromPackConfig(argv1);
         assert.equal(argv1.apiEndpoint, 'https://env1.coda.io');
 
-        const argv2: any = {manifestFile: `${dir2}/pack.ts`, apiEndpoint: undefined};
+        const argv2: any = {manifestFile: `${dir2}/index.ts`, apiEndpoint: undefined};
         backfillFromPackConfig(argv2);
         assert.equal(argv2.apiEndpoint, 'https://env2.coda.io');
       });

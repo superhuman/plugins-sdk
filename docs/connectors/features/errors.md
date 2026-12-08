@@ -5,7 +5,7 @@ description: Handle exceptions and display error messages to users.
 
 # Handle errors {: #handling-errors}
 
-Dealing with errors is a common task when building a Pack. These errors can come from outside sources such as an API, or you may have to create them yourself when users pass invalid inputs.
+Dealing with errors is a common task when building a connector. These errors can come from outside sources such as an API, or you may have to create them yourself when users pass invalid inputs.
 
 
 ## Fetcher errors
@@ -112,7 +112,7 @@ connector.addFormula({
 
 ## Common error handling function
 
-Some Packs include multiple formulas that call the same API, and it can be useful to share error handling logic between them. This can be done by using the `onError` field of the formula to specify a common error handling function. If running the `execute` function results in an error, it will first be sent to the `onError` function before being returned to the doc.
+Some connectors include multiple formulas that call the same API, and it can be useful to share error handling logic between them. This can be done by using the `onError` field of the formula to specify a common error handling function. If running the `execute` function results in an error, it will first be sent to the `onError` function before being returned to the doc.
 
 ```{.ts hl_lines="4 18 29-38"}
 connector.addFormula({

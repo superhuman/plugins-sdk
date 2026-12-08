@@ -23,4 +23,4 @@ Skills are no longer used. Connectors should not set tools.
 
 > **Pack**: `"Pack"`
 
-Use knowledge from a specific pack.
+Use knowledge from a specific plugin.

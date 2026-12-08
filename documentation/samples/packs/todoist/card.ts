@@ -40,8 +40,8 @@ const TaskSchema = sdk.makeObjectSchema({
 });
 
 // Formula that renders a card for a task given its URL. This will be shown a
-// "Card" in the Pack's list of building blocks, but is also a regular formula
-// that can be used elsewhere.
+// "Card" in the connector's list of building blocks, but is also a regular
+// formula that can be used elsewhere.
 connector.addFormula({
   name: "Task",
   description: "Gets a Todoist task by URL",

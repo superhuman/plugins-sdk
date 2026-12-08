@@ -38,7 +38,7 @@ export async function handleRegister({
         confirmOrFail({
           yes,
           prompt: 'No API token provided. Do you want to open your account page to create one (y/N)? ',
-          example: 'packs register --apiToken <token>',
+          example: 'shp register --apiToken <token>',
         });
       }
       await open(tokenUrl);
@@ -49,7 +49,7 @@ export async function handleRegister({
     if (!apiToken) {
       return missingFlagError(
         'No API token specified.',
-        'packs register --apiToken <token>',
+        'shp register --apiToken <token>',
         `Create a token at ${tokenUrl}`,
       );
     }

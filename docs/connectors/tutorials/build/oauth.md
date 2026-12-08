@@ -8,7 +8,7 @@ hide:
 
 # Learn to authenticate with an API using OAuth2
 
-Before a Pack can use an API to fetch private data, it must first be given access by the user. The most popular technology for granting that authorization is OAuth2. In this tutorial you'll create a formula that access a user's data from an API that implements OAuth2.
+Before a connector can use an API to fetch private data, it must first be given access by the user. The most popular technology for granting that authorization is OAuth2. In this tutorial you'll create a formula that access a user's data from an API that implements OAuth2.
 
 !!! abstract "Goal"
     Build a `Tasks` formula that retrieves the user's open tasks in Todoist.
@@ -49,7 +49,7 @@ Todoist describes their OAuth2 support [in their developer docs][todoist_oauth].
     https://app.todoist.com/oauth/authorize
     ```
 
-    The `client_id`, `scope`, and `state` parameters mentioned in the documentation will be added automatically by the Pack.
+    The `client_id`, `scope`, and `state` parameters mentioned in the documentation will be added automatically by the connector.
 
     </div>
     <div markdown>
@@ -66,7 +66,7 @@ Todoist describes their OAuth2 support [in their developer docs][todoist_oauth].
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    After the user approves the access request, the Pack is given a temporary code that can be exchanged for an access token. To perform that exchange the Pack makes a request to the API's token URL.
+    After the user approves the access request, the connector is given a temporary code that can be exchanged for an access token. To perform that exchange the connector makes a request to the API's token URL.
 
     For Todoist this URL is
 
@@ -74,7 +74,7 @@ Todoist describes their OAuth2 support [in their developer docs][todoist_oauth].
     https://api.todoist.com/oauth/access_token
     ```
 
-    The `client_id`, `client_secret`, and `code` parameters mentioned in the documentation will be added automatically by the Pack.
+    The `client_id`, `client_secret`, and `code` parameters mentioned in the documentation will be added automatically by the connector.
 
     </div>
     <div markdown>
@@ -94,7 +94,7 @@ Todoist describes their OAuth2 support [in their developer docs][todoist_oauth].
 
     Many APIs allow the application to request access to only a limited set of permissions, which are shown to the user when approving access. A scope is an identifier that corresponds to a given permission or set of permissions in the API.
 
-    The Todoist API supports a few different scopes. When building a Pack it's usually best to request the most narrow scope that allows your Pack to function. Our Pack only requires reading the user's tasks, so the `data:read` scope is sufficient.
+    The Todoist API supports a few different scopes. When building a connector it's usually best to request the most narrow scope that allows your connector to function. Our connector only requires reading the user's tasks, so the `data:read` scope is sufficient.
 
     </div>
     <div markdown>
@@ -113,7 +113,7 @@ Todoist describes their OAuth2 support [in their developer docs][todoist_oauth].
 
     While the [OAuth2 standard][oauth_standard] provides a common foundation, many providers add their own unique requirements that need to be accounted for. Learning to spot these can be difficult, especially if you are new to OAuth2 and don't know what "normal" OAuth2 entails.
 
-    The Todoist API deviates from the standard by requiring that scopes be comma-separated, instead of the default space-separated. Although we currently only plan to use one scope, this is important to note if our Pack later requires additional permissions.
+    The Todoist API deviates from the standard by requiring that scopes be comma-separated, instead of the default space-separated. Although we currently only plan to use one scope, this is important to note if our connector later requires additional permissions.
 
     </div>
     <div markdown>
@@ -157,7 +157,7 @@ Most API providers host a developer console for creating and managing applicatio
 
     Enter a name for your application in the **App name** field. This will be shown later to the user when they are approving access.
 
-    For the **App service URL** enter `https://docs.superhuman.com` for now. Once your Pack is complete, change it to the URL of the listing page for your Pack.
+    For the **App service URL** enter `https://docs.superhuman.com` for now. Once your connector is complete, change it to the URL of the listing page for your connector.
 
     Click the **Create app** button.
 
@@ -189,14 +189,14 @@ Tasks() ==> ["Pick up milk", "Walk the dog", "Clean the bathroom"]
 
 ## :fontawesome-solid-laptop-code: Write the code
 
-Now that we've got the OAuth2 URLs, scopes, client ID and secret we're ready to start coding the Pack.
+Now that we've got the OAuth2 URLs, scopes, client ID and secret we're ready to start coding the connector.
 
 === ":material-numeric-1-circle: Scaffold the formula"
 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Add the standard Pack boilerplate and declare the network domain. Define a formula called `Tasks` which doesn't take any parameters.
+    Add the standard connector boilerplate and declare the network domain. Define a formula called `Tasks` which doesn't take any parameters.
 
     For the result type use `Array` since we will be returning a list of tasks, specifying in the `items` field that each item in the array will be a `String`.
 
@@ -270,7 +270,7 @@ Now that we've got the OAuth2 URLs, scopes, client ID and secret we're ready to 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    The platform handles all of the OAuth logic for Packs, all you need to do is define some settings. This starts by adding an authorization configuration to the Pack.
+    The platform handles all of the OAuth logic for connectors, all you need to do is define some settings. This starts by adding an authorization configuration to the connector.
 
     Use `setUserAuthentication` here, since we want each user to sign in with their own Todoist account. Then specify the type of authentication to use as `OAuth2`.
 
@@ -332,7 +332,7 @@ Now that we've got the OAuth2 URLs, scopes, client ID and secret we're ready to 
 
     You must also specify which scopes to request, if any. The `scopes` field accepts an array of scope strings, although in this case we only need a single scope.
 
-    We also learned from the API documentation that Todoist uses a non-standard scope separator. Luckily the Pack SDK supports this variation, and it can be configured using the `scopeDelimiter` field.
+    We also learned from the API documentation that Todoist uses a non-standard scope separator. Luckily the Plugins SDK supports this variation, and it can be configured using the `scopeDelimiter` field.
 
     </div>
     <div markdown>
@@ -359,9 +359,9 @@ Now that we've got the OAuth2 URLs, scopes, client ID and secret we're ready to 
 
 ---
 
-### Build the Pack
+### Build the connector
 
-All the code is written, but we're not ready to start using the Pack just yet. Build a new version of the Pack before moving on to the next step.
+All the code is written, but we're not ready to start using the connector just yet. Build a new version of the connector before moving on to the next step.
 
 ??? example "View the full code"
     ```ts
@@ -407,19 +407,19 @@ In the software world it's a best practice to keep your credentials separate fro
 The code we've written so far includes only public information about the OAuth flow, but the last step is to enter the private credentials (client ID and secret) associated with your Todoist application.
 
 
-=== ":material-numeric-1-circle: Open Pack settings"
+=== ":material-numeric-1-circle: Open connector settings"
 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Click on the **Settings** tab on the left side of the Pack Studio to bring up the settings for your Pack.
+    Click on the **Settings** tab on the left side of the Pack Studio to bring up the settings for your connector.
 
-    Click the **Add OAuth Credentials** button. If you don't see this button, make sure you have built a new version of your Pack that includes the OAuth configuration code.
+    Click the **Add OAuth Credentials** button. If you don't see this button, make sure you have built a new version of your connector that includes the OAuth configuration code.
 
     </div>
     <div markdown>
 
-    {{screenshot("images/tutorial_oauth_pack_settings.png", "The Pack settings")}}
+    {{screenshot("images/tutorial_oauth_pack_settings.png", "The connector settings")}}
 
     </div>
     </section>
@@ -430,7 +430,7 @@ The code we've written so far includes only public information about the OAuth f
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    The field **Redirect URL** shows the redirect URL for your Pack. This is the URL that Todoist should send users back to after they have approved access to their account.
+    The field **Redirect URL** shows the redirect URL for your connector. This is the URL that Todoist should send users back to after they have approved access to their account.
 
     Click the copy icon (:material-clipboard-outline:) next to the redirect URL to copy it to your clipboard.
 
@@ -452,7 +452,7 @@ The code we've written so far includes only public information about the OAuth f
 
     Set the **OAuth redirect URL** field to the value you copied above and click the **Save settings** button. Todoist will use this to verify that no other applications use this set of credentials.
 
-    Next copy the **Client ID** and **Client secret** shown on that screen. We need to provide this to your Pack so the platform can properly identify it during the OAuth flow.
+    Next copy the **Client ID** and **Client secret** shown on that screen. We need to provide this to your connector so the platform can properly identify it during the OAuth flow.
 
     </div>
     <div markdown>
@@ -483,14 +483,14 @@ The code we've written so far includes only public information about the OAuth f
 
 ## :fontawesome-solid-user-check: Sign in
 
-Now that the Pack is built and the credentials set, we're finally ready to sign in and try it in a doc.
+Now that the connector is built and the credentials set, we're finally ready to sign in and try it in a doc.
 
-=== ":material-numeric-1-circle: Install the Pack"
+=== ":material-numeric-1-circle: Install the connector"
 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Create a new doc, install the Pack, and then drag the `Tasks()` formula into the doc.
+    Create a new doc, install the connector, and then drag the `Tasks()` formula into the doc.
 
     The formula requires an account to work, so it will prompt you to connect one.
 
@@ -526,7 +526,7 @@ Now that the Pack is built and the credentials set, we're finally ready to sign 
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    The platform opens the Todoist website in a new tab and shows the access prompt. The permissions listed reflect the scopes requested by the Pack.
+    The platform opens the Todoist website in a new tab and shows the access prompt. The permissions listed reflect the scopes requested by the connector.
 
     Click the **Agree** button.
 
@@ -578,9 +578,9 @@ You'll notice that it takes in an account as a parameter, and it should auto-sel
 
 ## :material-fast-forward: Next steps
 
-Now that you have an understanding of how to use OAuth2 in Packs, here are some more resources you can explore:
+Now that you have an understanding of how to use OAuth2 in connectors, here are some more resources you can explore:
 
-- [Authentication guide][authentication] - Information about how authentication works in Packs.
+- [Authentication guide][authentication] - Information about how authentication works in connectors.
 - [OAuth guide][oauth_guide] - More in-depth information about how to set up OAuth authentication.
 - [Example code][samples_apis] - A collection of examples that use OAuth2 to connect to various popular APIs.
 

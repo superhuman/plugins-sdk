@@ -39,7 +39,7 @@ Instructs Superhuman Docs to render this value as a date.
 
 A explanation of this object schema property shown to the user in the UI.
 
-If your pack has an object schema with many properties, it may be useful to
+If your plugin has an object schema with many properties, it may be useful to
 explain the purpose or contents of any property that is not self-evident.
 
 #### Inherited from

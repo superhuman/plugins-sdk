@@ -65,8 +65,8 @@ let SpellSchema = sdk.makeObjectSchema({
 });
 
 // Formula that renders a card for a spell given its name. This will be shown
-// a "Card" in the Pack's list of building blocks, but is also a regular formula
-// that can be used elsewhere.
+// a "Card" in the connector's list of building blocks, but is also a regular
+// formula that can be used elsewhere.
 connector.addFormula({
   name: "Spell",
   description: "Gets information about a spell, given its name.",

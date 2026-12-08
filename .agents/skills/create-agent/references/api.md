@@ -139,7 +139,7 @@ Triggers, routines, and tool grants are copied at install time; later uploads do
 To verify a changed definition in the builder, reinstall the agent if the product surface
 supports refreshing an install. Otherwise create a fresh agent in a new directory and install it:
 
-1. Copy `pack.ts` into the new directory and install the published SDK there.
+1. Copy `index.ts` into the new directory and install the published SDK there.
 2. Confirm credentials with `whoami`; register only if no parent credentials are available.
 3. Validate, create with a distinct name, and upload using the main workflow.
 4. Install the new agent and inspect its tools/triggers.
@@ -148,13 +148,13 @@ Creating a fresh agent is the default when installation refresh is unavailable.
 
 ## Build debugging
 
-If the installed SDK predates 1.20.0, use `npx packs` for the command below.
+If `node_modules/.bin/shp` is missing, use `npx packs` for the command below.
 
 ```bash
-npx plugins build pack.ts
+npx shp build index.ts
 ```
 
-Build only bundles TypeScript; it does not execute `pack.ts` or detect a missing `sdk.newAgent`.
+Build only bundles TypeScript; it does not execute `index.ts` or detect a missing `sdk.newAgent`.
 Use it to diagnose bundling failures, then return to validation before uploading.
 
 ## Release
@@ -162,10 +162,10 @@ Use it to diagnose bundling failures, then return to validation before uploading
 An uploaded-but-unreleased agent can run for its installer. Release a version only when
 it should become broadly installable.
 
-If the installed SDK predates 1.20.0, use `npx packs` for the release command.
+If `node_modules/.bin/shp` is missing, use `npx packs` for the release command.
 
 ```bash
-npx plugins release pack.ts <version> --notes "<release notes>"
+npx shp release index.ts <version> --notes "<release notes>"
 ```
 
 Choose an uploaded version greater than the latest release. If the plugin directory is a git

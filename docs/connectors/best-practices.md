@@ -1,10 +1,10 @@
 ---
-description: Tips and checklists on how to create high quality Packs.
+description: Tips and checklists on how to create high quality connectors.
 ---
 
 # Best practices
 
-While it's easy to get started building a Pack, there are lots of options to explore and decisions to make as you go. This page includes some best practices we've learned through developing our own Packs that we encourage you to consider.
+While it's easy to get started building a connector, there are lots of options to explore and decisions to make as you go. This page includes some best practices we've learned through developing our own connectors that we encourage you to consider.
 
 
 ## Formulas
@@ -31,7 +31,7 @@ While it's easy to get started building a Pack, there are lots of options to exp
 ## Sync tables
 
 - [x] Follow the guidance on [sync table naming][sync_tables_naming].
-- [x] Set the [`description`][SyncTableOptions.description] field for each sync table. The description is shown on the Pack's listing page and helps a user understand what data it retrieves.
+- [x] Set the [`description`][SyncTableOptions.description] field for each sync table. The description is shown on the connector's listing page and helps a user understand what data it retrieves.
 - [x] [Add parameters][sync_tables_parameters] to sync tables to allow for filtering. Filtering is particularly important when a table can return a large number of rows.
 - [x] Consider the [caching behavior][sync_tables_caching] of your sync tables. Most fetcher requests should have their caching reduced or disabled to ensure the latest results are synced.
 - [x] Set a few [featured columns][schemas_featured_columns] on your schema, for the most commonly used properties.
@@ -56,7 +56,7 @@ While it's easy to get started building a Pack, there are lots of options to exp
 
 ## Launching
 
-- [x] Follow the recommendations in the [Best Practices for Launching your Pack][launching] guide.
+- [x] Follow the recommendations in the [Best Practices for Launching your connector][launching] guide.
 - [x] Learn about [Promotion Best Practices][promotion].
 
 

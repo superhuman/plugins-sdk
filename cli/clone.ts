@@ -1,5 +1,6 @@
 import type {ArgumentsCamelCase} from 'yargs';
 import type {Client} from '../helpers/external-api/coda';
+import {DEFAULT_MANIFEST_FILE} from './helpers';
 import {assertApiToken} from './helpers';
 import {assertPackIdOrUrl} from './helpers';
 import {confirmOrFail} from './confirm';
@@ -27,12 +28,12 @@ export async function handleClone({packIdOrUrl, apiEndpoint, apiToken, yes}: Arg
   const formattedEndpoint = formatEndpoint(apiEndpoint);
   apiToken = assertApiToken(apiEndpoint, apiToken);
 
-  const codeAlreadyExists = fs.existsSync(path.join(manifestDir, 'pack.ts'));
+  const codeAlreadyExists = fs.existsSync(path.join(manifestDir, DEFAULT_MANIFEST_FILE));
   if (codeAlreadyExists) {
     confirmOrFail({
       yes,
-      prompt: 'A pack.ts file already exists. Do you want to overwrite it? (y/N)?',
-      example: `packs clone ${packIdOrUrl} --yes`,
+      prompt: `A ${DEFAULT_MANIFEST_FILE} file already exists. Do you want to overwrite it? (y/N)?`,
+      example: `shp clone ${packIdOrUrl} --yes`,
     });
   }
 
@@ -63,7 +64,7 @@ export async function handleClone({packIdOrUrl, apiEndpoint, apiToken, yes}: Arg
     confirmOrFail({
       yes,
       prompt: 'Do you want to continue initializing with template starter code instead (y/N)?',
-      example: `packs clone ${packIdOrUrl} --yes`,
+      example: `shp clone ${packIdOrUrl} --yes`,
     });
 
     await handleInit({yes: true});
@@ -76,12 +77,12 @@ export async function handleClone({packIdOrUrl, apiEndpoint, apiToken, yes}: Arg
   await handleInit({yes: true, legacySdkAlias: true});
   storePackId(manifestDir, packId, apiEndpoint);
 
-  fs.writeFileSync(path.join(manifestDir, 'pack.ts'), sourceCode);
+  fs.writeFileSync(path.join(manifestDir, DEFAULT_MANIFEST_FILE), sourceCode);
   print(
     'Installed @codahq/packs-sdk as an alias of @superhuman/plugins-sdk. ' +
       'Migrate imports to @superhuman/plugins-sdk when convenient.',
   );
-  printAndExit(`cloned pack_id: ${packId}\nversion: ${packVersion}\nfile: pack.ts`, 0);
+  printAndExit(`cloned pack_id: ${packId}\nversion: ${packVersion}\nfile: ${DEFAULT_MANIFEST_FILE}`, 0);
 }
 
 async function maybeHandleClientError(err: any) {

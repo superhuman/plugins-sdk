@@ -4,21 +4,21 @@
     1.  Upload the code.
 
         ```sh
-        npx packs upload pack.ts
+        npx shp upload index.ts
         ```
 
 {% if kind == "agent" %}
     1.  Install the agent into your account.
 
         ```sh
-        npx packs agent install pack.ts
+        npx shp agent install index.ts
         ```
 
     1.  Open the agent's settings URL, as output by the command above.
 
     !!! info "Certain changes require reinstall"
     
-        When you install an agent the routines are copied to your instance. If you change your routines code you'll need to reinstall the agent to test it. After uploading the new Pack version, run `npx packs agent install pack.ts --reinstall`.
+        When you install an agent the routines are copied to your instance. If you change your routines code you'll need to reinstall the agent to test it. After uploading the new plugin version, run `npx shp agent install index.ts --reinstall`.
 {% endif %}
 
 === ":octicons-browser-16: Pack Studio"

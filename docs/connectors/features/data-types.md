@@ -5,7 +5,7 @@ description: Use semantic types to accurately represent data in the document.
 
 # Return data with meaningful types
 
-Pack formulas are written in JavaScript and can return standard JavaScript data types. The platform however supports a wider array of semantic types that change how the data is displayed to the user. When defining a [formula][formulas] or [schema][schemas] you must specify the type of the data being returned.
+Connector formulas are written in JavaScript and can return standard JavaScript data types. The platform however supports a wider array of semantic types that change how the data is displayed to the user. When defining a [formula][formulas] or [schema][schemas] you must specify the type of the data being returned.
 
 [View example code][samples]{ .md-button }
 
@@ -280,7 +280,7 @@ The [`Duration`][Duration] value hint represents an amount of time, rather than 
 | 0.25 days, 1 min, 15 secs   | 6 hrs 1 min 15 secs | Fractional amounts allowed.     |
 | 72000 minutes               | 50 days             | Don't use thousands separators. |
 
- Any duration value your Pack returns will be automatically converted into its most user-friendly form by Superhuman Docs. For example, `3600 seconds` will be shown to the user as **1 hr**.
+ Any duration value your connector returns will be automatically converted into its most user-friendly form by Superhuman Docs. For example, `3600 seconds` will be shown to the user as **1 hr**.
 
 ```ts
 connector.addFormula({
@@ -446,7 +446,7 @@ The [`Reference`][Reference] value hint can be used to reference a row in a sync
 
 ## Corresponding column types {:#column-types}
 
-The columns of a Superhuman Docs table are strongly typed, and the data types in the Pack SDK roughly correspond to those same types. The table below indicates the value type and value hint that corresponds to a each column type.
+The columns of a Superhuman Docs table are strongly typed, and the data types in the Plugins SDK roughly correspond to those same types. The table below indicates the value type and value hint that corresponds to a each column type.
 
 | Column type   | Supported  | Value type               | Value hint        | Options                                                                                                       |
 | ------------- | ---------- | ------------------------ | ----------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -478,7 +478,7 @@ The columns of a Superhuman Docs table are strongly typed, and the data types in
 
 [^1]: Embed isn't a column type in Superhuman Docs, but it can be used in a table or on the canvas to embed content.
 [^2]: Control column types will only render correctly in a sync table, and will not be interactive.
-[^3]: While a Pack can't return a button directly, it can provide [actions][actions] that a user can use to power their buttons.
+[^3]: While a connector can't return a button directly, it can provide [actions][actions] that a user can use to power their buttons.
 
 
 ## Formatting options

@@ -1,11 +1,11 @@
 import * as sdk from "@superhuman/plugins-sdk";
 export const connector = sdk.newConnector();
 
-// When using the fetcher, this is the domain of the API that your pack makes
-// fetcher requests to.
+// When using the fetcher, this is the domain of the API that your connector
+// makes fetcher requests to.
 connector.addNetworkDomain("baconipsum.com");
 
-// This line adds a new formula to this Pack.
+// This line adds a new formula to this connector.
 connector.addFormula({
   name: "BaconIpsum",
   description: "Returns meat-themed lorem ipsum copy.",

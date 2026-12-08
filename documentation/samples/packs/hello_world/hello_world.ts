@@ -1,15 +1,15 @@
 /*
-Start making Packs!
+Start making connectors!
 Try out the hello world sample below to create your first build.
 */
 
-// This import statement gives you access to all parts of the Packs SDK.
+// This import statement gives you access to all parts of the Plugins SDK.
 import * as sdk from "@superhuman/plugins-sdk";
 
-// This line creates your new Pack.
+// This line creates your new connector.
 export const connector = sdk.newConnector();
 
-// Here, we add a new formula to this Pack.
+// Here, we add a new formula to this connector.
 connector.addFormula({
   // This is the name that will be called in the formula builder.
   // Remember, your formula name cannot have spaces in it.

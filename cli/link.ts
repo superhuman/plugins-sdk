@@ -69,7 +69,7 @@ export async function handleLink({manifestDir, apiEndpoint, packIdOrUrl, apiToke
     confirmOrFail({
       yes,
       prompt: `Overwrite existing deploy to pack ${webEndpoint}/p/${existingPackId} with ${webEndpoint}/p/${packId} instead? (y/N): `,
-      example: `packs link ${manifestDir} ${packId} --yes`,
+      example: `shp link ${manifestDir} ${packId} --yes`,
     });
   }
 

@@ -37,8 +37,8 @@ import {joinAssistantTexts} from '../cli/agent_chat';
 import {parsePackIdOrUrl} from '../cli/link';
 import path from 'path';
 import {redactSecrets} from '../cli/agent_logs';
-import {renderAgentPackTemplate} from '../cli/agent_template';
 import sinon from 'sinon';
+import templates from '../documentation/generated/templates.json';
 import * as testingHelpers from '../testing/helpers';
 import yargs from 'yargs';
 
@@ -57,7 +57,7 @@ describe('CLI', () => {
           identity: {name: 'Other', connectorId: 42, packId: 'ignored'},
           properties: {original_name: {type: 'string', originalKey: 'original name'}},
         };
-        const manifestFile = path.join(dir, 'pack.ts');
+        const manifestFile = path.join(dir, 'index.ts');
         fs.writeFileSync(
           manifestFile,
           `export const pack = ${JSON.stringify({
@@ -204,28 +204,43 @@ describe('CLI', () => {
     });
   });
 
+  describe('generated templates', () => {
+    it('matches the sample template sources', () => {
+      const generated = fs.readJsonSync(path.join(__dirname, '../documentation/generated/templates.json'));
+      // Read the sources directly instead of importing the generator, which would make `tsc` emit a build script into
+      // `dist/` and the published package.
+      const templatesDir = path.join(__dirname, '../documentation/samples/packs/templates');
+      const expected = Object.fromEntries(
+        fs
+          .readdirSync(templatesDir, {withFileTypes: true})
+          .filter(entry => entry.isFile() && entry.name.endsWith('.ts'))
+          .map(entry => entry.name)
+          .sort()
+          .map(file => [file, fs.readFileSync(path.join(templatesDir, file), 'utf-8')]),
+      );
+      assert.deepEqual(generated, expected, 'Run `make compile` to regenerate documentation/generated/templates.json.');
+    });
+  });
+
   describe('agent template', () => {
-    it('renders an agent pack with instructions, tools, and a schedule routine', () => {
-      const template = renderAgentPackTemplate('standup-bot');
-      assert.include(template, 'export const agent = sdk.newAgent();');
-      assert.include(template, 'agent.setInstructions(');
-      assert.include(template, 'standup-bot');
-      assert.include(template, 'agent.setTools({');
-      assert.include(template, 'agent.addDefaultRoutine({');
+    it('has instructions, tools, and a schedule routine', () => {
+      assert.include(templates['agent.ts'], 'export const agent = sdk.newAgent();');
+      assert.include(templates['agent.ts'], 'agent.setInstructions(');
+      assert.include(templates['agent.ts'], 'agent.setTools({');
+      assert.include(templates['agent.ts'], 'agent.addDefaultRoutine({');
     });
 
-    it('renders a template that compiles with quotes and backslashes in the name', async () => {
-      const agentName = 'bot "the \\ builder"';
+    it('compiles into an agent with instructions', async () => {
       // The template imports the published package name, which does not resolve inside this repo,
       // so point it at the local source for the compile check. Everything else stays verbatim.
-      const template = renderAgentPackTemplate(agentName).replace('@superhuman/plugins-sdk', '../../../index');
+      const template = templates['agent.ts'].replace('@superhuman/plugins-sdk', '../../../index');
       const dir = fs.mkdtempSync(path.join(__dirname, 'packs', '.tmp-agent-template-'));
       try {
-        const manifestPath = path.join(dir, 'pack.ts');
+        const manifestPath = path.join(dir, 'index.ts');
         fs.writeFileSync(manifestPath, template);
         const {bundlePath} = await compilePackBundle({manifestPath, minify: false});
         const manifest = await importManifest<PackVersionDefinition>(bundlePath);
-        assert.equal(manifest.agent?.instructions, `You are ${agentName}. Keep replies short.`);
+        assert.isNotEmpty(manifest.agent?.instructions);
       } finally {
         fs.removeSync(dir);
       }
@@ -318,7 +333,7 @@ describe('CLI', () => {
     const args = {
       _: [],
       $0: 'packs',
-      manifestPath: '/tmp/pack.ts',
+      manifestPath: '/tmp/index.ts',
       prompt: 'hello',
       agentInstanceId: 'agent-1',
       apiToken: 'token',
@@ -591,7 +606,7 @@ describe('CLI', () => {
       const {agentInstanceId: _agentInstanceId, ...withoutFlag} = args;
       await handleAgentChat(withoutFlag);
       sinon.assert.calledOnce(fetchStub);
-      sinon.assert.calledOnceWithMatch(exitStub, 'packs agent install pack.ts');
+      sinon.assert.calledOnceWithMatch(exitStub, 'shp agent install index.ts');
     });
 
     it('does not suggest install when the lookup 404 is not a missing instance', async () => {
@@ -601,7 +616,7 @@ describe('CLI', () => {
       await handleAgentChat(withoutFlag);
       const message = String(exitStub.firstCall.args[0]);
       assert.include(message, 'Could not look up the installed agent.');
-      assert.notInclude(message, 'packs agent install pack.ts');
+      assert.notInclude(message, 'shp agent install index.ts');
     });
 
     it('tells you to pass the instance id when lookup is not deployed', async () => {

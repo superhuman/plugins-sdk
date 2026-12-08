@@ -1,16 +1,16 @@
 ---
 nav: Overview
-description: The support channels that exist for the Pack SDK.
+description: The support channels that exist for the Plugins SDK.
 ---
 
 # How to get help
 
-We use a mixture of different platforms to provide support to Pack makers, so review the options below to determine the best way to get help.
+We use a mixture of different platforms to provide you support, so review the options below to determine the best way to get help.
 
 
 ## Quick questions
 
-For general questions about Packs, or advice on how to build them, we recommend you post in the [Superhuman Community "Making Packs" category][community_packs]. Superhumans actively monitor the community and answer questions, as well as other Pack makers that have experience with the platform. Posting questions and answers in a public forum helps build up a knowledge base of information that helps everyone.
+For general questions about plugins, or advice on how to build them, we recommend you post in the [Superhuman Community "Making Packs" category][community_packs]. Superhumans actively monitor the community and answer questions, as well as other developers that have experience with the platform. Posting questions and answers in a public forum helps build up a knowledge base of information that helps everyone.
 
 [Search existing questions][community_search]{: .md-button}
 [Post a new question][community_post]{: .md-button .md-button--primary}
@@ -18,16 +18,16 @@ For general questions about Packs, or advice on how to build them, we recommend 
 
 ## In-depth discussion
 
-For a deeper discussion about the specific challenges you are dealing with, we recommend booking a slot during the [Packs Office Hours][office_hours]. You'll get one-on-one time with a Developer Advocate to explore new Pack ideas, talk through an issue, or share your screen and do some live debugging.
+For a deeper discussion about the specific challenges you are dealing with, we recommend booking a slot during the [plugins Office Hours][office_hours]. You'll get one-on-one time with a Developer Advocate to explore new plugin ideas, talk through an issue, or share your screen and do some live debugging.
 
 [Book now][office_hours]{: .md-button .md-button--primary}
 
 
 ## Problems or bugs
 
-If you are experiencing a problem with your Pack or have identified a bug you can reach out to the support team. Send an email to [care@superhuman.com][support_email], and include the following information:
+If you are experiencing a problem with your plugin or have identified a bug you can reach out to the support team. Send an email to [care@superhuman.com][support_email], and include the following information:
 
-- The URL of your Pack in the Pack Studio.
+- The URL of your plugin in the Pack Studio.
 - The URL of a doc where the error occurred (make sure to [share it with support][hc_share]).
 - Any relevant error messages or snippets of code.
 
@@ -38,7 +38,7 @@ If you are experiencing a problem with your Pack or have identified a bug you ca
 
 <a name="network-domains"></a><!-- Keep for backwards compatibility -->
 
-Certain Pack features are restricted by default and require approval before you can use them. The platform enforces these restrictions when you attempt to create a new version of your Pack. This means you can test your Pack locally using the CLI, but will need to have the approval granted before you can test in a real doc.
+Certain plugin features are restricted by default and require approval before you can use them. The platform enforces these restrictions when you attempt to create a new version of your plugin. This means you can test your plugin locally using the CLI, but will need to have the approval granted before you can test in a real doc.
 
 The following features require approval:
 
@@ -47,7 +47,7 @@ The following features require approval:
 - Using [`Custom` authentication][authentication_custom_tokens].
 - Increase the [maximum response size][errors_max_fetcher_response_size] for fetch requests.
 
-To request approval please fill out the form linked below. Ensure you are signed in with the same Superhuman account you are using to develop the Pack. We'll review your request and respond with a decision within a few business days.
+To request approval please fill out the form linked below. Ensure you are signed in with the same Superhuman account you are using to develop the plugin. We'll review your request and respond with a decision within a few business days.
 
 [Request approval][network_domains_form]{: .md-button .md-button--primary}
 

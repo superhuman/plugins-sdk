@@ -292,7 +292,7 @@ export async function executeFormulaOrSyncFromCLI({
       if (!vm && !isSourceMapsEnabled()) {
         print(`
 Enable the Node flag --enable-source-maps to get an accurate stack trace. For example:
-NODE_OPTIONS="--enable-source-maps" npx packs execute ...`);
+NODE_OPTIONS="--enable-source-maps" npx shp execute ...`);
       }
     } else {
       // Just print the error message.
@@ -338,7 +338,7 @@ function invert<K extends string | number | symbol, V extends string | number | 
  *
  * We will only return at most a single command across these two types
  *
- * @param manifest The manifest of the pack.
+ * @param manifest The manifest of the plugin.
  * @param formulaNameInput The formula name with a chained command.
  * @returns The formula specification and the chained command.
  */
@@ -697,7 +697,7 @@ export async function executeFormulaOrSyncWithRawParams<T extends FormulaSpecifi
  * will be run in a completely isolated environment, with absolutely no sharing
  * of state or global variables between iterations.
  *
- * For now, use `packs execute --vm` to simulate that level of isolation.
+ * For now, use `shp execute --vm` to simulate that level of isolation.
  */
 export async function executeSyncFormula(
   packDef: BasicPackDefinition,
@@ -782,7 +782,7 @@ export async function executeSyncFormula(
  * will be run in a completely isolated environment, with absolutely no sharing
  * of state or global variables between iterations.
  *
- * For now, use `packs execute --vm` to simulate that level of isolation.
+ * For now, use `shp execute --vm` to simulate that level of isolation.
  * @deprecated Use {@link executeSyncFormula} instead.
  */
 export async function executeSyncFormulaFromPackDef(
@@ -1050,7 +1050,7 @@ class DeveloperError extends Error {
  * @param formulaSpecification The formula specification we want to run, should be a Sync formula
  * @param chainedCommand The chained command to run after the formula specification.
  * @param params The params to pass to the formula
- * @param manifest The manifest of the pack
+ * @param manifest The manifest of the plugin
  * @param executionContext The execution context
  * @param vm Whether to run in a VM
  * @param bundleSourceMapPath The source map path
@@ -1131,7 +1131,7 @@ async function executeSyncFormulaWithOptionalChaining({
  * @param formulaSpecification The formula specification we want to run, should be a Sync formula
  * @param chainedCommand The chained command to run after the formula specification.
  * @param params The params to pass to the formula
- * @param manifest The manifest of the pack
+ * @param manifest The manifest of the plugin
  * @param executionContext The execution context
  * @param bundleSourceMapPath The source map path
  * @param bundlePath The bundle path
@@ -1232,7 +1232,7 @@ async function executeSyncFormulaWithContinuations({
  *
  * @param formulaSpecification The formula specification we want to run, should be a GetPermissions formula
  * @param params The params to pass to the formula
- * @param manifest The manifest of the pack
+ * @param manifest The manifest of the plugin
  * @param executionContext The execution context *of the sync loop*. We clone this for the getPermissions loop
  *   to avoid polluting the continuation on the sync loop.
  * @param vm Whether to run in a VM
@@ -1302,7 +1302,7 @@ async function executeGetPermissionsFormulaWithContinuations({
  *    the chained command on.
  * @param chainedCommand The chained command to run after the formula specification.
  * @param params The params to pass to the formula
- * @param manifest The manifest of the pack
+ * @param manifest The manifest of the plugin
  * @param executionContext The execution context
  * @param vm Whether to run in a VM
  * @param bundleSourceMapPath The source map path

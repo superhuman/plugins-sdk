@@ -13,6 +13,7 @@ site/
 node_modules
 artifacts
 dist/test
+dist/documentation/scripts
 yarn-error.log
 local-docs
 site

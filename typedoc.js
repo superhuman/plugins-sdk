@@ -1,7 +1,7 @@
 // Typedoc settings.
 // See: https://typedoc.org/options/
 module.exports = {
-  name: 'Pack SDK Reference',
+  name: 'Plugins SDK Reference',
   excludeExternals: true,
   excludePrivate: true,
   excludeProtected: true,

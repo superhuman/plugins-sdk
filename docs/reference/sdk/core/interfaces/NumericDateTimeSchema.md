@@ -48,7 +48,7 @@ Only applies when this is used as a sync table property.
 
 A explanation of this object schema property shown to the user in the UI.
 
-If your pack has an object schema with many properties, it may be useful to
+If your plugin has an object schema with many properties, it may be useful to
 explain the purpose or contents of any property that is not self-evident.
 
 #### Inherited from

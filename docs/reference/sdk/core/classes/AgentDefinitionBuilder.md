@@ -60,7 +60,7 @@ If this list is empty, none are configured. Go's built-in platform features rema
 > `readonly` `optional` **defaultRoutines**: readonly `object`[]
 
 See [ComponentVersionDefinition.defaultRoutines](../interfaces/ComponentVersionDefinition.md#defaultroutines). Set via [addDefaultRoutine](#adddefaultroutine).
-Mail triggers here name their event `mailEventType`, as in an uploaded pack.
+Mail triggers here name their event `mailEventType`, as in an uploaded plugin.
 
 ***
 

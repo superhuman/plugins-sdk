@@ -13,7 +13,7 @@ search:
 
 > **newPack**(`definition?`): [`PackDefinitionBuilder`](../classes/PackDefinitionBuilder.md)
 
-Creates a new skeleton pack definition that can be added to.
+Creates a new skeleton plugin definition that can be added to.
 
 ## Deprecated
 

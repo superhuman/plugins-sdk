@@ -1,14 +1,14 @@
 ---
 nav: Overview
-description: A connector is a Pack that brings another application's data and actions into Superhuman.
+description: A connector is a plugin that brings another application's data and actions into Superhuman.
 cSpell:words: add-ons
 ---
 
 # What are connectors?
 
-A connector is a Pack that extends Superhuman with new capabilities, most often by integrating with an external application or service.
+A connector is a plugin that extends Superhuman with new capabilities, most often by integrating with an external application or service.
 
-What other platforms call plugins, add-ons, or extensions, we call "Packs". A Pack is how you extend Superhuman with your own code. A Pack can also be an [agent][agents], which uses connectors to do work in :superhuman-go: Go. This guide covers connectors.
+A plugin is how you extend Superhuman with your own code. A plugin can be a connector or an [agent][agents]. An agent uses connectors to do work in :superhuman-go: Go. This guide covers connectors.
 
 Anyone can build a connector, and you can use it yourself, share it with your team, or publish it to the world. Connectors are built using our TypeScript SDK, uploaded to our servers, and run within Superhuman products.
 
@@ -20,7 +20,7 @@ The following Superhuman products support connectors today:
 - **:superhuman-go: Go** - The connector gives Go tools and knowledge it can use to answer questions and complete tasks.
 - **:superhuman-docs: Docs** - The connector adds new building blocks that you use directly in a doc to build something more powerful.
 
-A single connector serves both products. If you already have a Pack built for :superhuman-docs: Docs, see the [Superhuman Go guide][migration_go] for how to make it work well in :superhuman-go: Go.
+A single connector serves both products. If you already have a connector built for :superhuman-docs: Docs, see the [Superhuman Go guide][migration_go] for how to make it work well in :superhuman-go: Go.
 
 A connector is assembled from building blocks, which support different features and usage patterns in each product.
 
@@ -34,18 +34,18 @@ A connector is assembled from building blocks, which support different features 
 | [Column formats][column_formats] | Change how values in a table column are displayed | | :material-check: |
 
 
-## How do Packs work?
+## How do plugins work?
 
-Each Pack is its own [serverless application][wikipedia_serverless], fully managed and run by the platform. A Pack is a different shape from a typical web application, and much of what you would normally build or operate yourself is handled for you.
+Each plugin is its own [serverless application][wikipedia_serverless], fully managed and run by the platform. A plugin is a different shape from a typical web application, and much of what you would normally build or operate yourself is handled for you.
 
-| Aspect | How it works in a Pack |
+| Aspect | How it works in a plugin |
 | --- | --- |
 | **Hosting** | Fully managed and serverless. You upload a version and the platform runs it. |
 | **Language and runtime** | TypeScript, executed in a sandbox compatible with the [ES2022 standard][mdn_ecmascript]. Browser and Node globals like `window` and `fs` aren't available. |
 | **Dependencies** | Install [npm libraries][libraries] when building with the CLI. Many aren't compatible with the custom runtime or network interface. |
-| **User interface** | Packs don't ship their own UI. Building blocks appear through each product's existing interfaces, which affects how you [design][design] them. |
-| **Data access** | A Pack only receives the parameters that the building block asked for, and can't otherwise read a user's data in Superhuman. |
-| **Storage** | Packs are stateless and have no database of their own. [Sync table][sync_tables] records are stored by Superhuman, and everything else stays in the API you connect to. |
+| **User interface** | Plugins don't ship their own UI. Building blocks appear through each product's existing interfaces, which affects how you [design][design] them. |
+| **Data access** | A plugin only receives the parameters that the building block asked for, and can't otherwise read a user's data in Superhuman. |
+| **Storage** | Plugins are stateless and have no database of their own. [Sync table][sync_tables] records are stored by Superhuman, and everything else stays in the API you connect to. |
 | **Authentication** | Declare the [type of authentication][authentication] your API needs, and the platform runs the sign-in flow, stores the tokens, and applies them to your requests. Your code never sees the raw credentials. Users connect an account once and it's available to them in every product. |
 | **Networking** | Outbound HTTP through the built-in [fetcher][fetcher], which handles encoding and attaches credentials automatically. |
 | **Caching** | HTTP responses and tool results are [cached][caching] by default, with a TTL you control. |
@@ -53,20 +53,20 @@ Each Pack is its own [serverless application][wikipedia_serverless], fully manag
 | **Testing** | Run building blocks on your own machine with the CLI, or [test][testing] a version live before releasing it. |
 
 
-## Who can use a Pack?
+## Who can use a connector?
 
-A Pack is private to you until you decide otherwise. You can keep it for your own use, share it with your team, or [publish it][publishing] so that anyone can install it. Publishing publicly involves a review first, after which your Pack is listed in the [Superhuman Store][go_store] or [Superhuman Docs Gallery][gallery_packs], where users can discover and install it.
+A connector is private to you until you decide otherwise. You can keep it for your own use, share it with your team, or [publish it][publishing] so that anyone can install it. Publishing publicly involves a review first, after which your connector is listed in the [Superhuman Store][go_store] or [Superhuman Docs Gallery][gallery_packs], where users can discover and install it.
 
 
-## How do you build a Pack?
+## How do you build a connector?
 
-Packs are written in TypeScript, and you can build them with your own toolchain or entirely in the browser.
+Connectors are written in TypeScript, and you can build them with your own toolchain or entirely in the browser.
 
 Most developers work locally with the [command line tool][cli], using the editor, tooling, and version control they already have. You can run your connector on your own machine to verify it's working, then upload a new version to the Superhuman servers.
 
-The [Pack Studio][quickstart_web] is a browser-based alternative that bundles the editor, build, and deploy steps together, with nothing to install. It's a quick way to prototype, and a Pack that starts there can be moved into a local project later.
+The [Pack Studio][quickstart_web] is a browser-based alternative that bundles the editor, build, and deploy steps together, with nothing to install. It's a quick way to prototype, and a connector that starts there can be moved into a local project later.
 
-Either way, there's a library of [examples][samples] covering every major part of the SDK, and a [community][community] of Pack makers to ask when you get stuck.
+Either way, there's a library of [examples][samples] covering every major part of the SDK, and a [community][community] of developers to ask when you get stuck.
 
 [Get started with the CLI][quickstart_cli]{ .md-button .md-button--primary }
 [Get started in the browser][quickstart_web]{ .md-button }

@@ -21,10 +21,10 @@ After a connector is installed, you can access its settings by:
 Alternatively, you can open the following URL in your browser:
 
 ```
-https://docs.superhuman.com/go/agent/setup/{PACK_ID}
+https://docs.superhuman.com/go/agent/setup/{PLUGIN_ID}
 ```
 
-Replace `{PACK_ID}` with the ID of the Pack containing the connector.
+Replace `{PLUGIN_ID}` with the ID of the plugin containing the connector.
 
 
 ### Agent developer settings {:#agent-go}
@@ -32,10 +32,10 @@ Replace `{PACK_ID}` with the ID of the Pack containing the connector.
 After an agent is installed, you can find its developer settings by opening the following URL in your browser:
 
 ```
-https://docs.superhuman.com/go/agent/setup/{PACK_ID}
+https://docs.superhuman.com/go/agent/setup/{PLUGIN_ID}
 ```
 
-Replace `{PACK_ID}` with the ID of the Pack containing the agent.
+Replace `{PLUGIN_ID}` with the ID of the plugin containing the agent.
 
 
 ### Active writing agents {:#agents-for-writing}

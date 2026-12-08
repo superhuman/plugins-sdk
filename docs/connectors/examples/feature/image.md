@@ -9,7 +9,7 @@ note: |-
 
 # Images &amp; file examples
 
-Packs have native support for accepting images and files as parameters and returning them as results, always passed as URLs. Packs can either return a "live" URL to a hosted image (`ImageReference`) or a temporary URL that the platform should upload to the doc (`ImageAttachment`). The utility provided at `content.temporaryBlobStorage` can be used to save private images to a temporary location for later upload, which can be used in conjunction with the `ImageAttachment` hint type to permanently ingest an image resource using the temporary URL. Packs also provide support for embedded SVGs, including support for dark mode.
+Connectors have native support for accepting images and files as parameters and returning them as results, always passed as URLs. Connectors can either return a "live" URL to a hosted image (`ImageReference`) or a temporary URL that the platform should upload to the doc (`ImageAttachment`). The utility provided at `content.temporaryBlobStorage` can be used to save private images to a temporary location for later upload, which can be used in conjunction with the `ImageAttachment` hint type to permanently ingest an image resource using the temporary URL. Connectors also provide support for embedded SVGs, including support for dark mode.
 
 
 [Learn More](../../features/images.md){ .md-button }
@@ -40,8 +40,8 @@ connector.addFormula({
   resultType: sdk.ValueType.Number,
   execute: async function ([imageUrl], context) {
     // Throw an error if the image isn't Superhuman-hosted. Image URL
-    // columns can contain images on any domain, but by default Packs can only
-    // access image attachments hosted on codahosted.io.
+    // columns can contain images on any domain, but by default connectors can
+    // only access image attachments hosted on codahosted.io.
     if (!imageUrl.match(HostedImageUrlRegex)) {
       throw new sdk.UserVisibleError("Not compatible with Image URL columns.");
     }
@@ -113,7 +113,7 @@ connector.addNetworkDomain("cataas.com");
 {% endraw %}
 ```
 ## Image result from temporary URL
-A formula that returns an image uploaded to &#x60;temporaryBlobStorage&#x60;. This sample returns a random avatar using an API that returns SVG code used to generate an avatar. You could also imagine procedurally generating a SVG or image in your packs code and uploading it to &#x60;temporaryBlobStorage&#x60;.
+A formula that returns an image uploaded to &#x60;temporaryBlobStorage&#x60;. This sample returns a random avatar using an API that returns SVG code used to generate an avatar. You could also imagine procedurally generating a SVG or image in your connector code and uploading it to &#x60;temporaryBlobStorage&#x60;.
 
 ```ts
 {% raw %}
@@ -652,7 +652,8 @@ connector.setUserAuthentication({
 });
 
 // Allow access to the Google domains.
-// Note: Using multiple domains in a Pack requires approval from Superhuman.
+// Note: Using multiple domains in a connector requires approval from
+// Superhuman.
 connector.addNetworkDomain("googleapis.com");
 connector.addNetworkDomain("docs.google.com");
 connector.addNetworkDomain("googleusercontent.com");

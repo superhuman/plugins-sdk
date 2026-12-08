@@ -1,27 +1,27 @@
 ---
 nav: Superhuman Go
-description: Information on how to update an existing Pack to work with Superhuman Go.
+description: Information on how to update an existing connector to work with Superhuman Go.
 ---
 
-# Update your Packs to work with Superhuman Go
+# Update your connectors to work with Superhuman Go
 
-If you've already built a Pack for Superhuman Docs, the good news is that it can also work as a connector in Superhuman Go.
+If you've already built a connector for Superhuman Docs, the good news is that it can also work in Superhuman Go.
 
 {{screenshot("images/agent_upgrade.png", "A screenshot of the action confirmation UX.")}}
 
-In the screenshot above, you can see a user accessing data from the [Weather Pack][weather_pack], which hasn't had any code changes. The LLM knows all the formulas and actions in the Pack, calls them as needed, and displays the results in a human-friendly way.
+In the screenshot above, you can see a user accessing data from the [Weather connector][weather_pack], which hasn't had any code changes. The LLM knows all the formulas and actions in the connector, calls them as needed, and displays the results in a human-friendly way.
 
-How well your Pack works in :superhuman-go: Go can vary, so the main task is to test it there and update it as needed to ensure a great user experience.
+How well your connector works in :superhuman-go: Go can vary, so the main task is to test it there and update it as needed to ensure a great user experience.
 
 
 ## Recommended updates
 
-There aren't strict requirements for your Pack to work in :superhuman-go: Go, but there are common patterns. Below is a list of updates to consider.
+There aren't strict requirements for your connector to work in :superhuman-go: Go, but there are common patterns. Below is a list of updates to consider.
 
 
 ### Remove doc-specific language
 
-Packs used to only run in :superhuman-docs: Docs, but now they can also run in :superhuman-go: Go. Update your Pack to remove doc-specific language, including:
+Connectors used to only run in :superhuman-docs: Docs, but now they can also run in :superhuman-go: Go. Update your connector to remove doc-specific language, including:
 
 - Building block descriptions
     - "Syncs your tasks to your doc"
@@ -48,7 +48,7 @@ See the [Indexing guide][indexing] for more information on adding indexing featu
 
 ## Adding features for Superhuman Go only
 
-During this process, you may need to adjust your Pack to work better with the LLM. You'll want to avoid breaking the experience for existing users of your Pack, and there are tactics to do so.
+During this process, you may need to adjust your connector to work better with the LLM. You'll want to avoid breaking the experience for existing users of your connector, and there are tactics to do so.
 
 
 ### Hidden formulas {: #hidden}
@@ -56,7 +56,7 @@ During this process, you may need to adjust your Pack to work better with the LL
 You can add a new formula just for the LLM to use by adding `isExperimental: true` to the definition. These won't be displayed to users in docs, but will be made available to the LLM to call.
 
 ```{.ts hl_lines="6-7"}
-pack.addFormula({
+connector.addFormula({
   name: "GetWorkspaceId",
   description: "Gets the ID of the user's workspace.",
   parameters: [],
@@ -75,7 +75,7 @@ pack.addFormula({
 The LLM uses the formula and parameter descriptions to understand how to use them, but sometimes the LLM needs more information to call them reliably. You can provide an alternate description just for the LLM to use by setting the `instructions` field on the formula or parameter.
 
 ```{.ts hl_lines="4-9 15-19"}
-pack.addFormula({
+connector.addFormula({
   name: "CreateContact",
   description: "Creates a new contact.",
   instructions: `
@@ -112,7 +112,7 @@ Since sync tables are limited to 10,000 rows in docs, you may have added paramet
 This can be done by setting the field [`ingestionSuggestedValue`][ingestionsuggestedvalue] on the parameter. This suggested value will only be used in the Superhuman Go setup UI.
 
 ```{.ts hl_lines="12"}
-pack.addSyncTable({
+connector.addSyncTable({
   name: "Tickets",
   // ...
   formula: {
@@ -139,7 +139,7 @@ pack.addSyncTable({
 While uncommon, there may be times when you want to adjust the logic in your code depending on whether it's running in a doc or in Superhuman Go. You can do that by looking at the [InvocationSource][invocationsource] value in the [`context.invocationLocation.source`][source].
 
 ```ts
-pack.addFormula({
+connector.addFormula({
   name: "SendEmail",
   // ...
   execute: async function (args, context) {
@@ -164,7 +164,7 @@ pack.addFormula({
 
 ## Known limitations
 
-Currently, some Pack features don't work in Superhuman Go.
+Currently, some connector features don't work in Superhuman Go.
 
 - [parameter `autocomplete`][autocomplete] - The LLM can't see the possible autocomplete values for a parameter. If the list of possible values is small, include them in the parameter description.
 - [`vararg` parameters][vararg] - The LLM can't set `vararg` parameters. As a workaround, add a [hidden formula](#hidden) that uses a JSON string parameter instead.

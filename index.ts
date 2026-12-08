@@ -1,6 +1,6 @@
 /**
- * The core components of the Pack SDK. These functions and types are used to
- * define your Pack, its building blocks, and their logic.
+ * The core components of the Plugins SDK. These functions and types are used to
+ * define your plugin, its building blocks, and their logic.
  *
  * This module is imported using the following code:
  *
