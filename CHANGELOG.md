@@ -4,6 +4,8 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-08
+
 ### Changed
 
 - The CLI has been renamed to `shp`. The previous `packs` command continues to function for backwards compatibility.
@@ -1283,7 +1285,8 @@ await myHelper(context);
 
 - Beginning of alpha versioning.
 
-[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.23.1...HEAD
+[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.24.0...HEAD
+[1.24.0]: https://github.com/superhuman/plugins-sdk/compare/v1.23.1...v1.24.0
 [1.23.1]: https://github.com/superhuman/plugins-sdk/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/superhuman/plugins-sdk/compare/v1.22.0...v1.23.0
 [1.22.0]: https://github.com/superhuman/plugins-sdk/compare/v1.21.0...v1.22.0
