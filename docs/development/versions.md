@@ -13,11 +13,11 @@ Versions are like checkpoints for your code, and represent a unique build of you
 
 A new version is created when:
 
-- You press the **Build** button in the Pack Studio web editor, and the build completes successfully.
+- You press the **Build** button in the Plugin Studio web editor, and the build completes successfully.
 - You run `npx shp upload` using the plugins CLI.
 
 !!! info "Many plugin versions"
-    When working in the Pack Studio web editor the only way to test your code is to build it and try it out, therefore it's not uncommon to accumulate many plugin versions. While this may feel messy, rest assured it has no impact on how your plugin looks or works.
+    When working in the Plugin Studio web editor the only way to test your code is to build it and try it out, therefore it's not uncommon to accumulate many plugin versions. While this may feel messy, rest assured it has no impact on how your plugin looks or works.
 
 
 ### Version numbers
@@ -42,7 +42,7 @@ There are some restrictions to the version numbers you can select however:
 
 ### Version history {: #history}
 
-The **History** section in the Pack Studio shows a log of all past versions of your code, including when they were created and by who. For each version you can also download the code at that checkpoint or restore it.
+The **History** section in the Plugin Studio shows a log of all past versions of your code, including when they were created and by who. For each version you can also download the code at that checkpoint or restore it.
 
 {{screenshot("images/versions_restore.png", "Version history of a plugin")}}
 
@@ -58,15 +58,15 @@ Releases are used to determine which version of your plugin should be made avail
 
 A new release is created when:
 
-- You click the **Release** button in the Pack Studio web editor.
-- You click the **Release version** option in the **History** tab of the Pack Studio.
+- You click the **Release** button in the Plugin Studio web editor.
+- You click the **Release version** option in the **History** tab of the Plugin Studio.
 - You run the `npx shp release` command using the plugins CLI.
 
 Each release is just a pointer to an existing plugin version, so to release new code you must create a version first and then release it. Additionally, each new release must use a newer version than that of the current release.
 
 ### Corresponding versions
 
-To determine which version of your plugin a given release corresponds to, visit the **History** section of the Pack Studio. Release numbers will be displayed next to their corresponding version, and the **Released** tab can be used to filter the versions to just those that were released.
+To determine which version of your plugin a given release corresponds to, visit the **History** section of the Plugin Studio. Release numbers will be displayed next to their corresponding version, and the **Released** tab can be used to filter the versions to just those that were released.
 
 {{screenshot("images/versions_releases.png", "Versions tagged with release")}}
 

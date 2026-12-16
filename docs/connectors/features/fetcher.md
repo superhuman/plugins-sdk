@@ -458,7 +458,7 @@ If there isn't enough time left for a retry (it would exceed the 1 minute execut
 
 ### From your connector
 
-There are cases where you may want to enforce your own rate limit, for example if you are calling an expensive API. To configure these, open the Pack Studio and click on **Settings** > **Add rate limits**.
+There are cases where you may want to enforce your own rate limit, for example if you are calling an expensive API. To configure these, open the Plugin Studio and click on **Settings** > **Add rate limits**.
 
 {{screenshot("images/rate_limits.png", "Rate limit dialog.")}}
 

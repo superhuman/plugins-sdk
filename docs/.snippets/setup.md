@@ -36,16 +36,16 @@
         npx shp create index.ts --name "{{ pack_name }}"
         ```
 
-        This prints the Pack Studio URL and writes the new plugin's ID to `.coda-pack.json`.
+        This prints the Plugin Studio URL and writes the new plugin's ID to `.coda-pack.json`.
 
-=== ":octicons-browser-16: Pack Studio"
+=== ":octicons-browser-16: Plugin Studio"
 
-    The Pack Studio is the code editor built into Superhuman Docs, and there's nothing to install.
+    The Plugin Studio is the code editor built into Superhuman Docs, and there's nothing to install.
 
-    1.  Open <https://pack.new> to [create a new Pack][navigation_create_pack]{ data-preview }.
+    1.  Open <https://pack.new> to [create a new plugin][navigation_create_pack]{ data-preview }.
 
     1.  Choose to start from scratch rather than from one of the examples.
 
-    1.  Click the Pack name **Untitled Pack** in the upper left and change it to "{{ pack_name }}".
+    1.  Click the plugin name **Untitled Pack** in the upper left and change it to "{{ pack_name }}".
 
 [navigation_create_pack]: /support/navigation.md#create-pack

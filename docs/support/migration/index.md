@@ -10,7 +10,7 @@ While the Superhuman team strives to maintain backwards compatibility between SD
 
 ## Updating your SDK version
 
-The Pack Studio web editor always uses the latest release of the SDK when building plugins. To update your plugin to a new version of the SDK simply press the **Build** button to rebuild your plugin.
+The Plugin Studio web editor always uses the latest release of the SDK when building plugins. To update your plugin to a new version of the SDK simply press the **Build** button to rebuild your plugin.
 
 If you use the plugins CLI you'll need to manually update the SDK when a new version is released. To do so, run the command:
 
@@ -31,7 +31,7 @@ npx shp upload index.ts
 
 To determine if you are using a deprecated SDK feature:
 
-- If you build in the Pack Studio web editor, press the **Build** button to rebuild your plugin.
+- If you build in the Plugin Studio web editor, press the **Build** button to rebuild your plugin.
 - If you build using the plugins CLI, run the `shp validate` command on your plugin:
     ```shell
     npx shp validate index.ts

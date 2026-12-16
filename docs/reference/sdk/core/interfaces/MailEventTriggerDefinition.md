@@ -21,7 +21,7 @@ The user's mailbox is bound at install.
 
 ### eventType
 
-> **eventType**: [`MailEventType`](../enumerations/MailEventType.md)
+> **eventType**: [`MessageReceived`](../enumerations/MailEventType.md#messagereceived) \| [`MessageSent`](../enumerations/MailEventType.md#messagesent)
 
 The mail event that fires the trigger.
 

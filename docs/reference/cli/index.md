@@ -183,7 +183,7 @@ Build your Pack locally (not required; for debugging purposes only)
 
 ## clone
 
-Clone an existing Pack that was created using Pack Studio
+Clone an existing Pack that was created using Plugin Studio
 
 **Usage:** `shp clone <packIdOrUrl>`
 
@@ -449,7 +449,7 @@ Read Pack settings
 
 ## settings update
 
-Update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Pack Studio.
+Update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Plugin Studio.
 
 **Usage:** `shp settings update [manifestFile]`
 
@@ -491,12 +491,12 @@ Update the Pack listing fields used in the Superhuman Store and Go. To change th
     **Type:** string
 
 `--tagline`
-:   Tagline shown in Superhuman Go. When unset, Go uses --description, and connectors then fall back to the Docs tagline set in Pack Studio.
+:   Tagline shown in Superhuman Go. When unset, Go uses --description, and connectors then fall back to the Docs tagline set in Plugin Studio.
 
     **Type:** string
 
 `--description`
-:   Description shown in Superhuman Go. When unset, connectors fall back to the Docs description set in Pack Studio. Use an empty string to clear it.
+:   Description shown in Superhuman Go. When unset, connectors fall back to the Docs description set in Plugin Studio. Use an empty string to clear it.
 
     **Type:** string
 

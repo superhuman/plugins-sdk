@@ -185,6 +185,7 @@ import * as sdk from "@superhuman/plugins-sdk";
 - [StringEmbedSchema](interfaces/StringEmbedSchema.md)
 - [StringTimeSchema](interfaces/StringTimeSchema.md)
 - [StringWithOptionsSchema](interfaces/StringWithOptionsSchema.md)
+- [SuggestedAction](interfaces/SuggestedAction.md)
 - [SuggestedPrompt](interfaces/SuggestedPrompt.md)
 - [SyncBase](interfaces/SyncBase.md)
 - [SyncCompletionMetadata](interfaces/SyncCompletionMetadata.md)

@@ -1,6 +1,7 @@
 import type {AWSAccessKeyAuthentication} from './types';
 import type {AWSAssumeRoleAuthentication} from './types';
 import type {AgentDefinition} from './types';
+import type {AgentMemory} from './types';
 import type {Authentication} from './types';
 import type {AuthenticationType} from './types';
 import type {CodaApiBearerTokenAuthentication} from './types';
@@ -13,6 +14,7 @@ import type {FormulaMetadata} from './api';
 import type {GoogleDomainWideDelegationAuthentication} from './types';
 import type {GoogleServiceAccountAuthentication} from './types';
 import type {HeaderBearerTokenAuthentication} from './types';
+import type {MemoryStore} from './types';
 import type {MetadataFormulaMetadata} from './api';
 import type {MultiHeaderTokenAuthentication} from './types';
 import type {MultiQueryParamTokenAuthentication} from './types';
@@ -77,7 +79,16 @@ export type SkillMetadata = Omit<Skill, 'prompt'>;
  * @internal
  * @hidden
  */
-export type AgentMetadata = Omit<AgentDefinition, 'instructions' | 'firstRunSetup'>;
+export type AgentMetadata = Omit<AgentDefinitionMetadata, 'instructions' | 'firstRunSetup'>;
+
+/** @hidden The stored category contract used by Docs. */
+export type MemoryStoreMetadata = Omit<MemoryStore, 'captureInstructions'> & {capturePrompt?: string};
+
+/** @hidden Memory configuration as uploaded to Docs. */
+export type AgentMemoryMetadata = Omit<AgentMemory, 'stores'> & {stores?: MemoryStoreMetadata[]};
+
+/** @hidden Agent configuration as uploaded to Docs. */
+export type AgentDefinitionMetadata = Omit<AgentDefinition, 'memory'> & {memory?: false | AgentMemoryMetadata};
 
 /** @hidden */
 export type PostSetupMetadata = Omit<PostSetup, 'getOptions' | 'getOptionsFormula'> & {
@@ -166,8 +177,9 @@ export type PackVersionMetadata = ComponentVersionMetadata;
 /** @hidden */
 export type ComponentVersionMetadata = Omit<
   PackVersionDefinition,
-  'formulas' | 'formats' | 'defaultAuthentication' | 'syncTables'
+  'formulas' | 'formats' | 'defaultAuthentication' | 'syncTables' | 'agent'
 > & {
+  agent?: AgentDefinitionMetadata;
   formulas: FormulaMetadata[];
   /**
    * Shared resources for top-level formula UIs.

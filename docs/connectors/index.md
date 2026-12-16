@@ -64,7 +64,7 @@ Connectors are written in TypeScript, and you can build them with your own toolc
 
 Most developers work locally with the [command line tool][cli], using the editor, tooling, and version control they already have. You can run your connector on your own machine to verify it's working, then upload a new version to the Superhuman servers.
 
-The [Pack Studio][quickstart_web] is a browser-based alternative that bundles the editor, build, and deploy steps together, with nothing to install. It's a quick way to prototype, and a connector that starts there can be moved into a local project later.
+The [Plugin Studio][quickstart_web] is a browser-based alternative that bundles the editor, build, and deploy steps together, with nothing to install. It's a quick way to prototype, and a connector that starts there can be moved into a local project later.
 
 Either way, there's a library of [examples][samples] covering every major part of the SDK, and a [community][community] of developers to ask when you get stuck.
 

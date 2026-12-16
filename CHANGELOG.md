@@ -14,15 +14,7 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [1.23.1] - 2026-12-02
 
-### Changed
-
-- Various dependency bumps.
-
 ## [1.23.0] - 2026-11-30
-
-### Added
-
-- Connectors can call `addSuggestedAction()`, which takes the same fields as an agent and an optional `contextual` flag for an action that needs on-screen content. This is early access. An agent or connector can have at most three suggested actions, and a fourth call throws.
 
 ### Deprecated
 
@@ -44,7 +36,7 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ### Added
 
-- Agent authoring with `newAgent()` is now part of the public SDK reference, including `setInstructions()`, `setTools()`, `addDefaultRoutine()`, `addSuggestedPrompt()`, and the trigger and tool types those methods use. `setTools()` connectors can limit which MCP tools they offer with `mcpTools`.
+- Agent authoring with `newAgent()` is now part of the public SDK reference, including `setInstructions()`, `setTools()`, `addDefaultRoutine()`, and the trigger and tool types those methods use. `setTools()` connectors can limit which MCP tools they offer with `mcpTools`.
 - Schema identities and agent `setTools()` connectors accept `connectorId` in place of `packId`.
 - Types now have Connector, Component, and Formula names that match `newConnector()`, such as `ConnectorDefinitionBuilder`, `ComponentVersionDefinition`, `FormulaDef`, and `ConnectorTool`. Code that uses the Pack names keeps compiling.
 
@@ -99,8 +91,7 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ### Added
 
-- `packs agent chat` now continues the previous thread, so consecutive prompts share one chat. It saves the chat id per user in `~/.coda-agent-chats.json`, so nothing is added to your repo. Pass `--new` to start a fresh thread, or `--chatId` to continue a specific chat. A chat that no longer exists fails with a message telling you to rerun with `--new`. Requires a server that accepts `chatId`; an older server starts a new chat each time.
-- `packs agent chat` now says which chat it is continuing and when it was last used. A saved chat idle for more than 24 hours is no longer continued by default. Chat starts a new one and prints `--chatId <id>` to go back to the old one.
+- `packs agent chat` now continues the previous chat thread by default (resetting after 24 hours of inactivity). Pass `--new` to start a fresh thread or `--chatId <id>` to resume a specific one.
 
 ### Changed
 
@@ -110,8 +101,8 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ### Added
 
-- `packs agent install` prints the agent instance id and tenant id, and saves them in `.coda-agent.json` for that directory. The next `packs agent chat` and `packs agent logs` in the directory use the saved ids, so you no longer copy them out of the builder URL. Pass `--agentInstanceId`, `--tenantId`, `--tenant`, or `--instance` to override. New `packs init` scaffolds ignore `.coda-agent.json`. Add that filename to `.gitignore` in directories created before this change.
-- `addSuggestedPrompt()` on agents, so an agent can declare up to 3 starter prompts that show as buttons on its chat landing. Agents no longer fail validation when they define `suggestedPrompts`.
+- `packs agent install` now saves the agent instance id and tenant id to `.coda-agent.json` so `packs agent chat` and `packs agent logs` use them automatically. Add `.coda-agent.json` to `.gitignore` in existing projects.
+- `addSuggestedPrompt()` on agents, allowing up to 3 starter prompts to appear as buttons on the chat landing page.
 
 ## [1.18.2] - 2026-10-14
 
@@ -130,21 +121,9 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ### Fixed
 
-- Agent chat now waits for confirmed completion, retries transient
-  polling failures until the timeout, and prints the reply transcript.
-  Pack mismatch errors identify the run queued on another instance.
-  These fixes were incorrectly listed in the 1.18.1 release notes;
-  they first ship in 1.18.2.
+- `packs agent chat` now waits for confirmed completion, retries transient polling failures, and prints the reply transcript.
 
 ## [1.18.1] - 2026-10-08
-
-### Changed
-
-- Upgraded release tooling to release-it 21.1.0 and its compatible changelog plugin; local interactive publishing supports security-key browser approval. The SDK keeps pnpm as its sole lockfile policy.
-
-### Fixed
-
-- Agent chat polling now sends the trigger execution id, waits for confirmed completion, and retries transient polling failures until the timeout. Pack mismatch errors identify the run already queued on the other instance.
 
 ## [1.18.0] - 2026-10-07
 
@@ -155,40 +134,29 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 ### Changed
 
 - Upgraded esbuild to 0.28.2. Compiling Packs now requires macOS 12 (Monterey) or later, or Linux kernel 3.2 or later; Node.js 22 remains supported.
-- Internal changes to the trigger definition. Not currently available externally.
-- Bumped dependencies to their latest compatible versions: `@aws-sdk/client-sts` 3.1135.0, `@smithy/signature-v4` 5.7.3, `qs` 6.16.0, `js-yaml` 4.3.2, `@aws-sdk/types` 3.974.5, `browserslist` 4.29.0, and `mkdocs-material` 9.7.7 (plus the Python lockfile refresh that brings `gitpython` 3.1.62 and `soupsieve` 2.9.2). No major-version upgrades.
-- Internal changes to the agent builder's `agent` and `defaultTriggers` fields, which are now read-only both in the types and at runtime, so they can only be changed through `setInstructions`/`setTools` and the default-trigger setters. Not currently available externally.
 
 ### Fixed
 
 - SDK-authored agents now reject default schedule triggers without a `DTSTART` instead of accepting a schedule that disappears when the agent loads.
-- CLI commands now surface the server-side error message (and HTTP status) when an API request fails, instead of swallowing it behind a generic message. This affects `register`, `whoami`, `clone`, and `link`, and makes `formatResponseError` robust to non-JSON and empty error bodies.
-- `packs init` (and its `coda`/`superhuman` aliases) now prompts before overwriting an existing `pack.ts` instead of silently clobbering it. Pass `--yes` to skip the prompt. Note that in non-interactive environments `init` now exits with a non-zero status when a `pack.ts` already exists unless `--yes` is passed, so scripts that relied on the previous silent overwrite must add `--yes`.
+- `register`, `whoami`, `clone`, and `link` now surface the server's error message and HTTP status on failed API requests.
+- `packs init` now prompts before overwriting an existing `pack.ts`. Pass `--yes` to overwrite without prompting (required in non-interactive environments).
 
 ## [1.17.6] - 2026-09-16
 
 ### Added
 
 - Added a `superhuman` CLI binary alias alongside the existing `packs` and `coda` aliases. `npx superhuman <cmd>` behaves identically to `npx packs <cmd>`.
-- Documented installing the `create-agent-pack` skill via the `skills` CLI in the README.
-- Internal changes to the trigger definition. Not currently available externally.
 
 ### Fixed
 
 - Fixed invalid YAML metadata in the `create-agent-pack` skill's `SKILL.md` that made it unreadable by third-party skill-installer tooling.
 - `validate` now prints `Pack is valid.` on success instead of exiting silently.
-- The version-bump CI check failure message now mentions the `skip-version-check` label as an escape hatch for docs-only or CI-only changes.
 
 ### Changed
 
 - CLI commands now fail immediately in non-interactive environments instead of waiting on confirmation prompts. Use `--yes` to skip confirmations on `clone`, `link`, `register`, and `release`. `register` requires `--apiToken` (or a pasted token on a TTY). `release` accepts `--use-latest` when the manifest has no version. `--help` for each command includes examples ready to run.
-- Removed the unused `bestEffortDefaultTriggers` validation option. Pack metadata validation remains strict and reports malformed triggers by array index.
 
 ## [1.17.5] - 2026-09-08
-
-### Changed
-
-- Internal changes to the contextual and schedule trigger definition. Not currently available externally
 
 ## [1.17.4] - 2026-09-01
 
@@ -197,10 +165,6 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 - Fixed a security vulnerability related to Pack sandboxing. All injected closures now run in strict mode.
 
 ## [1.17.3] - 2026-08-31
-
-### Changed
-
-- Internal changes to the custom agent definition, covering the tools an agent can be granted. Not currently available externally.
 
 ## [1.17.2] - 2026-08-24
 
@@ -216,30 +180,23 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ### Changed
 
-- `MCPServer.endpointUrl` now accepts a root-relative path (e.g. `/mcp`) that is resolved against the connection's endpoint when the pack's authentication provides one — via `requiresEndpointUrl` or `endpointKey` — mirroring the `authorizationUrl` / `tokenUrl` convention. This also applies to packs that use `setSystemAuthentication` instead of a per-user default authentication. Absolute `https` URLs continue to work unchanged.
-- `OAuth2ClientCredentialsAuthentication.tokenUrl` now accepts a root-relative path (e.g. `/token`) that is resolved against the connection's endpoint when the pack's authentication sets `requiresEndpointUrl`, mirroring the OAuth2 authorization-code flow's `tokenUrl` convention. Absolute URLs of any scheme continue to work unchanged.
+- `MCPServer.endpointUrl` now accepts a root-relative path (for example, `/mcp`) resolved against the connection's endpoint URL.
+- `OAuth2ClientCredentialsAuthentication.tokenUrl` now accepts a root-relative path (for example, `/token`) resolved against the connection's endpoint URL when `requiresEndpointUrl` is enabled.
 
 ## [1.17.0] - 2026-07-08
 
 ### Added
 
-- Release the `resource` field to support sending resource in OAuth2 authentication flows.
+- Add the `resource` field to support sending resource in OAuth2 authentication flows.
 
 ## [1.16.0] - 2026-06-25
 
-### Added
-
-- Added `resource` support for OAuth2 authentication flows, including authorization URLs, token exchange, refresh token, and client credentials flows.
-
 ### Changed
 
-- Updated agent documentation now that anyone can submit agents for verification, and added a Publishing link.
 - Updated dependency versions and overrides for security patches, including `qs`, `uuid`, `js-yaml`, `markdown-it`, `serialize-javascript`, and `tmp`.
-- Removed the Gitpod getting-started tutorial and references.
 
 ### Fixed
 
-- Allowed `pp-sh.io` and `qa-sh.io` as first-party domains for `CodaApiHeaderBearerToken` validation.
 - Fixed `CodaApiHeaderBearerToken` validation so all authentications are checked instead of stopping after the first non-matching authentication.
 
 ## [1.15.0] - 2026-05-29
@@ -292,7 +249,7 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ### Added
 
-- Added the flag `--apiEnpoint` to various CLI commands, and added the option `apiEndpoint` to the `setOption` command. This can be used to point to the CLI to an alternative server, for use by customers on single-tenant instances.
+- Added the flag `--apiEndpoint` to various CLI commands, and added the option `apiEndpoint` to the `setOption` command. This can be used to point to the CLI to an alternative server, for use by customers on single-tenant instances.
 
 ### Changed
 
@@ -321,13 +278,6 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 - Added support for Default Skill in skill definitions
 
-### Changed
-
-- Un-hide and document agent SDK features
-- Cleanup CodaDocs Tool Type
-- Document invocation source and ingestion suggested value
-- Bump NVM version to 22
-
 ## [1.12.4] - 2025-12-09
 
 ### Changed
@@ -337,10 +287,6 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 - Updated isolated-vm to 6.0.2
 
 ## [1.12.3] - 2025-11-24
-
-### Changed
-
-- Remove prepare script
 
 ## [1.12.2] - 2025-11-21
 
@@ -369,7 +315,6 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ### Changed
 
-- Minify packaged thunk_bundle
 - Add LLM-facing instructions to PackTool
 
 ## [1.11.0] - 2025-10-01
@@ -380,15 +325,7 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [1.10.2] - 2025-09-03
 
-### Changed
-
-- Update prompt
-
 ## [1.10.1] - 2025-08-06
-
-### Changed
-
-- Dummy change to bump version
 
 ## [1.10.0] - 2025-08-06
 

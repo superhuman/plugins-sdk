@@ -7,7 +7,7 @@ description: Make sure your plugin is working correctly by testing it in a doc o
 
 ## In the browser
 
-Plugins built using the web editor in the Pack Studio can only be run and tested in a live doc. Since users will always use a released version of your plugin, you can continue to build and test new versions without affecting existing users. To configure a doc to always use the latest version of your plugin, regardless of what's released, follow these steps:
+Plugins built using the web editor in the Plugin Studio can only be run and tested in a live doc. Since users will always use a released version of your plugin, you can continue to build and test new versions without affecting existing users. To configure a doc to always use the latest version of your plugin, regardless of what's released, follow these steps:
 
 1. Open the doc you want to use for testing.
 1. Open the plugin in the sidebar.

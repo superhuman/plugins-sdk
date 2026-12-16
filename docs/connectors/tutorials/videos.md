@@ -19,7 +19,7 @@ A basic overview of connectors and how they can be used to enrich your docs.
 ## Build a Todoist Pack from Scratch
 _June 2022_
 
-Learn how to build a connector from scratch that retrieves your task list from Todoist. It was built in under 10 minutes and with less than 30 lines of code in the browser-based Pack Studio.
+Learn how to build a connector from scratch that retrieves your task list from Todoist. It was built in under 10 minutes and with less than 30 lines of code in the browser-based Plugin Studio.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/OoR1qX9w4Js" title="YouTube video player: Build a Todoist Pack from Scratch" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 

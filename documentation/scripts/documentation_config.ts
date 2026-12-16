@@ -308,8 +308,8 @@ export const Snippets: AutocompleteSnippet[] = [
     codeFile: './samples/snippets/agents/routine_slack.ts',
   },
   {
-    triggerTokens: ['addSuggestedPrompt', 'suggestedPrompt', 'SuggestedPrompt'],
-    content: 'Adds a suggested prompt that appears as a button in chat.',
+    triggerTokens: ['addSuggestedAction', 'suggestedAction', 'SuggestedAction'],
+    content: 'Adds a suggested action that appears as a button in chat.',
     codeFile: './samples/snippets/agents/suggested_prompt.ts',
   },
 ];

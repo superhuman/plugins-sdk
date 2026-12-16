@@ -1,12 +1,12 @@
 ---
 nav: In the browser
-description: Build your first connector in minutes using the Pack Studio web editor.
+description: Build your first connector in minutes using the Plugin Studio web editor.
 icon: octicons/browser-16
 ---
 
 # Get started in the browser
 
-The fastest and easiest way to create a connector is to use our web-based Pack Studio. You don't need to download any code or tools, just make sure you have:
+The fastest and easiest way to create a connector is to use our web-based Plugin Studio. You don't need to download any code or tools, just make sure you have:
 
 1. A Superhuman account, with
 2. [Doc Maker access][hc_doc_maker] in your workspace.
@@ -16,9 +16,9 @@ If you're new to Superhuman Docs, [sign up][coda_sign_up] for a free account and
 <iframe width="560" height="315" src="https://www.youtube.com/embed/nZVb8w77yqY" title="YouTube video player: Get started in the browser" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
-## Navigate to the Pack Studio
+## Navigate to the Plugin Studio
 
-The Pack Studio is built right in to the Superhuman Docs application. To get there:
+The Plugin Studio is built right in to the Superhuman Docs application. To get there:
 
 1. Open [Superhuman Docs][coda_home] in your browser.
 1. Click your workspace name to open its dropdown. If you are a member of multiple workspaces, instead click the three dots next to a workspace.
@@ -28,16 +28,16 @@ The Pack Studio is built right in to the Superhuman Docs application. To get the
 !!! tip
     Type **[pack.new](https://pack.new)** into your browser to quickly create a new connector.
 
-You are now in the Pack Studio, ready to start building!
+You are now in the Plugin Studio, ready to start building!
 
-<video style="width:auto" loop muted autoplay alt="Recording of navigating to the Pack Studio." class="screenshot"><source src="site:images/web_ide_navigate.mp4" type="video/mp4"></source></video>
+<video style="width:auto" loop muted autoplay alt="Recording of navigating to the Plugin Studio." class="screenshot"><source src="site:images/web_ide_navigate.mp4" type="video/mp4"></source></video>
 
 
 ## Create a connector from an example
 
 When starting a new connector, you have the choice to begin with an existing example or start from scratch. In this tutorial we'll use the basic [Hello World][samples_hello_world] sample code. Take a moment to read through the code and comments and get an understanding of how a connector is structured.
 
-Next we'll use the Pack Studio to build that code and get it ready to use:
+Next we'll use the Plugin Studio to build that code and get it ready to use:
 
 1. Click on the **Hello World** example to add in the sample code.
 
@@ -65,7 +65,7 @@ The connector can now be installed in any of your docs, and the test doc you cre
 
 Now that you have your connector up and running let's make a change to how it works.
 
-1. Back in the Pack Studio, update your code to say "Howdy" instead of "Hello":
+1. Back in the Plugin Studio, update your code to say "Howdy" instead of "Hello":
 
     ```ts hl_lines="2" no_lint
     execute: async function ([name]) {

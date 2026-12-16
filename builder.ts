@@ -1,6 +1,7 @@
 import type {AdminAuthentication} from './types';
 import type {AdminAuthenticationDef} from './types';
 import type {AgentDefinition} from './types';
+import type {AgentMemory} from './types';
 import type {AgentRoutineDefinition} from './types';
 import type {AgentRoutineMetadata} from './types';
 import type {AgentTool} from './types';
@@ -20,6 +21,7 @@ import type {Formula} from './api';
 import type {FormulaDefinitionOptions} from './api';
 import type {MCPServer} from './types';
 import type {MailEventTriggerMetadata} from './types';
+import {MailEventType} from './types';
 import type {ObjectSchema} from './schema';
 import type {ObjectSchemaDefinition} from './schema';
 import type {PackVersionDefinition} from './types';
@@ -516,9 +518,9 @@ export class ConnectorDefinitionBuilder extends BaseDefinitionBuilder implements
   }
 
   /**
-   * Adds a suggested action: a starter prompt that shows as a button when someone opens this connector in chat.
+   * Adds a suggested action: a starter prompt that helps users use this connector.
    * A connector can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
-   * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
+   * action that needs on-screen content.
    *
    * @example
    * ```
@@ -727,11 +729,15 @@ function routineMetadata({trigger, ...routine}: AgentRoutineDefinition): AgentRo
   if (trigger.kind !== DefaultTriggerKind.Event || trigger.type !== EventTriggerType.Mail) {
     return {...routine, trigger};
   }
-  const {eventType, ...rest} = trigger;
-  if (eventType === undefined) {
+  if (trigger.eventType === undefined) {
     // Code written for SDK 1.21.0 or earlier passes `mailEventType` instead.
     return {...routine, trigger: trigger as unknown as MailEventTriggerMetadata};
   }
+  if (trigger.eventType === MailEventType.LabelAdded) {
+    const {eventType, ...rest} = trigger;
+    return {...routine, trigger: {...rest, mailEventType: eventType}};
+  }
+  const {eventType, ...rest} = trigger;
   return {...routine, trigger: {...rest, mailEventType: eventType}};
 }
 
@@ -845,6 +851,27 @@ export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
   }
 
   /**
+   * Configure how the agent uses memory. When omitted, the runtime enables a default store with remember/recall
+   * and automatic capture of durable user preferences when default memory is enabled in that runtime. Custom stores
+   * replace the default and can opt into automatic capture with captureInstructions. Replacing stores keeps saved data;
+   * include a category named `default` to retain the agent's access to its previously saved default-store data.
+   * The user's global memory opt-out always wins.
+   *
+   * @example
+   * ```
+   * agent.setMemory(false);
+   * agent.setMemory({required: true});
+   * agent.setMemory({stores: [{name: 'preferences', description: 'Writing preferences', agentCanSave: true}]});
+   * ```
+   * @hidden In early access, live in production but the shape may change.
+   */
+  setMemory(memory: false | AgentMemory): this {
+    const state = stateOf(this);
+    state.agent = frozenCopy({...state.agent, memory});
+    return this;
+  }
+
+  /**
    * Choose which products and sources your agent can use, such as Docs, Mail, web search, or connectors.
    * Go's built-in platform features are available automatically, so you don't need to add them here.
    *
@@ -890,7 +917,7 @@ export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
   /**
    * Adds a suggested action: a starter prompt that shows as a button when someone opens this agent in chat.
    * An agent can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
-   * action that needs on-screen content (sidebar and inline highlighted-text menus; not Go Home).
+   * action that needs on-screen content.
    *
    * @example
    * ```
@@ -901,8 +928,6 @@ export class AgentDefinitionBuilder extends BaseDefinitionBuilder {
    *   contextual: true,
    * });
    * ```
-   *
-   * @hidden In early access, live in production but the shape may change.
    */
   addSuggestedAction(action: SuggestedAction): this {
     const state = stateOf(this);

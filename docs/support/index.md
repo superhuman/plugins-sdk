@@ -27,7 +27,7 @@ For a deeper discussion about the specific challenges you are dealing with, we r
 
 If you are experiencing a problem with your plugin or have identified a bug you can reach out to the support team. Send an email to [care@superhuman.com][support_email], and include the following information:
 
-- The URL of your plugin in the Pack Studio.
+- The URL of your plugin in the Plugin Studio.
 - The URL of a doc where the error occurred (make sure to [share it with support][hc_share]).
 - Any relevant error messages or snippets of code.
 

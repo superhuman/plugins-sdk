@@ -45,36 +45,36 @@ Move the pointer to the right edge of the page until the Superhuman Go notch app
 
 ## :superhuman-docs: Docs
 
-### Pack list {:#pack-list}
+### Plugin list {:#pack-list}
 
-To view the list of Packs you have created or have been shared with you:
+To view the list of plugins you have created or have been shared with you:
 
 1.  Open [Superhuman Docs](https://docs.superhuman.com/docs)
 1.  Click your workspace name to open its dropdown. If you are a member of multiple workspaces, instead click the three dots next to a workspace.
 1.  Click the **Packs** menu item
 
 
-### Create a Pack {:#create-pack}
+### Create a plugin {:#create-pack}
 
-To create a new Pack:
+To create a new plugin:
 
 1.  Open [Superhuman Docs](https://docs.superhuman.com/docs)
 1.  Click your workspace name to open its dropdown. If you are a member of multiple workspaces, instead click the three dots next to a workspace.
 1.  Click the **Packs** menu item
 1.  Click the **Create Pack** button in the upper right
 
-!!! tip "Creating a Pack directly"
+!!! tip "Creating a plugin directly"
 
-    Type **[pack.new](https://pack.new)** into your browser to skip these steps and create a new Pack in your default workspace.
+    Type **[pack.new](https://pack.new)** into your browser to skip these steps and create a new plugin in your default workspace.
 
 
-### Pack side panel {:#connector-panel}
+### Connector side panel {:#connector-panel}
 
-After installing a Pack, you can open its side panel by:
+After installing a connector, you can open its side panel by:
 
 1. Click the **Insert & explore features** :material-shape-plus: button in the upper-right of the doc
 1. Click on the **Packs** tab of the panel that opens
-1. Under the **Installed Packs** section click on the name of the Pack
+1. Under the **Installed Packs** section click on the name of the connector
 
 
 ### Pack maker tools {:#connector-maker-tools}

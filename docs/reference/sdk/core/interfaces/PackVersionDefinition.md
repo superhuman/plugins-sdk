@@ -214,7 +214,7 @@ Skills are no longer used. Connectors should not set tools.
 
 ### ~~suggestedPrompts?~~
 
-> `optional` **suggestedPrompts**: `SuggestedAction`[]
+> `optional` **suggestedPrompts**: [`SuggestedAction`](SuggestedAction.md)[]
 
 Static suggested actions that appear when the agent is opened in chat. Set them with
 `addSuggestedAction()` on an agent or a connector.

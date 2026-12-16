@@ -1885,7 +1885,7 @@ export interface SuggestedPrompt {
 
 /**
  * A suggested action: a suggested prompt that can also be marked as needing on-screen content.
- * An agent or a connector adds one with `addSuggestedAction()` on its builder.
+ * An agent adds one with `addSuggestedAction()` on its builder.
  *
  * @example
  * ```ts
@@ -1896,14 +1896,12 @@ export interface SuggestedPrompt {
  *   contextual: true
  * });
  * ```
- *
- * @hidden In early access, live in production but the shape may change.
  */
 export interface SuggestedAction extends SuggestedPrompt {
   /**
-   * Set to true for an action that needs on-screen content. It shows in the sidebar and the inline
-   * menu for highlighted text, and not in Go Home. When absent or false, it shows as a starter
-   * button when the agent is opened in chat, including on Go Home.
+   * Set to true for an action that needs on-screen content. Contextual actions appear in
+   * context-aware surfaces like the sidebar, and are hidden when there is no page context.
+   * When absent or false, the action shows as a starter button whenever the agent is opened in chat.
    */
   contextual?: boolean;
 }
@@ -1924,10 +1922,60 @@ export interface AgentDefinition {
    */
   firstRunSetup?: string;
   /**
+   * Lets this agent remember facts about each end user across chats. When omitted, the runtime enables
+   * a default store for remember/recall and automatic capture of durable user preferences when default
+   * memory is enabled in that runtime. False disables memory.
+   * The user's global memory opt-out always takes precedence.
+   * @hidden In early access, live in production but the shape may change.
+   */
+  memory?: false | AgentMemory;
+  /**
    * The products and sources this agent can use, such as Docs, Mail, web search, or connectors.
    * If this list is empty, none are configured. Go's built-in platform features remain available to the LLM.
    */
   tools: AgentTool[];
+}
+
+/**
+ * A named category of information remembered for this agent and end user.
+ * @hidden In early access, live in production but the shape may change.
+ */
+export interface MemoryStore {
+  /** A stable lowercase slug, starting with a letter, with at most 64 characters. Renaming starts a new category. */
+  name: string;
+  /** Describes what belongs in this category. Maximum of 2000 characters. */
+  description: string;
+  /** Tells the extractor what to capture from the user's own statements. Maximum of 8000 characters. */
+  captureInstructions?: string;
+  /**
+   * Lets the agent save information explicitly. Set false or omit for capture-only categories, where only
+   * the extractor should write facts matching captureInstructions. Requires true when captureInstructions is omitted.
+   */
+  agentCanSave?: boolean;
+  /**
+   * Maximum characters retained in this category. Defaults to 2000; maximum of 16384.
+   * Use a smaller limit for concise preferences to keep the category from crowding the agent's context.
+   */
+  maxChars?: number;
+}
+
+/**
+ * Gives this agent memory categories scoped to each end user.
+ * @hidden In early access, live in production but the shape may change.
+ */
+export interface AgentMemory {
+  /**
+   * One to eight categories with unique names, in the order they appear in the agent's context.
+   * Custom categories replace the default store. Omit to use the runtime-gated default store when enabled.
+   * Changing categories does not delete saved data, but the agent can access only categories declared here.
+   * Include a category named `default` to keep access to data saved in the default store.
+   */
+  stores?: MemoryStore[];
+  /**
+   * Set true to indicate that this agent needs memory to function correctly. When memory is unavailable,
+   * its runtime context tells the agent so it can explain the limitation. This never overrides the user's setting.
+   */
+  required?: boolean;
 }
 
 /**
@@ -2233,6 +2281,14 @@ export enum MailEventType {
   MessageReceived = 'message_received',
   /** The user sends an email. */
   MessageSent = 'message_sent',
+  /**
+   * A label is added to one of the user's emails. Use {@link MailLabelAddedEventTriggerDefinition},
+   * which takes no filters: the user picks the labels after install.
+   *
+   * TODO(peizhao.mei): Unhide once Docs installs this trigger.
+   * @hidden
+   */
+  LabelAdded = 'label_added',
 }
 
 /**
@@ -2298,9 +2354,22 @@ export interface MailEventFilters {
  */
 export interface MailEventTriggerDefinition extends BaseEventTrigger<EventTriggerType.Mail> {
   /** The mail event that fires the trigger. */
-  eventType: MailEventType;
+  eventType: MailEventType.MessageReceived | MailEventType.MessageSent;
   /** Which messages fire the trigger. */
   filters: MailEventFilters;
+}
+
+/**
+ * A mail trigger that fires when a label is added to one of the user's emails. Label ids belong to
+ * each mailbox, so the trigger takes no filters. The user picks the labels after install, and the
+ * trigger stays off until they do.
+ *
+ * TODO(peizhao.mei): Unhide once Docs installs this trigger.
+ * @hidden
+ */
+export interface MailLabelAddedEventTriggerDefinition extends BaseEventTrigger<EventTriggerType.Mail> {
+  /** The mail event that fires the trigger. */
+  eventType: MailEventType.LabelAdded;
 }
 
 /**
@@ -2309,6 +2378,14 @@ export interface MailEventTriggerDefinition extends BaseEventTrigger<EventTrigge
 export enum SlackEventType {
   /** A channel message contains one of the listed keywords. */
   MessageKeyword = 'message_keyword',
+  /**
+   * Someone @-mentions the agent in a channel the user selected for the trigger, in a new message or
+   * a thread reply.
+   *
+   * TODO(peizhao.mei): Unhide once Docs installs this trigger.
+   * @hidden
+   */
+  AgentMentioned = 'agent_mentioned',
 }
 
 /**
@@ -2317,12 +2394,24 @@ export enum SlackEventType {
  */
 export interface SlackEventTriggerDefinition extends BaseEventTrigger<EventTriggerType.Slack> {
   /** The Slack event that fires the trigger. */
-  eventType: SlackEventType;
+  eventType: SlackEventType.MessageKeyword;
   /**
    * Keywords to match, case insensitively. Up to 50, each up to 200 characters. Omit, or pass an
    * empty list, to fire on every top-level message in the bound channels.
    */
   keywords?: string[];
+}
+
+/**
+ * A Slack trigger that fires when someone @-mentions the agent in a channel the user selected for the
+ * trigger. The user connects a workspace and selects channels at install.
+ *
+ * TODO(peizhao.mei): Unhide once Docs installs this trigger.
+ * @hidden
+ */
+export interface SlackAgentMentionedEventTriggerDefinition extends BaseEventTrigger<EventTriggerType.Slack> {
+  /** The Slack event that fires the trigger. */
+  eventType: SlackEventType.AgentMentioned;
 }
 
 /**
@@ -2461,7 +2550,9 @@ export interface NotetakerEventTriggerDefinition extends BaseEventTrigger<EventT
  */
 export type EventTriggerDefinition =
   | MailEventTriggerDefinition
+  | MailLabelAddedEventTriggerDefinition
   | NotetakerEventTriggerDefinition
+  | SlackAgentMentionedEventTriggerDefinition
   | SlackEventTriggerDefinition;
 
 /**
@@ -2494,7 +2585,19 @@ export interface AgentRoutineDefinition {
  */
 export interface MailEventTriggerMetadata extends Omit<MailEventTriggerDefinition, 'eventType'> {
   /** The mail event that fires the trigger. */
-  mailEventType: MailEventType;
+  mailEventType: MailEventType.MessageReceived | MailEventType.MessageSent;
+}
+
+/**
+ * A label-added mail trigger as it appears in an uploaded plugin, with its event stored as
+ * `mailEventType`.
+ *
+ * TODO(peizhao.mei): Unhide once Docs installs this trigger.
+ * @hidden
+ */
+export interface MailLabelAddedEventTriggerMetadata extends Omit<MailLabelAddedEventTriggerDefinition, 'eventType'> {
+  /** The mail event that fires the trigger. */
+  mailEventType: MailEventType.LabelAdded;
 }
 
 /**
@@ -2502,8 +2605,9 @@ export interface MailEventTriggerMetadata extends Omit<MailEventTriggerDefinitio
  * {@link DefaultTriggerDefinition}.
  */
 export type DefaultTriggerMetadata =
-  | Exclude<DefaultTriggerDefinition, MailEventTriggerDefinition>
-  | MailEventTriggerMetadata;
+  | Exclude<DefaultTriggerDefinition, MailEventTriggerDefinition | MailLabelAddedEventTriggerDefinition>
+  | MailEventTriggerMetadata
+  | MailLabelAddedEventTriggerMetadata;
 
 /**
  * A routine as it appears in an uploaded plugin. `addDefaultRoutine()` stores each {@link AgentRoutineDefinition}

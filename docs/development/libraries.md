@@ -8,7 +8,7 @@ JavaScript has a rich and diverse set of libraries available, making it easy to 
 
 ## Only available in the CLI
 
-At the moment you can only add libraries to your plugin when building with the plugins command line tool (CLI). If you are using the browser-based Pack Studio and want to use a library you'll have to migrate to the CLI workflow. See the [CLI getting started guide][get_started_cli] for information on how to install and setup the CLI.
+At the moment you can only add libraries to your plugin when building with the plugins command line tool (CLI). If you are using the browser-based Plugin Studio and want to use a library you'll have to migrate to the CLI workflow. See the [CLI getting started guide][get_started_cli] for information on how to install and setup the CLI.
 
 ## Use NPM
 

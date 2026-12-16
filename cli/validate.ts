@@ -2,8 +2,10 @@ import type {AgentTool} from '../types';
 import type {ArgumentsCamelCase} from 'yargs';
 import type {Client} from '../helpers/external-api/coda';
 import type {CompilePackBundleOptions} from '../testing/compile';
+import {Limits} from '../testing/upload_validation';
 import {PackDefinitionExportValidationError} from '../helpers/pack_exports';
 import type {PackMetadataValidationError} from '../testing/upload_validation';
+import type {PackResourceArtifact} from '../compiled_types';
 import type {PackVersionDefinition} from '..';
 import type {PackVersionMetadata} from '../compiled_types';
 import {ToolType} from '../types';
@@ -11,6 +13,7 @@ import type {ValidationError} from '../testing/types';
 import {compilePackBundle} from '../testing/compile';
 import {compilePackMetadata} from '../helpers/metadata';
 import {createCodaClient} from './helpers';
+import {extractResourceArtifacts} from '../helpers/metadata';
 import {formatEndpoint} from './helpers';
 import {formatError} from './errors';
 import {formatResponseError} from './errors';
@@ -21,6 +24,7 @@ import {isTestCommand} from './helpers';
 import {makeManifestFullPath} from './helpers';
 import {print} from '../testing/helpers';
 import {printAndExit} from '../testing/helpers';
+import {validatePackResourceArtifacts} from '../testing/upload_validation';
 import {validatePackVersionMetadata} from '../testing/upload_validation';
 
 /** Compiles a Pack for CLI commands only, exiting on failure. */
@@ -80,8 +84,28 @@ export async function handleValidate({
   }
 
   const metadata = compilePackMetadata(manifest);
+  validateFormulaUiResources(metadata, manifest);
   await validateMetadata(metadata, {checkDeprecationWarnings});
   print('valid');
+}
+
+/** Validates compiled UI resource metadata and HTML artifacts for CLI commands only, exiting on failure. */
+export function validateFormulaUiResources(
+  metadata: PackVersionMetadata,
+  manifest: PackVersionDefinition,
+): PackResourceArtifact[] {
+  const artifacts = extractResourceArtifacts(manifest);
+  if (artifacts.length === 0 && !metadata.resources?.length) {
+    return [];
+  }
+  try {
+    return validatePackResourceArtifacts(metadata, artifacts, {
+      maxResourceBytes: Limits.MaxResourceBytes,
+      maxResourceCount: Limits.MaxResourceCount,
+    });
+  } catch (e: any) {
+    exitWithValidationError(e);
+  }
 }
 
 export function getConnectorPackIds(tools: AgentTool[]): number[] {
@@ -127,9 +151,7 @@ export async function validateMetadata(
   try {
     await validatePackVersionMetadata(metadata, codaPacksSDKVersion);
   } catch (e: any) {
-    const packMetadataValidationError = e as PackMetadataValidationError;
-    const validationErrors = packMetadataValidationError.validationErrors?.map(makeErrorMessage).join('\n');
-    printAndExit(`${e.message}: \n${validationErrors}`);
+    exitWithValidationError(e);
   }
 
   // Runs before the deprecation check, which exits when it finds anything.
@@ -156,6 +178,12 @@ export async function validateMetadata(
     const deprecationWarnings = packMetadataValidationError.validationErrors?.map(makeWarningMessage).join('\n');
     printAndExit(`Your Pack is using deprecated properties or features: \n${deprecationWarnings}`, 0);
   }
+}
+
+function exitWithValidationError(e: any): never {
+  const packMetadataValidationError = e as PackMetadataValidationError;
+  const validationErrors = packMetadataValidationError.validationErrors?.map(makeErrorMessage).join('\n');
+  printAndExit(validationErrors ? `${e.message}: \n${validationErrors}` : formatError(e));
 }
 
 function makeErrorMessage({path, message}: ValidationError): string {

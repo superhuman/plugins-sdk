@@ -5,7 +5,7 @@ description: The CLI allows for local development, using libraries, and more.
 
 # Using the command line interface
 
-The web editor built into the Pack Studio is quick and convenient, but as you work on larger or more complex plugins you may want to adopt a more traditional software development workflow. Building plugins on your local machine has some advantages:
+The web editor built into the Plugin Studio is quick and convenient, but as you work on larger or more complex plugins you may want to adopt a more traditional software development workflow. Building plugins on your local machine has some advantages:
 
 - You can use your own code editing tools, such as Visual Studio Code.
 - You can use your own version control system, such as GitHub.
@@ -313,7 +313,7 @@ When you've implemented your plugin and are ready to upload it for the first tim
 npx shp create path/to/index.ts
 ```
 
-This will create a new empty plugin on the platform's servers. It will print out the url of the Pack Studio page in the Superhuman Docs UI, and store the newly-assigned plugin ID in a hidden file `.coda-pack.json` in the same directory as your plugin definition. (This allows you to put multiple plugin definitions in the same repo, as long as they're in different directories.) The ID in this file will be used in subsequent CLI commands for managing your plugin.
+This will create a new empty plugin on the platform's servers. It will print out the url of the Plugin Studio page in the Superhuman Docs UI, and store the newly-assigned plugin ID in a hidden file `.coda-pack.json` in the same directory as your plugin definition. (This allows you to put multiple plugin definitions in the same repo, as long as they're in different directories.) The ID in this file will be used in subsequent CLI commands for managing your plugin.
 
 This command accepts optional flags for specifying a name and description for the plugin. You can change those later, along with the other Go listing fields, using [`shp settings update`](#settings).
 
@@ -360,14 +360,14 @@ npx shp release path/to/index.ts <optional-version> \
 
 If you don't pass a version argument, and don't explicitly set a version in your plugin definition, you will be prompted to use the latest version. The version must always be greater than that of any of your previous releases.  Each release must include notes that describe the changes, which are shown the plugin listing page.
 
-Alternatively, you can create releases from within the Pack Studio.
+Alternatively, you can create releases from within the Plugin Studio.
 
 [View command reference][cli_release]{ .md-button }
 
 
 ### Updating plugin settings {: #settings}
 
-Use `shp settings` to read and update the listing fields shown in :superhuman-go: Go and the Superhuman Store. Listing fields for :superhuman-docs: Docs and the Coda Gallery are edited in Pack Studio.
+Use `shp settings` to read and update the listing fields shown in :superhuman-go: Go and the Superhuman Store. Listing fields for :superhuman-docs: Docs and the Coda Gallery are edited in Plugin Studio.
 
 To see the current settings, run:
 
@@ -485,9 +485,9 @@ Superhuman engineers have built dozens of plugins over the years, and have settl
 To see this pattern in action check out the [CLI example plugins][github_examples] on GitHub.
 
 
-## When to use Pack Studio
+## When to use Plugin Studio
 
-Although a lot of plugin management can be done through the CLI, there are still some tasks that require you to visit the Pack Studio web interface. These include:
+Although a lot of plugin management can be done through the CLI, there are still some tasks that require you to visit the Plugin Studio web interface. These include:
 
 - Setting the authorization credentials.
 - Setting rate limits.
@@ -498,7 +498,7 @@ Use [`shp settings`](#settings) for the listing shown in :superhuman-go: Go and 
 
 ## Migrating from the web editor
 
-It's possible to start development of a plugin in the Pack Studio web editor and later migrate to using the CLI. For example, to take advantage of an NPM library, which isn't possible in the web editor.
+It's possible to start development of a plugin in the Plugin Studio web editor and later migrate to using the CLI. For example, to take advantage of an NPM library, which isn't possible in the web editor.
 
 To migrate, first make sure you have the [required software](#requirements) installed. Then create a new directory for the plugin, [install the SDK](#install), and [register an API token](#register). Finally run `shp clone` passing in the URL of the plugin.
 
@@ -519,7 +519,7 @@ This will initialize the directory with the recommended settings and dependencie
 
     [View command reference][cli_link]{ .md-button }
 
-The next time you run `shp upload` your plugin will be updated to use the local code. You can always get back to the previous code you wrote in the Pack Studio by visiting the [**History** tab][versions_history].
+The next time you run `shp upload` your plugin will be updated to use the local code. You can always get back to the previous code you wrote in the Plugin Studio by visiting the [**History** tab][versions_history].
 
 
 [libraries]: libraries.md

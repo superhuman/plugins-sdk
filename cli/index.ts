@@ -69,7 +69,7 @@ const CommandExamples: Record<string, Array<[string, string]>> = {
   ],
   extensions: [['$0 extensions vscode', 'Install VS Code snippets for Packs.']],
   clone: [
-    ['$0 clone 1234', 'Download the latest Pack Studio source into this directory.'],
+    ['$0 clone 1234', 'Download the latest Plugin Studio source into this directory.'],
     ['$0 clone https://docs.superhuman.com/p/1234 --yes', 'Overwrite index.ts without prompting.'],
     [
       '$0 clone https://my-company.coda.io/p/1234 --apiEndpoint https://my-company.coda.io',
@@ -240,7 +240,7 @@ export const commands: yargs.CommandModule[] = [
   },
   {
     command: 'clone <packIdOrUrl>',
-    describe: 'Clone an existing Pack that was created using Pack Studio',
+    describe: 'Clone an existing Pack that was created using Plugin Studio',
     builder: {
       apiToken: ApiTokenArg,
       apiEndpoint: ApiEndpointArg,
@@ -425,7 +425,7 @@ export const commands: yargs.CommandModule[] = [
   {
     command: 'settings',
     describe:
-      'Read and update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Pack Studio.',
+      'Read and update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Plugin Studio.',
     builder: (yargs: Argv) =>
       yargs
         .command({
@@ -446,7 +446,7 @@ export const commands: yargs.CommandModule[] = [
         .command({
           command: 'update [manifestFile]',
           describe:
-            'Update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Pack Studio.',
+            'Update the Pack listing fields used in the Superhuman Store and Go. To change the Docs and Coda Gallery listing, use Plugin Studio.',
           builder: {
             manifestFile: {string: true, default: DEFAULT_MANIFEST_FILE, describe: 'Pack definition file.'},
             packIdOrUrl: {

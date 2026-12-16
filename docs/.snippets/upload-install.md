@@ -21,7 +21,7 @@
         When you install an agent the routines are copied to your instance. If you change your routines code you'll need to reinstall the agent to test it. After uploading the new plugin version, run `npx shp agent install index.ts --reinstall`.
 {% endif %}
 
-=== ":octicons-browser-16: Pack Studio"
+=== ":octicons-browser-16: Plugin Studio"
 
     1.  Click the **Build** button.
 

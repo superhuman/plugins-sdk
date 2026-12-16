@@ -49,7 +49,7 @@ const ImageFileSchema = z
   })
   .refine(file => fs.existsSync(file), {message: 'File not found.'});
 
-// Only the listing fields that Superhuman Go and the Superhuman Store show. Pack Studio edits the rest.
+// Only the listing fields that Superhuman Go and the Superhuman Store show. Plugin Studio edits the rest.
 type OmittedField =
   | 'overallRateLimit'
   | 'perConnectionRateLimit'
@@ -74,13 +74,13 @@ const PackSettingsUpdateFields = {
     .min(1)
     .max(256)
     .describe(
-      'Tagline shown in Superhuman Go. When unset, Go uses --description, and connectors then fall back to the Docs tagline set in Pack Studio.',
+      'Tagline shown in Superhuman Go. When unset, Go uses --description, and connectors then fall back to the Docs tagline set in Plugin Studio.',
     ),
   agentDescription: z
     .string()
     .max(8192)
     .describe(
-      'Description shown in Superhuman Go. When unset, connectors fall back to the Docs description set in Pack Studio. Use an empty string to clear it.',
+      'Description shown in Superhuman Go. When unset, connectors fall back to the Docs description set in Plugin Studio. Use an empty string to clear it.',
     ),
   packEntrypoints: z
     .tuple([z.enum(PublicApiPackEntrypoint)])

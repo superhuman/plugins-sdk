@@ -28,7 +28,7 @@ This tutorial builds an agent with the Plugins SDK and installs it in :superhuma
 
 ## :fontawesome-solid-laptop-code: Write the code
 
-Now let's add some code to the agent. If you're using the CLI replace the contents of `index.ts`, and in the Pack Studio replace the contents of the editor.
+Now let's add some code to the agent. If you're using the CLI replace the contents of `index.ts`, and in the Plugin Studio replace the contents of the editor.
 
 === ":material-numeric-1-circle: Add the boilerplate"
 

@@ -349,7 +349,7 @@ You should see the name, description, and parameters in the help text, get back 
 </section>
 
 ??? tip "Tip: Slash command"
-    When you write connectors using the Pack Studio web editor you can use the slash command `/addFormula` to generate the scaffolding for you!
+    When you write connectors using the Plugin Studio web editor you can use the slash command `/addFormula` to generate the scaffolding for you!
 
     <video style="width:auto" loop muted autoplay alt="Recording of using the addFormula slash command." class="screenshot"><source src="site:images/tutorial_formula_slash.mp4" type="video/mp4"></source></video>
 

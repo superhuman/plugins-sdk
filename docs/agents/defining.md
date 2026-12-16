@@ -40,11 +40,12 @@ agent.addDefaultRoutine({ // (4)!
   },
 });
 
-agent.addSuggestedPrompt({ // (5)!
+agent.addSuggestedAction({ // (5)!
   name: "ScheduleFollowUp",
   displayName: "Schedule a follow-up",
   prompt:
     "Schedule a follow-up meeting for an action item in these notes.",
+  contextual: true,
 });
 ```
 
@@ -52,7 +53,7 @@ agent.addSuggestedPrompt({ // (5)!
 2. Instructions give the agent durable guidance for how to handle its work, regardless of how it's invoked.
 3. Tools let an agent access connected services and take actions. [Learn more about tools][tools]
 4. Routines start an agent automatically when their trigger conditions match. [Learn more about routines and triggers][triggers]
-5. Suggested prompts give users a quick way to start a common task, and show up as buttons when the user starts a new chat with the agent. [Learn more about chat and suggested actions][chat]
+5. Suggested actions give users a quick way to start a common task, and show up as buttons when the user starts a new chat with the agent. [Learn more about chat and suggested actions][chat]
 6. Screen annotations let agents comment on or suggest rewrites to text as users write. [Learn more about screen annotations][screen-annotations]
 7. A while-writing trigger runs an agent as the user writes. [Learn about while-writing triggers][while-writing]
 

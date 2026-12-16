@@ -80,7 +80,7 @@ Some agents need a backend of their own in order to run, such as a service that 
 
 A private connector is limited to your agent. It won't appear in the [Superhuman Store][store], and it can't be discovered apart from that agent or used by any other agent. When someone installs your agent, the connector is included in the agent's list of connectors. They can complete the connection flow there, and remove the connection later.
 
-Limit the connector to your agent with the [plugins CLI][allowed_agents] or in the **Settings** tab of the Pack Studio.
+Limit the connector to your agent with the [plugins CLI][allowed_agents] or in the **Settings** tab of the Plugin Studio.
 
 
 ## Web search

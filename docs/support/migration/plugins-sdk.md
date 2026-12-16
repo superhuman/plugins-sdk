@@ -12,7 +12,7 @@ There's no urgency to switch. Packs built with the old SDK will continue to func
 
 ## Install the library
 
-In the Pack Studio, both `@codahq/packs-sdk` and `@superhuman/plugins-sdk` are already available.
+In the Plugin Studio, both `@codahq/packs-sdk` and `@superhuman/plugins-sdk` are already available.
 
 If you build with the CLI, install the new package and remove the old one:
 
