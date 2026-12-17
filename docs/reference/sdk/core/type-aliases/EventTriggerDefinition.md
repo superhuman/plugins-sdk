@@ -10,6 +10,6 @@ search:
 
 # Type Alias: EventTriggerDefinition
 
-> **EventTriggerDefinition** = [`MailEventTriggerDefinition`](../interfaces/MailEventTriggerDefinition.md) \| `NotetakerEventTriggerDefinition` \| [`SlackEventTriggerDefinition`](../interfaces/SlackEventTriggerDefinition.md)
+> **EventTriggerDefinition** = [`MailEventTriggerDefinition`](../interfaces/MailEventTriggerDefinition.md) \| `MailLabelAddedEventTriggerDefinition` \| `NotetakerEventTriggerDefinition` \| `SlackAgentMentionedEventTriggerDefinition` \| [`SlackEventTriggerDefinition`](../interfaces/SlackEventTriggerDefinition.md)
 
 An event trigger included with a plugin's agent by default.

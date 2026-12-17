@@ -45,7 +45,7 @@ The kind identifier for this trigger.
 
 ### mailEventType
 
-> **mailEventType**: [`MailEventType`](../enumerations/MailEventType.md)
+> **mailEventType**: [`MessageReceived`](../enumerations/MailEventType.md#messagereceived) \| [`MessageSent`](../enumerations/MailEventType.md#messagesent)
 
 The mail event that fires the trigger.
 

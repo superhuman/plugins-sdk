@@ -1,7 +1,6 @@
 import type {ArraySchema} from '../schema';
 import type {BaseStringSchema} from '../schema';
 import type {GenericObjectSchema} from '../schema';
-import type {ObjectFormulaMetadata} from '../api';
 import type {ObjectSchemaProperty} from '../schema';
 import type {ParamDefs} from '../api_types';
 import type {ParamValues} from '../api_types';
@@ -14,6 +13,7 @@ import type {ScaleSchema} from '../schema';
 import type {Schema} from '../schema';
 import type {SliderSchema} from '../schema';
 import {Type} from '../api_types';
+import type {TypedObjectFormula} from '../api';
 import type {TypedPackFormula} from '../api';
 import type {ValidationError} from './types';
 import {ValueHintType} from '../schema';
@@ -307,7 +307,7 @@ function checkType<ResultT extends any>(
 }
 
 function validateObjectResult<ResultT extends Record<string, unknown>>(
-  formula: ObjectFormulaMetadata,
+  formula: TypedObjectFormula,
   result: ResultT,
 ): void {
   const {schema} = formula;

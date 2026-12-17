@@ -25,7 +25,7 @@ You can get started quickly by generating a connector from the MCP URL.
 
 <video style="width:auto" loop muted autoplay alt="Recording of generating a connector from an MCP server." class="screenshot"><source src="site:images/mcp_generator.mp4" type="video/mp4"></source></video>
 
-This will create a new connector, populated with generated code, released and ready to use. You can edit the code in the Pack Studio, or [migrate the code][migrate] to a local project. Later edits need their own [build and release][versions] before an installed connector picks them up.
+This will create a new connector, populated with generated code, released and ready to use. You can edit the code in the Plugin Studio, or [migrate the code][migrate] to a local project. Later edits need their own [build and release][versions] before an installed connector picks them up.
 
 
 ## Write the connector yourself
@@ -106,7 +106,7 @@ Requests to MCP servers use the same [authentication system][authentication] as 
 
 === "OAuth2 (manual)"
 
-    For MCP servers that use OAuth2 but don't support DCR, you can manually specify the OAuth URLs in your code. You'll also need to manually register an application in their portal and upload client credentials on the **Settings** screen of the Pack Studio.
+    For MCP servers that use OAuth2 but don't support DCR, you can manually specify the OAuth URLs in your code. You'll also need to manually register an application in their portal and upload client credentials on the **Settings** screen of the Plugin Studio.
 
     ```ts
     connector.addMCPServer({

@@ -101,13 +101,27 @@ Leave feature documentation to separate follow-up PRs led by DevRel, who coordin
 
 ### Publishing Changes Process
 
-`CHANGELOG.md` is for developers installing and using the public SDK package. Add an entry only when a change affects functionality those developers can use, such as an available API, a bug fix, or a compatibility change. Explain what the change enables or fixes for a plugin developer and include any action they need to take; a bare symbol name or internal implementation summary is insufficient.
+`CHANGELOG.md` is for external developers installing and using the public SDK package. If a change has no notable effect on their experience, leave `CHANGELOG.md` unchanged.
 
-Do not include internal, unreleased, or hidden features, even if their implementation ships in an SDK package release. The `Unreleased` heading holds upcoming consumer-facing package changes; it is not a place to announce features developers cannot use. Omit small package maintenance changes and routine dependency or package version bumps. If a change has no consumer-facing effect, leave `CHANGELOG.md` unchanged.
+**What to include:**
 
-Add every new `CHANGELOG.md` entry only under `## [Unreleased]`, within an appropriate [Keep a Changelog][keepachangelog] category such as `### Added`, `### Changed`, or `### Fixed`. Category headings belong inside Unreleased; standalone bullets directly beneath the release heading fail `make lint-changelog`. Never add new entries to a versioned release section.
+- Notable changes to the external developer experience, such as changes to the public SDK surface (exported TypeScript), the CLI, bug fixes, deprecations, or compatibility changes.
+- Features whose `@hidden` annotation is being removed. Treat removing `@hidden` as the moment a feature goes live in the SDK and add its changelog entry in that change.
 
-Only the release process moves Unreleased entries into a dated version section, updates `package.json`, and publishes to NPM. Run `make lint-changelog` before committing a changelog edit.
+**What to omit:**
+
+- Features added with `@hidden` (the default for new SDK surface) or `@internal`, even if their implementation ships in an SDK package release. The `Unreleased` heading holds upcoming consumer-facing changes, not features developers cannot use yet.
+- Internal changes not relevant to external consumers, including refactors, documentation improvements, test changes, small package maintenance, and routine dependency or version bumps.
+
+**Writing entries:**
+
+- Keep entries brief, direct, and framed for the external developer using the SDK (usually one or two concise sentences).
+- State what changed or is newly available and any action the developer needs to take. Avoid exhaustive detail, edge-case breakdowns, bare symbol names, or internal implementation summaries.
+
+**Formatting and releases:**
+
+- Add every new `CHANGELOG.md` entry only under `## [Unreleased]`, within an appropriate [Keep a Changelog][keepachangelog] category such as `### Added`, `### Changed`, `### Deprecated`, or `### Fixed`. Category headings belong inside `Unreleased`; standalone bullets directly beneath the release heading fail `make lint-changelog`. Never add new entries to a versioned release section.
+- Only the release process moves `Unreleased` entries into a dated version section, updates `package.json`, and publishes to NPM. Run `make lint-changelog` before committing a changelog edit.
 
 
 [docs]: https://docs.superhuman.com/packs/build

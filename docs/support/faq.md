@@ -63,7 +63,7 @@ Plugins don't have a specific owner role, so to transfer ownership you can take 
 
 ## How can I determine which workspace a plugin belongs to?
 
-Although we don't display it in the Pack Studio, each plugin belongs to a specific workspace. The workspace is used by a variety of features, including determining which billing account to use when [selling a plugin][hc_selling]. The workspace is set when the plugin is created, and your default workspace is selected when using the [pack.new](https://pack.new) shortcut.
+Although we don't display it in the Plugin Studio, each plugin belongs to a specific workspace. The workspace is used by a variety of features, including determining which billing account to use when [selling a plugin][hc_selling]. The workspace is set when the plugin is created, and your default workspace is selected when using the [pack.new](https://pack.new) shortcut.
 
 To determine which workspace your plugin belongs to open the following URL in your browser:
 

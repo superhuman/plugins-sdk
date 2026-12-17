@@ -154,19 +154,19 @@ An agent that keeps a decision log in a Docs document. In Slack it recalls past 
       },
     });
 
-    agent.addSuggestedPrompt({
+    agent.addSuggestedAction({
       name: "LogDecision",
       displayName: "Log a decision",
       prompt: "Add a decision to my decision log doc.",
     });
 
-    agent.addSuggestedPrompt({
+    agent.addSuggestedAction({
       name: "RecentDecisions",
       displayName: "What did we decide recently?",
       prompt: "Summarize the decisions logged in the last two weeks.",
     });
 
-    agent.addSuggestedPrompt({
+    agent.addSuggestedAction({
       name: "CreateLog",
       displayName: "Start a decision log",
       prompt: "Create a new decision log doc for my team.",

@@ -10,7 +10,7 @@ search:
 
 # Type Alias: DefaultTriggerMetadata
 
-> **DefaultTriggerMetadata** = `Exclude`\<[`DefaultTriggerDefinition`](DefaultTriggerDefinition.md), [`MailEventTriggerDefinition`](../interfaces/MailEventTriggerDefinition.md)\> \| [`MailEventTriggerMetadata`](../interfaces/MailEventTriggerMetadata.md)
+> **DefaultTriggerMetadata** = `Exclude`\<[`DefaultTriggerDefinition`](DefaultTriggerDefinition.md), [`MailEventTriggerDefinition`](../interfaces/MailEventTriggerDefinition.md) \| `MailLabelAddedEventTriggerDefinition`\> \| [`MailEventTriggerMetadata`](../interfaces/MailEventTriggerMetadata.md) \| `MailLabelAddedEventTriggerMetadata`
 
 A default trigger as it appears in an uploaded plugin. Only mail triggers differ from
 [DefaultTriggerDefinition](DefaultTriggerDefinition.md).

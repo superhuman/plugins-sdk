@@ -178,15 +178,18 @@ While a chat box allows for flexible interactions, it requires users to know wha
 
 {{screenshot("images/agent_suggested_actions.png", "Suggested actions under an agent's chat box")}}
 
-When a user clicks on an action, it sends the associated prompt to the agent, as if they typed it in the chat box. Use the `addSuggestedPrompt()` method to add a suggested action to your agent. You can add at most three (3) actions.
+When a user clicks on an action, it sends the associated prompt to the agent, as if they typed it in the chat box. Use the `addSuggestedAction()` method to add a suggested action to your agent. You can add at most three (3) actions. 
 
 ```ts
-agent.addSuggestedPrompt({
+agent.addSuggestedAction({
   name: "CreatePost",
   displayName: "Create a social post",
   prompt: "Create a social post based on my writing.",
+  contextual: true,
 });
 ```
+
+Set `contextual: true` for an action that needs on-screen content. Contextual actions appear in context-aware surfaces like the sidebar, and are hidden when there is no page context. When absent or `false`, the action shows as a starter button whenever the agent is opened in chat.
 
 
 [connector_images]: ../../connectors/features/images.md#chat

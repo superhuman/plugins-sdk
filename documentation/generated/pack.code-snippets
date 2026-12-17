@@ -329,10 +329,10 @@
     "body": "agent.addDefaultRoutine({\n  name: \"${1:Routine name}\",\n  trigger: {\n    kind: sdk.DefaultTriggerKind.Event,\n    type: sdk.EventTriggerType.Slack,\n    eventType: sdk.SlackEventType.MessageKeyword,\n    keywords: [\n      // TODO: Add keywords here.\n    ],\n  },\n  instructions: `\n    ${3:Instructions for the routine.}\n  `,\n});",
     "scope": "javascript,typescript"
   },
-  "addSuggestedPrompt": {
-    "prefix": "/addSuggestedPrompt",
-    "description": "Adds a suggested prompt that appears as a button in chat.",
-    "body": "// Add at most three suggested prompts.\nagent.addSuggestedPrompt({\n  name: \"${1:MyPrompt}\",\n  displayName: \"${2:My display name}\",\n  prompt: \"${3:The prompt text.}\",\n});",
+  "addSuggestedAction": {
+    "prefix": "/addSuggestedAction",
+    "description": "Adds a suggested action that appears as a button in chat.",
+    "body": "// Add at most three suggested actions.\nagent.addSuggestedAction({\n  name: \"${1:MyAction}\",\n  displayName: \"${2:My display name}\",\n  prompt: \"${3:The prompt text.}\",\n});",
     "scope": "javascript,typescript"
   }
 }

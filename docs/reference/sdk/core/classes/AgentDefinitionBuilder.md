@@ -119,6 +119,37 @@ agent.addDefaultRoutine({
 
 ***
 
+### addSuggestedAction()
+
+> **addSuggestedAction**(`action`): `this`
+
+Adds a suggested action: a starter prompt that shows as a button when someone opens this agent in chat.
+An agent can have up to 3 total (contextual and non-contextual combined). Set `contextual` for an
+action that needs on-screen content.
+
+#### Example
+
+```
+agent.addSuggestedAction({
+  name: 'explainText',
+  displayName: 'Explain this',
+  prompt: 'Explain the highlighted text in plain language',
+  contextual: true,
+});
+```
+
+#### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `action` | [`SuggestedAction`](../interfaces/SuggestedAction.md) |
+
+#### Returns
+
+`this`
+
+***
+
 ### ~~addSuggestedPrompt()~~
 
 > **addSuggestedPrompt**(`prompt`): `this`

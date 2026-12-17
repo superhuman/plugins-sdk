@@ -4,9 +4,9 @@ const agent = sdk.newAgent();
 
 // BEGIN
 
-// Add at most three suggested prompts.
-agent.addSuggestedPrompt({
-  name: "${1:MyPrompt}",
+// Add at most three suggested actions.
+agent.addSuggestedAction({
+  name: "${1:MyAction}",
   displayName: "${2:My display name}",
   prompt: "${3:The prompt text.}",
 });

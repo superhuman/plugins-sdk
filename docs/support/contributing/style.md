@@ -66,12 +66,12 @@ Give each paragraph one main idea. Use lists for choices or parallel guidance, a
 
     You can build a plugin in the browser or on your local machine.
 
-    - In the browser, use Pack Studio without installing tools.
+    - In the browser, use Plugin Studio without installing tools.
     - On your local machine, use your preferred editor and version control.
 
 !!! failure "No"
 
-    Pack Studio lets you build in a browser without installing tools, while local development lets you use your preferred editor and version control. Both options support testing before upload. Choose based on whether you prefer a quick setup or your existing local workflow.
+    Plugin Studio lets you build in a browser without installing tools, while local development lets you use your preferred editor and version control. Both options support testing before upload. Choose based on whether you prefer a quick setup or your existing local workflow.
 
 
 ### Connect related ideas with bridge language
@@ -460,7 +460,7 @@ const MySchema = sdk.makeObjectSchema({
 
 ### 80 character max line length
 
-Limit lines of code to 80 characters. Horizontal space is limited in the Packs Editor side panel and in the Documentation, and lines more than 80 characters can lead to scroll or wrapping that makes it harder to read.
+Limit lines of code to 80 characters. Horizontal space is limited in the Plugin Studio editor and in the Documentation, and lines more than 80 characters can lead to scroll or wrapping that makes it harder to read.
 
 
 ## Documenting Docs and Go differences
@@ -536,13 +536,13 @@ Do not insert line breaks to wrap Markdown text. The renderer wraps it to fit th
 !!! success "Yes"
 
     ```md
-    Pack Studio lets you build a plugin in your browser without installing tools.
+    Plugin Studio lets you build a plugin in your browser without installing tools.
     ```
 
 !!! failure "No"
 
     ```md
-    Pack Studio lets you build a plugin in your browser
+    Plugin Studio lets you build a plugin in your browser
     without installing tools.
     ```
 
@@ -643,7 +643,7 @@ Use "plugin" for the unit a developer builds and uploads, or when discussing top
 
     Keep "Pack" only in the places below, where the product, the code, or the history still uses it. Everywhere else, use the current term.
 
-    - **Product UI labels** - Keep the label exactly as the product shows it, such as Pack Studio, Pack maker tools, Create Pack, Untitled Pack, the **Packs** menu, and the **Pack admin** permission.
+    - **Product UI labels** - Keep the label exactly as the product shows it, such as Pack maker tools, Create Pack, Untitled Pack, the **Packs** menu, and the **Pack admin** permission.
     - **Code identifiers** - Keep names the SDK and API expose, such as `PackDefinition`, `PackDefinitionBuilder`, `newPack()`, `ToolType.Pack`, `PackVersionDefinition`, etc.
     - **Files** - The settings file stays `.coda-pack.json`.
     - **Package name** - Keep the previous package name `@codahq/packs-sdk` when you describe what to migrate from.

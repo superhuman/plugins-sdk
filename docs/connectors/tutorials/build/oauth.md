@@ -412,7 +412,7 @@ The code we've written so far includes only public information about the OAuth f
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Click on the **Settings** tab on the left side of the Pack Studio to bring up the settings for your connector.
+    Click on the **Settings** tab on the left side of the Plugin Studio to bring up the settings for your connector.
 
     Click the **Add OAuth Credentials** button. If you don't see this button, make sure you have built a new version of your connector that includes the OAuth configuration code.
 
@@ -468,7 +468,7 @@ The code we've written so far includes only public information about the OAuth f
     <section class="tutorial-row" markdown>
     <div markdown>
 
-    Back in the **Add OAuth credentials** dialog open in the Pack Studio, enter the client ID and secret you copied.
+    Back in the **Add OAuth credentials** dialog open in the Plugin Studio, enter the client ID and secret you copied.
 
     Click the **Save** button.
 

@@ -9,6 +9,7 @@ import type {DataIndexing} from './api_types';
 import type {ExecutionContext} from './api_types';
 import type {FetchRequest} from './api_types';
 import type {FormulaResult} from './api_types';
+import type {FormulaUiDefinition} from './resources';
 import type {GetPermissionExecutionContext} from './api_types';
 import type {Identity} from './schema';
 import type {NumberHintTypes} from './schema';
@@ -1065,6 +1066,11 @@ export type NumericPackFormula<ParamDefsT extends ParamDefs> = NumericFormula<Pa
 /** A formula that returns a number. */
 export type NumericFormula<ParamDefsT extends ParamDefs> = BaseFormula<ParamDefsT, number> & {
   schema?: NumberSchema;
+  /**
+   * UI resource attached to this top-level formula.
+   * @hidden
+   */
+  readonly ui?: FormulaUiDefinition;
 };
 
 /** @deprecated Use {@link BooleanFormula}. */
@@ -1073,6 +1079,11 @@ export type BooleanPackFormula<ParamDefsT extends ParamDefs> = BooleanFormula<Pa
 /** A formula that returns a boolean. */
 export type BooleanFormula<ParamDefsT extends ParamDefs> = BaseFormula<ParamDefsT, boolean> & {
   schema?: BooleanSchema;
+  /**
+   * UI resource attached to this top-level formula.
+   * @hidden
+   */
+  readonly ui?: FormulaUiDefinition;
 };
 
 /** @deprecated Use {@link StringFormula}. */
@@ -1081,6 +1092,11 @@ export type StringPackFormula<ParamDefsT extends ParamDefs> = StringFormula<Para
 /** A formula that returns a string. */
 export type StringFormula<ParamDefsT extends ParamDefs> = BaseFormula<ParamDefsT, SchemaType<StringSchema>> & {
   schema?: StringSchema;
+  /**
+   * UI resource attached to this top-level formula.
+   * @hidden
+   */
+  readonly ui?: FormulaUiDefinition;
 };
 
 /** @deprecated Use {@link ObjectFormula}. */
@@ -1097,6 +1113,11 @@ export type ObjectFormula<ParamDefsT extends ParamDefs, SchemaT extends Schema> 
   schema?: SchemaT;
   // object formula execute result property key will be normalized.
   execute(params: ParamValues<ParamDefsT>, context: ExecutionContext): Promise<object> | object;
+  /**
+   * UI resource attached to this top-level formula.
+   * @hidden
+   */
+  readonly ui?: FormulaUiDefinition;
 };
 
 // can't use a map (e.g. ResultTypeToFormulaTypeMap<ParamDefs, SchemaT>[ResultT]) here since
@@ -1170,7 +1191,7 @@ export type PackFormulaMetadata = FormulaMetadata;
 /** @hidden */
 export type FormulaMetadata = Omit<
   TypedFormula,
-  'execute' | 'executeUpdate' | 'executeGetPermissions' | 'validateParameters'
+  'execute' | 'executeUpdate' | 'executeGetPermissions' | 'validateParameters' | 'ui'
 > & {
   validateParameters?: MetadataFormulaMetadata<ExecutionContext, ParameterValidationResult>;
   /**
@@ -1187,14 +1208,21 @@ export type FormulaMetadata = Omit<
 export type ObjectPackFormulaMetadata = ObjectFormulaMetadata;
 
 /** @hidden */
-export type ObjectFormulaMetadata = Omit<TypedObjectFormula, 'execute' | 'validateParameters'> & {
+export type ObjectFormulaMetadata = Omit<TypedObjectFormula, 'execute' | 'validateParameters' | 'ui'> & {
   validateParameters?: MetadataFormulaMetadata<ExecutionContext, ParameterValidationResult>;
+  /**
+   * UI configuration for this top-level formula.
+   * @hidden
+   */
+  ui?: PackFormulaUi;
 };
 
 /** @deprecated Use {@link isObjectFormula}. */
 export const isObjectPackFormula = isObjectFormula;
 
-export function isObjectFormula(fn: FormulaMetadata): fn is ObjectFormulaMetadata {
+export function isObjectFormula(fn: FormulaMetadata): fn is ObjectFormulaMetadata;
+export function isObjectFormula(fn: TypedFormula): fn is TypedObjectFormula;
+export function isObjectFormula(fn: FormulaMetadata | TypedFormula): boolean {
   return fn.resultType === Type.object;
 }
 
@@ -1545,6 +1573,11 @@ export interface SyncFormulaDef<
    * For sync tables, the execution context will include a `sync` field.
    */
   validateParameters?: MetadataFormula<SyncExecutionContext, ParameterValidationResult>;
+  /**
+   * Sync table formulas do not support UI resources.
+   * @hidden
+   */
+  ui?: never;
 }
 
 /**
@@ -1800,7 +1833,13 @@ export interface OnErrorFormulaOptions {
  */
 export interface BaseFormulaDef<ParamDefsT extends ParamDefs, ResultT extends string | number | boolean | object>
   extends PackFormulaDef<ParamDefsT, ResultT>,
-    OnErrorFormulaOptions {}
+    OnErrorFormulaOptions {
+  /**
+   * UI resource attached to this top-level formula.
+   * @hidden
+   */
+  readonly ui?: FormulaUiDefinition;
+}
 
 /**
  * A definition accepted by {@link makeFormula} for a formula that returns a string.
@@ -1961,10 +2000,16 @@ export type MetadataFormula<
   ContextT extends ExecutionContext = ExecutionContext,
   ResultT extends FormulaResult = LegacyDefaultMetadataReturnType,
 > = BaseFormula<[ParamDef<Type.string>, ParamDef<Type.string>], ResultT, ContextT> & {
+  /**
+   * Metadata formulas do not support UI resources.
+   * @hidden
+   */
+  ui?: never;
   schema?: any;
 };
 
 type GenericMetadataFormula = BaseFormula<ParamDefs, any> & {
+  ui?: never;
   schema?: any;
 };
 
@@ -2032,19 +2077,26 @@ export interface PropertyOptionsAnnotatedResult {
  * These are constructed by {@link makePropertyOptionsFormula}.
  * @hidden
  */
-export type PropertyOptionsMetadataFormula<SchemaT extends Schema> = ObjectFormula<[], ArraySchema<SchemaT>> & {
+export type PropertyOptionsMetadataFormula<SchemaT extends Schema> = Omit<
+  ObjectFormula<[], ArraySchema<SchemaT>>,
+  'ui'
+> & {
+  ui?: never;
   execute(params: ParamValues<[]>, context: PropertyOptionsExecutionContext): Promise<object> | object;
 };
 
 export type MetadataFormulaMetadata<
   ContextT extends ExecutionContext = ExecutionContext,
   ResultT extends FormulaResult = LegacyDefaultMetadataReturnType,
-> = Omit<MetadataFormula<ContextT, ResultT>, 'execute' | 'validateParameters'>;
+> = Omit<MetadataFormula<ContextT, ResultT>, 'execute' | 'validateParameters' | 'ui'>;
 
 /**
  * @hidden
  */
-export declare type GenericMetadataFormulaMetadata = Omit<GenericMetadataFormula, 'execute' | 'validateParameters'>;
+export declare type GenericMetadataFormulaMetadata = Omit<
+  GenericMetadataFormula,
+  'execute' | 'validateParameters' | 'ui'
+>;
 
 /**
  * Historically, metadata formulas could return a variety of types.
@@ -2179,7 +2231,8 @@ export function makePropertyOptionsFormula<SchemaT extends Schema>({
     items: schema,
   };
   const formula = makeFormula<[], ValueType.Array, SchemaT>(formulaDefn);
-  return formula;
+  const {ui: _ui, ...rest} = formula;
+  return rest;
 }
 
 /**

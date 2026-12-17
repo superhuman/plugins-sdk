@@ -489,11 +489,11 @@
   },
   {
     "triggerTokens": [
-      "addSuggestedPrompt",
-      "suggestedPrompt",
-      "SuggestedPrompt"
+      "addSuggestedAction",
+      "suggestedAction",
+      "SuggestedAction"
     ],
-    "content": "Adds a suggested prompt that appears as a button in chat.",
-    "code": "// Add at most three suggested prompts.\nagent.addSuggestedPrompt({\n  name: \"${1:MyPrompt}\",\n  displayName: \"${2:My display name}\",\n  prompt: \"${3:The prompt text.}\",\n});"
+    "content": "Adds a suggested action that appears as a button in chat.",
+    "code": "// Add at most three suggested actions.\nagent.addSuggestedAction({\n  name: \"${1:MyAction}\",\n  displayName: \"${2:My display name}\",\n  prompt: \"${3:The prompt text.}\",\n});"
   }
 ]

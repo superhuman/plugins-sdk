@@ -4,7 +4,8 @@ import type {AdminAuthentication} from '../types';
 import type {AdminAuthenticationTypes} from '../types';
 import {AdminSetupRequirement} from '../types';
 import type {AgentConnectorMcpTool} from '../types';
-import type {AgentDefinition} from '../types';
+import type {AgentDefinitionMetadata} from '../compiled_types';
+import type {AgentMemoryMetadata} from '../compiled_types';
 import type {AgentRoutineMetadata} from '../types';
 import type {AgentTool} from '../types';
 import {AllPrecannedDates} from '../api_types';
@@ -77,7 +78,9 @@ import type {MailEventFilters} from '../types';
 import type {MailEventTriggerMetadata} from '../types';
 import {MailEventType} from '../types';
 import {MailFilterField} from '../types';
+import type {MailLabelAddedEventTriggerMetadata} from '../types';
 import type {MailTextFilterCondition} from '../types';
+import type {MemoryStoreMetadata} from '../compiled_types';
 import type {MessagingContentCategorization} from '../schema';
 import type {MultiHeaderTokenAuthentication} from '../types';
 import type {MultiQueryParamTokenAuthentication} from '../types';
@@ -140,6 +143,7 @@ import type {SkillEntrypointConfig} from '../types';
 import type {SkillEntrypoints} from '../types';
 import {SkillModel} from '../types';
 import type {SkillModelConfiguration} from '../types';
+import type {SlackAgentMentionedEventTriggerDefinition} from '../types';
 import type {SlackEventTriggerDefinition} from '../types';
 import {SlackEventType} from '../types';
 import type {SliderSchema} from '../schema';
@@ -230,6 +234,9 @@ export const Limits = {
   MaxFilterConditions: 20,
   MaxKeywords: 50,
   MaxMcpSearchToolsPerServer: 16,
+  MaxResourceBytes: 2 * 1024 * 1024,
+  MaxResourceCount: 20,
+  MaxUploadPayloadBytes: 50 * 1024 * 1024,
   MaxSkillCount: 15,
   McpSearchToolName: 128,
   MaxSuggestedPromptsPerPack: 3,
@@ -276,6 +283,13 @@ const resourceDescriptorSchema = z.strictObject({
 });
 const resourceListSchema = z.array(resourceDescriptorSchema).optional();
 const topLevelFormulaUiSchema = z.object({ui: z.object({resourceKey: resourceKeySchema}).optional()});
+const disallowedFormulaUiMessage = 'UI resources are only supported on top-level formulas.';
+const disallowedFormulaUiField = z
+  .unknown()
+  .optional()
+  .refine(value => value === undefined, disallowedFormulaUiMessage);
+const disallowedFormulaUiSchema = z.object({ui: disallowedFormulaUiField});
+const metadataFormulaWithoutUiSchema = z.looseObject({ui: disallowedFormulaUiField}).optional();
 
 interface PackResourceMetadata {
   resources?: PackResource[];
@@ -908,8 +922,8 @@ const setEndpointPostSetupValidator = zodCompleteObject<SetEndpoint>({
   name: z.string(),
   description: z.string(),
   // TODO(jonathan): Remove this from the metadata object, only needs to be present in the full bundle.
-  getOptions: z.unknown().optional(),
-  getOptionsFormula: z.unknown().optional(),
+  getOptions: metadataFormulaWithoutUiSchema,
+  getOptionsFormula: metadataFormulaWithoutUiSchema,
 }).refine(
   data => data.getOptions || data.getOptionsFormula,
   'Either getOptions or getOptionsFormula must be specified.',
@@ -944,8 +958,8 @@ function buildMetadataSchema({sdkVersion}: BuildMetadataSchemaArgs): {
   const baseAuthenticationValidators = {
     // TODO(jonathan): Remove these after fixing/exporting types for Authentication metadata, as they're only present
     // in the full bundle, not the metadata.
-    getConnectionName: z.unknown().optional(),
-    getConnectionUserId: z.unknown().optional(),
+    getConnectionName: metadataFormulaWithoutUiSchema,
+    getConnectionUserId: metadataFormulaWithoutUiSchema,
     instructionsUrl: z.string().optional(),
     requiresEndpointUrl: z.boolean().optional(),
     endpointSetBy: z.nativeEnum(EndpointSetBy).optional(),
@@ -1287,7 +1301,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     description: z.string().max(Limits.BuildingBlockDescription),
     instructions: z.string().max(Limits.PromptLength).optional(),
     optional: z.boolean().optional(),
-    autocomplete: z.unknown().optional(),
+    autocomplete: metadataFormulaWithoutUiSchema,
     defaultValue: z.unknown().optional(),
     suggestedValue: z.unknown().optional(),
     ingestionSuggestedValue: z.unknown().optional(),
@@ -1396,10 +1410,12 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     extraOAuthScopes: z.array(z.string()).optional(),
     allowedAuthenticationNames: z.array(z.string()).optional(),
     // Has to be any to avoid circular dependency.
-    validateParameters: z.any().optional(),
+    validateParameters: metadataFormulaWithoutUiSchema,
   };
 
-  const booleanPackFormulaSchema = zodCompleteObject<Omit<FormulaOptions<any, BooleanPackFormula<any>>, 'execute'>>({
+  const booleanPackFormulaSchema = zodCompleteObject<
+    Omit<FormulaOptions<any, BooleanPackFormula<any>>, 'execute' | 'ui'>
+  >({
     ...commonPackFormulaSchema,
     resultType: zodDiscriminant(Type.boolean),
     schema: zodCompleteObject<BooleanSchema>({
@@ -1558,7 +1574,9 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     numericDurationPropertySchema,
   ]);
 
-  const numericPackFormulaSchema = zodCompleteObject<Omit<FormulaOptions<any, NumericPackFormula<any>>, 'execute'>>({
+  const numericPackFormulaSchema = zodCompleteObject<
+    Omit<FormulaOptions<any, NumericPackFormula<any>>, 'execute' | 'ui'>
+  >({
     ...commonPackFormulaSchema,
     resultType: zodDiscriminant(Type.number),
     schema: numberPropertySchema.optional(),
@@ -1665,7 +1683,9 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     stringWithOptionsPropertySchema,
   ]);
 
-  const stringPackFormulaSchema = zodCompleteObject<Omit<FormulaOptions<any, StringPackFormula<any>>, 'execute'>>({
+  const stringPackFormulaSchema = zodCompleteObject<
+    Omit<FormulaOptions<any, StringPackFormula<any>>, 'execute' | 'ui'>
+  >({
     ...commonPackFormulaSchema,
     resultType: zodDiscriminant(Type.string),
     schema: stringPropertySchema.optional(),
@@ -2346,7 +2366,9 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
         !('options' in schemaForOptions && schemaForOptions.options);
       return result;
     }, 'You must set "codaType" to ValueHintType.SelectList or ValueHintType.Reference when setting an "options" property.');
-  const objectPackFormulaSchema = zodCompleteObject<Omit<FormulaOptions<any, ObjectPackFormula<any, any>>, 'execute'>>({
+  const objectPackFormulaSchema = zodCompleteObject<
+    Omit<FormulaOptions<any, ObjectPackFormula<any, any>>, 'execute' | 'ui'>
+  >({
     ...commonPackFormulaSchema,
     resultType: zodDiscriminant(Type.object),
     // TODO(jonathan): See if we should really allow this. The SDK right now explicitly tolerates an undefined
@@ -2377,6 +2399,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
       },
       {message: 'validateParameters is only allowed on sync formulas.'},
     );
+  const nonTopLevelFormulaMetadataSchema = formulaMetadataSchema.and(disallowedFormulaUiSchema);
 
   const formatMetadataSchema = zodCompleteObject<PackFormatMetadata>({
     name: z.string().max(Limits.BuildingBlockName),
@@ -2408,6 +2431,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     updateOptions: z.strictObject({extraOAuthScopes: commonPackFormulaSchema.extraOAuthScopes}).optional(),
     maxPermissionBatchSize: z.number().min(1).max(Limits.PermissionsBatchSize).optional(),
     supportsGetPermissions: z.boolean().optional(),
+    ui: disallowedFormulaUiField,
   });
 
   const baseSyncTableSchema = {
@@ -2437,7 +2461,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     namedAutocompletes:
       sdkVersion && semver.satisfies(sdkVersion, '<=1.4.0') ? z.any().optional() : z.never().optional(),
     namedPropertyOptions: z
-      .record(z.string(), formulaMetadataSchema)
+      .record(z.string(), nonTopLevelFormulaMetadataSchema)
       .optional()
       .default({})
       .superRefine((data, context) => {
@@ -2471,7 +2495,7 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     // and filter them out. A real regular sync table wouldn't specify `isDynamic` at all here, but including
     // it in the validator like this helps zod flag it in the way we need.
     isDynamic: zodDiscriminant(false).optional(),
-    getSchema: formulaMetadataSchema.optional(),
+    getSchema: nonTopLevelFormulaMetadataSchema.optional(),
   }).strict();
 
   const genericDynamicSyncTableSchema = zodCompleteObject<
@@ -2481,14 +2505,14 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
   >({
     ...baseSyncTableSchema,
     isDynamic: zodDiscriminant(true),
-    getName: formulaMetadataSchema,
-    getDisplayUrl: formulaMetadataSchema,
-    listDynamicUrls: formulaMetadataSchema.optional(),
-    searchDynamicUrls: formulaMetadataSchema.optional(),
-    getSchema: formulaMetadataSchema,
+    getName: nonTopLevelFormulaMetadataSchema,
+    getDisplayUrl: nonTopLevelFormulaMetadataSchema,
+    listDynamicUrls: nonTopLevelFormulaMetadataSchema.optional(),
+    searchDynamicUrls: nonTopLevelFormulaMetadataSchema.optional(),
+    getSchema: nonTopLevelFormulaMetadataSchema,
     autocomplete:
       sdkVersion && semver.satisfies(sdkVersion, '<=1.4.0') ? objectPackFormulaSchema.optional() : z.never().optional(),
-    propertyOptions: objectPackFormulaSchema.optional(),
+    propertyOptions: objectPackFormulaSchema.and(disallowedFormulaUiSchema).optional(),
   }).strict();
 
   const syncTableSchema = z
@@ -2676,15 +2700,45 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
       .optional(),
   });
 
+  const memoryStoreSchema = zodCompleteStrictObject<MemoryStoreMetadata>({
+    name: z.string().regex(/^[a-z][a-z0-9-]{0,63}$/),
+    description: z.string().trim().min(1).max(2000),
+    capturePrompt: z.string().trim().min(1).max(8000).optional(),
+    agentCanSave: z.boolean().optional(),
+    maxChars: z
+      .number()
+      .int()
+      .positive()
+      .max(16 * 1024)
+      .optional(),
+  }).refine(store => store.capturePrompt !== undefined || store.agentCanSave === true, {
+    path: ['agentCanSave'],
+    message: 'A category needs a capture prompt or agent saves',
+  });
+
+  const agentMemorySchema = zodCompleteStrictObject<AgentMemoryMetadata>({
+    stores: z.array(memoryStoreSchema).min(1).max(8).optional(),
+    required: z.boolean().optional(),
+  }).superRefine((memory, context) => {
+    const names = new Set<string>();
+    for (const [index, store] of (memory.stores ?? []).entries()) {
+      if (names.has(store.name)) {
+        context.addIssue({code: 'custom', path: ['stores', index, 'name'], message: 'Store names must be unique'});
+      }
+      names.add(store.name);
+    }
+  });
+
   const agentToolSchema = z.discriminatedUnion(
     'type',
     [agentPackToolSchema, codaDocsToolSchema, mailAndCalendarToolSchema, webSearchToolSchema],
     {error: 'An agent can only use the Docs, Mail, web search, and Pack tools.'},
   );
 
-  const agentSchema = zodCompleteStrictObject<AgentDefinition>({
+  const agentSchema = zodCompleteStrictObject<AgentDefinitionMetadata>({
     instructions: z.string({error: MissingInstructions}).min(1, MissingInstructions).max(Limits.PromptLength),
     firstRunSetup: z.string().max(Limits.FirstRunSetupLength).optional(),
+    memory: z.union([z.literal(false), agentMemorySchema]).optional(),
     tools: z
       .array(agentToolSchema)
       .optional()
@@ -2772,19 +2826,43 @@ ${endpointKey ? 'endpointKey is set' : `requiresEndpointUrl is ${requiresEndpoin
     combinator: z.nativeEnum(FilterCombinator).optional(),
   });
 
-  const mailEventTriggerSchema = zodCompleteStrictObject<MailEventTriggerMetadata>({
+  const mailMessageEventTriggerSchema = zodCompleteStrictObject<MailEventTriggerMetadata>({
     kind: eventTriggerKindSchema,
     type: z.literal(EventTriggerType.Mail),
-    mailEventType: z.nativeEnum(MailEventType),
+    mailEventType: z.enum([MailEventType.MessageReceived, MailEventType.MessageSent]),
     filters: mailEventFiltersSchema,
   });
 
-  const slackEventTriggerSchema = zodCompleteStrictObject<SlackEventTriggerDefinition>({
+  // Label ids belong to each mailbox, so the author cannot name one; strict, so filters are rejected.
+  const mailLabelAddedEventTriggerSchema = zodCompleteStrictObject<MailLabelAddedEventTriggerMetadata>({
+    kind: eventTriggerKindSchema,
+    type: z.literal(EventTriggerType.Mail),
+    mailEventType: z.literal(MailEventType.LabelAdded),
+  });
+
+  const mailEventTriggerSchema = z.discriminatedUnion('mailEventType', [
+    mailMessageEventTriggerSchema,
+    mailLabelAddedEventTriggerSchema,
+  ]);
+
+  const slackKeywordEventTriggerSchema = zodCompleteStrictObject<SlackEventTriggerDefinition>({
     kind: eventTriggerKindSchema,
     type: z.literal(EventTriggerType.Slack),
-    eventType: z.nativeEnum(SlackEventType),
+    eventType: z.literal(SlackEventType.MessageKeyword),
     keywords: z.array(keywordSchema).max(Limits.MaxKeywords).optional(),
   });
+
+  // Fires on any mention of the agent; strict, so keywords are rejected.
+  const slackAgentMentionedEventTriggerSchema = zodCompleteStrictObject<SlackAgentMentionedEventTriggerDefinition>({
+    kind: eventTriggerKindSchema,
+    type: z.literal(EventTriggerType.Slack),
+    eventType: z.literal(SlackEventType.AgentMentioned),
+  });
+
+  const slackEventTriggerSchema = z.discriminatedUnion('eventType', [
+    slackKeywordEventTriggerSchema,
+    slackAgentMentionedEventTriggerSchema,
+  ]);
 
   // Each notetaker field bounds its own value.
   const notetakerParticipantConditionSchema = zodCompleteStrictObject<NotetakerAddressFilterCondition>({

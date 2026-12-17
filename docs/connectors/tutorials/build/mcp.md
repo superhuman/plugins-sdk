@@ -52,7 +52,7 @@ A connector is a thin wrapper around the MCP server, so start by pinning down wh
 
 ## :fontawesome-solid-laptop-code: Write the code
 
-The code is the same either way. In the CLI replace the contents of `index.ts`, and in the Pack Studio replace the contents of the editor. Build it up one step at a time.
+The code is the same either way. In the CLI replace the contents of `index.ts`, and in the Plugin Studio replace the contents of the editor. Build it up one step at a time.
 
 === ":material-numeric-1-circle: Add the boilerplate"
 

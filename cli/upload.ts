@@ -1,4 +1,5 @@
 import type {ArgumentsCamelCase} from 'yargs';
+import {Limits} from '../testing/upload_validation';
 import type {Logger} from '../api_types';
 import type {PackUpload} from '../compiled_types';
 import type {PackVersionDefinition} from '..';
@@ -27,6 +28,7 @@ import {printAndExit as printAndExitImpl} from '../testing/helpers';
 import {readFile} from '../testing/helpers';
 import {tryParseSystemError} from './errors';
 import {v4} from 'uuid';
+import {validateFormulaUiResources} from './validate';
 import {validateMetadata} from './validate';
 
 interface UploadArgs {
@@ -105,6 +107,7 @@ export async function handleUpload({
     // notice if there are issues with how it's returned.
     logger.info('Validating Pack metadata...');
     const metadataWithFakeVersion = !packVersion ? {...metadata, version: '0.0.1'} : metadata;
+    const resourceArtifacts = validateFormulaUiResources(metadataWithFakeVersion, manifest);
     await validateMetadata(metadataWithFakeVersion, {checkDeprecationWarnings: false});
 
     if (!packVersion) {
@@ -138,11 +141,19 @@ export async function handleUpload({
 
     const upload: PackUpload = {
       metadata,
+      resourceArtifacts,
       sdkVersion: codaPacksSDKVersion,
       bundle: bundle.toString(),
       sourceMap: sourceMap.toString(),
     };
     const uploadPayload = JSON.stringify(upload);
+
+    const uploadPayloadBytes = Buffer.byteLength(uploadPayload, 'utf8');
+    if (uploadPayloadBytes > Limits.MaxUploadPayloadBytes) {
+      const limitMiB = Limits.MaxUploadPayloadBytes / (1024 * 1024);
+      const payloadMiB = (uploadPayloadBytes / (1024 * 1024)).toFixed(1);
+      printAndExit(`Pack upload size (${payloadMiB} MiB) exceeds the ${limitMiB} MiB upload limit.`);
+    }
 
     const bundleHash = computeSha256(uploadPayload);
 

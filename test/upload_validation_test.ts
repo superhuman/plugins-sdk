@@ -1,5 +1,6 @@
 import {testHelper} from './test_helper';
 import {AdminSetupRequirement} from '../types';
+import type {AgentDefinition} from '../types';
 import type {AgentTool} from '../types';
 import type {AllToolTypes} from '../types';
 import type {AllowedAuthentication} from '../types';
@@ -377,7 +378,7 @@ describe('Pack metadata Validation', async () => {
     assert.notProperty(result, 'resources');
   });
 
-  it('strips resource references from nested metadata formulas', async () => {
+  it('rejects resource references on nested metadata formulas', async () => {
     const table = makeSyncTable({
       name: 'Table',
       identityName: 'Row',
@@ -390,7 +391,7 @@ describe('Pack metadata Validation', async () => {
       formula: {name: 'Rows', description: '', parameters: [], execute: async () => ({result: []})},
     });
     const compiled = compileSyncTable(table);
-    const result = await validateJson({
+    const err = await validateJsonAndAssertFails({
       ...createFakePackVersionMetadata(),
       syncTables: [
         {
@@ -400,8 +401,13 @@ describe('Pack metadata Validation', async () => {
         },
       ],
     });
-    assert.notProperty(result.syncTables[0].getter, 'ui');
-    assert.notProperty(result.syncTables[0].namedPropertyOptions!.color, 'ui');
+    assert.deepEqual(err.validationErrors, [
+      {path: 'syncTables[0].getter.ui', message: 'UI resources are only supported on top-level formulas.'},
+      {
+        path: 'syncTables[0].namedPropertyOptions.color.ui',
+        message: 'UI resources are only supported on top-level formulas.',
+      },
+    ]);
   });
 
   it('simple valid upload', async () => {
@@ -9123,6 +9129,137 @@ describe('Pack metadata Validation', async () => {
       assert.deepEqual(result.agent?.tools, tools);
     });
 
+    describe('memory', () => {
+      const savedStore = {name: 'preferences', description: 'Writing preferences', agentCanSave: true};
+
+      it('preserves capture and agent-save categories through upload metadata', async () => {
+        const memory = {
+          stores: [
+            savedStore,
+            {
+              name: 'projects',
+              description: 'Projects the user is working on',
+              capturePrompt: 'Remember the user’s active projects.',
+              agentCanSave: false,
+              maxChars: 4096,
+            },
+          ],
+        };
+        const metadata = await validateJson(
+          createFakeAgentMetadata({agent: {instructions: 'Help.', tools: [], memory}}),
+        );
+        assert.deepEqual(metadata.agent?.memory, memory);
+      });
+
+      it('accepts category values at each limit', async () => {
+        const atLimit = {
+          ...savedStore,
+          name: `p${'a'.repeat(63)}`,
+          description: 'd'.repeat(2000),
+          capturePrompt: 'c'.repeat(8000),
+          maxChars: 16 * 1024,
+        };
+        const eight = Array.from({length: 8}, (_, index) => ({...savedStore, name: `store-${index}`}));
+        for (const stores of [[atLimit], eight, [{...savedStore, name: 'p', maxChars: 1}]]) {
+          const memory = {stores};
+          const metadata = await validateJson(
+            createFakeAgentMetadata({agent: {instructions: 'Help.', tools: [], memory}}),
+          );
+          assert.deepEqual(metadata.agent?.memory, memory);
+        }
+      });
+
+      for (const {label, store, field} of [
+        {label: 'uppercase name', store: {...savedStore, name: 'Preferences'}, field: 'name'},
+        {label: 'long name', store: {...savedStore, name: 'p'.repeat(65)}, field: 'name'},
+        {label: 'blank description', store: {...savedStore, description: '  '}, field: 'description'},
+        {label: 'long description', store: {...savedStore, description: 'p'.repeat(2001)}, field: 'description'},
+        {label: 'blank capture prompt', store: {...savedStore, capturePrompt: '  '}, field: 'capturePrompt'},
+        {label: 'long capture prompt', store: {...savedStore, capturePrompt: 'p'.repeat(8001)}, field: 'capturePrompt'},
+        {
+          label: 'no capture or save',
+          store: {name: 'preferences', description: 'Writing preferences'},
+          field: 'agentCanSave',
+        },
+        {label: 'no write path', store: {...savedStore, agentCanSave: false}, field: 'agentCanSave'},
+        {label: 'zero limit', store: {...savedStore, maxChars: 0}, field: 'maxChars'},
+        {label: 'fractional limit', store: {...savedStore, maxChars: 1.5}, field: 'maxChars'},
+        {label: 'oversized limit', store: {...savedStore, maxChars: 16385}, field: 'maxChars'},
+      ]) {
+        it(`rejects a category with ${label}`, async () => {
+          const err = await validateJsonAndAssertFails(
+            createFakeAgentMetadata({
+              agent: {instructions: 'Help.', tools: [], memory: {stores: [store]}},
+            }),
+          );
+          assert.include(
+            (err.validationErrors ?? []).map(error => error.path),
+            `agent.memory.stores[0].${field}`,
+          );
+        });
+      }
+
+      it('rejects uncompiled capture instructions in upload metadata', async () => {
+        const store = {...savedStore, captureInstructions: 'Remember preferences.'};
+        const err = await validateJsonAndAssertFails(
+          createFakeAgentMetadata({agent: {instructions: 'Help.', tools: [], memory: {stores: [store]}}}),
+        );
+        assert.include(
+          (err.validationErrors ?? []).map(error => error.path),
+          'agent.memory.stores[0]',
+        );
+      });
+
+      it('rejects unknown category fields', async () => {
+        const store = {...savedStore, scope: 'shared'};
+        const err = await validateJsonAndAssertFails(
+          createFakeAgentMetadata({
+            agent: {instructions: 'Help.', tools: [], memory: {stores: [store]}},
+          }),
+        );
+        assert.deepEqual(
+          (err.validationErrors ?? []).map(error => error.path),
+          ['agent.memory', 'agent.memory.stores[0]'],
+        );
+      });
+
+      for (const stores of [[], Array.from({length: 9}, (_, index) => ({...savedStore, name: `store-${index}`}))]) {
+        it(`rejects ${stores.length} categories`, async () => {
+          const err = await validateJsonAndAssertFails(
+            createFakeAgentMetadata({agent: {instructions: 'Help.', tools: [], memory: {stores}}}),
+          );
+          assert.include(
+            (err.validationErrors ?? []).map(error => error.path),
+            'agent.memory.stores',
+          );
+        });
+      }
+
+      it('rejects duplicate category names even when their contents differ', async () => {
+        const err = await validateJsonAndAssertFails(
+          createFakeAgentMetadata({
+            agent: {
+              instructions: 'Help.',
+              tools: [],
+              memory: {stores: [savedStore, {...savedStore, description: 'Other facts'}]},
+            },
+          }),
+        );
+        assert.deepEqual(err.validationErrors, [
+          {path: 'agent.memory.stores[1].name', message: 'Store names must be unique'},
+        ]);
+      });
+
+      it('accepts disabled, default, and required memory', async () => {
+        for (const memory of [false, {}, {required: true}] satisfies Array<NonNullable<AgentDefinition['memory']>>) {
+          const result = await validateJson(
+            createFakeAgentMetadata({agent: {instructions: 'Help.', tools: [], memory}}),
+          );
+          assert.deepEqual(result.agent?.memory, memory);
+        }
+      });
+    });
+
     // Only a hand-written manifest reaches validation with these.
     it('rejects a connector that does not name its pack', async () => {
       const err = await validateJsonAndAssertFails(
@@ -9911,6 +10048,73 @@ describe('Pack metadata Validation', async () => {
       });
       const result = await validateJson(metadata);
       assert.deepEqual(result.defaultTriggers, [slackTrigger]);
+    });
+
+    it('validates a slack agent-mentioned trigger', async () => {
+      const slackTrigger: DefaultTriggerMetadata = {
+        kind: DefaultTriggerKind.Event,
+        type: EventTriggerType.Slack,
+        eventType: SlackEventType.AgentMentioned,
+      };
+      const metadata = createFakeAgentMetadata({
+        agent: {instructions: 'Do a thing.', tools: []},
+        defaultTriggers: [slackTrigger],
+      });
+      const result = await validateJson(metadata);
+      assert.deepEqual(result.defaultTriggers, [slackTrigger]);
+    });
+
+    it('rejects keywords on a slack agent-mentioned trigger, which fires on any mention', async () => {
+      for (const keywords of [[], ['deploy']]) {
+        const err = await validateJsonAndAssertFails(
+          createFakeAgentMetadata({
+            agent: {instructions: 'Do a thing.', tools: []},
+            defaultTriggers: [
+              {
+                kind: DefaultTriggerKind.Event,
+                type: EventTriggerType.Slack,
+                eventType: SlackEventType.AgentMentioned,
+                keywords,
+              } as any,
+            ],
+          }),
+        );
+        assert.isNotEmpty(err.validationErrors);
+      }
+    });
+
+    it('validates a mail label-added trigger, which takes no filters', async () => {
+      const mailTrigger: DefaultTriggerMetadata = {
+        kind: DefaultTriggerKind.Event,
+        type: EventTriggerType.Mail,
+        mailEventType: MailEventType.LabelAdded,
+      };
+      const metadata = createFakeAgentMetadata({
+        agent: {instructions: 'Do a thing.', tools: []},
+        defaultTriggers: [mailTrigger],
+      });
+      const result = await validateJson(metadata);
+      assert.deepEqual(result.defaultTriggers, [mailTrigger]);
+    });
+
+    it('rejects filters on a mail label-added trigger, since label ids belong to each mailbox', async () => {
+      const err = await validateJsonAndAssertFails(
+        createFakeAgentMetadata({
+          agent: {instructions: 'Do a thing.', tools: []},
+          defaultTriggers: [
+            {
+              kind: DefaultTriggerKind.Event,
+              type: EventTriggerType.Mail,
+              mailEventType: MailEventType.LabelAdded,
+              // Valid message filters, so only their presence on a label-added trigger can fail.
+              filters: {
+                conditions: [{field: MailFilterField.Subject, operator: FilterOperator.TextContains, value: 'invoice'}],
+              },
+            } as any,
+          ],
+        }),
+      );
+      assert.isNotEmpty(err.validationErrors);
     });
 
     it('rejects blank, too many, or too long slack keywords', async () => {

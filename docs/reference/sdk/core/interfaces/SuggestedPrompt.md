@@ -25,6 +25,10 @@ agent.addSuggestedPrompt({
 });
 ```
 
+## Extended by
+
+- [`SuggestedAction`](SuggestedAction.md)
+
 ## Properties
 
 ### displayName

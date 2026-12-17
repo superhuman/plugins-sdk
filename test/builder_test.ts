@@ -986,6 +986,60 @@ describe('Agent builder', () => {
       ]);
     });
 
+    it('compiles capture instructions to the Docs wire field for builders and plain manifests', async () => {
+      const memory = {
+        required: true,
+        stores: [
+          {
+            name: 'preferences',
+            description: 'Writing preferences',
+            captureInstructions: 'Remember writing preferences.',
+          },
+          {name: 'projects', description: 'Projects', agentCanSave: true},
+        ],
+      };
+      agent.setVersion('1.0.0').setInstructions('Help.').setMemory(memory);
+      const plainManifest = {...newPack(), version: '1.0.0', agent: {instructions: 'Help.', tools: [], memory}};
+      const builderManifest = agent as unknown as PackVersionDefinition; // allow-partial-cast: AgentDefinitionBuilder
+      for (const manifest of [builderManifest, plainManifest]) {
+        const metadata = compilePackMetadata(manifest);
+        const validated = await validatePackVersionMetadata(JSON.parse(JSON.stringify(metadata)), undefined);
+        assert.deepEqual(validated.agent?.memory, {
+          required: true,
+          stores: [
+            {name: 'preferences', description: 'Writing preferences', capturePrompt: 'Remember writing preferences.'},
+            {name: 'projects', description: 'Projects', agentCanSave: true},
+          ],
+        });
+      }
+      assert.deepEqual(agent.agent.memory, memory);
+      assert.deepEqual(plainManifest.agent.memory, memory);
+    });
+
+    it('preserves disabled and default memory through compilation', () => {
+      for (const memory of [false, {}, {required: true}] as const) {
+        agent.setMemory(memory);
+        const builderManifest = agent as unknown as PackVersionDefinition; // allow-partial-cast: AgentDefinitionBuilder
+        assert.deepEqual(compilePackMetadata(builderManifest).agent?.memory, memory);
+      }
+    });
+
+    it('configures memory independently of setTools and copies custom stores', () => {
+      assert.isUndefined(agent.agent.memory);
+      const store = {name: 'preferences', description: 'Writing preferences', agentCanSave: true};
+      agent.setMemory({stores: [store], required: true});
+      store.description = 'Changed after declaration';
+      agent.setTools({docs: true});
+      assert.deepEqual(agent.agent.memory, {
+        stores: [{name: 'preferences', description: 'Writing preferences', agentCanSave: true}],
+        required: true,
+      });
+      agent.setMemory(false);
+      assert.strictEqual(agent.agent.memory, false);
+      agent.setMemory({});
+      assert.deepEqual(agent.agent.memory, {});
+    });
+
     it('leaves out what was left out', () => {
       agent.setTools({docs: true});
       assert.deepEqual(agent.agent.tools, [{type: ToolType.CodaDocsAndTables}]);
@@ -1474,13 +1528,39 @@ describe('Agent builder', () => {
             eventType: SlackEventType.MessageKeyword,
             keywords: ['deploy'],
           },
+        })
+        .addDefaultRoutine({
+          name: 'Answer mentions',
+          trigger: {
+            kind: DefaultTriggerKind.Event,
+            type: EventTriggerType.Slack,
+            eventType: SlackEventType.AgentMentioned,
+          },
+        })
+        .addDefaultRoutine({
+          name: 'Labeled mail',
+          trigger: {
+            kind: DefaultTriggerKind.Event,
+            type: EventTriggerType.Mail,
+            eventType: MailEventType.LabelAdded,
+          },
         });
       const result = await validatePackVersionMetadata(
         compilePackMetadata(agent as unknown as PackVersionDefinition),
         undefined,
       );
       assert.lengthOf(result.agent!.tools, 3);
-      assert.lengthOf(result.defaultRoutines!, 2);
+      assert.lengthOf(result.defaultRoutines!, 4);
+      assert.deepEqual(result.defaultRoutines![2].trigger, {
+        kind: DefaultTriggerKind.Event,
+        type: EventTriggerType.Slack,
+        eventType: SlackEventType.AgentMentioned,
+      });
+      assert.deepEqual(result.defaultRoutines![3].trigger, {
+        kind: DefaultTriggerKind.Event,
+        type: EventTriggerType.Mail,
+        mailEventType: MailEventType.LabelAdded,
+      });
     });
   });
 });

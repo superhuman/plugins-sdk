@@ -8,7 +8,7 @@ You need a Superhuman account with:
 There are two options for how to build the {{ kind }} in this tutorial, with a tab for each:
 
 - **:octicons-terminal-16: CLI** - Work locally with the plugins CLI.
-- **:octicons-browser-16: Pack Studio** - Work entirely in the browser, with nothing to install.
+- **:octicons-browser-16: Plugin Studio** - Work entirely in the browser, with nothing to install.
 
 [go_chrome]: https://chromewebstore.google.com/detail/superhuman-go-ai-assistan/fiicfmbdhpbnebmbofpphmalhgofdakc
 [go_edge]: https://microsoftedge.microsoft.com/addons/detail/superhuman-go-ai-assista/pomkljejojcgechkiimaggeocndnliol

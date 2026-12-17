@@ -1,0 +1,8 @@
+# gazelle:libs disabled
+load("@rules_shell//shell:sh_library.bzl", "sh_library")
+
+sh_library(
+    name = "setup_env",
+    srcs = ["setup-env.sh"],
+    visibility = ["//visibility:public"],
+)
