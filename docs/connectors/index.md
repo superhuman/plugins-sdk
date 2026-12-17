@@ -79,7 +79,7 @@ Either way, there's a library of [examples][samples] covering every major part o
 [cli]: ../development/cli.md
 [samples]: ../connectors/examples/index.md
 [authentication]: features/authentication/index.md
-[publishing]: ../development/publishing.md
+[publishing]: ../development/publishing/index.md
 [libraries]: ../development/libraries.md
 [design]: design.md
 [fetcher]: features/fetcher.md

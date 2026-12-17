@@ -4,6 +4,10 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+### Added
+
+- Agents can call `addSuggestedAction()`, which takes the same fields as `addSuggestedPrompt()` and an optional `contextual` flag for an action that needs on-screen content. An agent can have at most three suggested actions, and a fourth call throws.
+
 ## [1.24.0] - 2026-12-08
 
 ### Changed

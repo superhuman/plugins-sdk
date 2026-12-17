@@ -315,4 +315,4 @@ Now that you have an MCP server running as a connector, here are some more resou
 [logging_connector]: ../../../development/logging.md#connector-logs
 [mcp_guide]: ../../features/mcp.md
 [samples_mcp]: ../../../connectors/examples/feature/mcp.md
-[publishing]: ../../../development/publishing.md
+[publishing]: ../../../development/publishing/index.md

@@ -54,6 +54,30 @@ To view the list of plugins you have created or have been shared with you:
 1.  Click the **Packs** menu item
 
 
+### Plugin invitations {:#plugin-invitations}
+
+Plugins that have been shared with you but not yet accepted appear on the **Invitations** tab of the same page as the [plugin list](#pack-list):
+
+1.  Open [Superhuman Docs](https://docs.superhuman.com/docs)
+1.  Click your workspace name to open its dropdown. If you are a member of multiple workspaces, instead click the three dots next to a workspace.
+1.  Click the **Packs** menu item
+1.  Click the **Invitations** tab
+
+
+### Plugin Studio {:#plugin-studio}
+
+To open a plugin in the Plugin Studio:
+
+1.  Open [Superhuman Docs](https://docs.superhuman.com/docs)
+1.  Click your workspace name to open its dropdown. If you are a member of multiple workspaces, instead click the three dots next to a workspace.
+1.  Click the **Packs** menu item
+1.  Click the plugin you want to open
+
+!!! tip "Opening a plugin directly"
+
+    You can also open a plugin directly by visiting `https://docs.superhuman.com/p/<PLUGIN_ID>`, replacing `<PLUGIN_ID>` with your plugin's ID.
+
+
 ### Create a plugin {:#create-pack}
 
 To create a new plugin:
