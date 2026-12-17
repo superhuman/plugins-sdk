@@ -1,5 +1,5 @@
 ---
-nav: Publishing
+nav: Overview
 description: Share and publish your plugins.
 ---
 
@@ -18,10 +18,10 @@ Connectors that work with :superhuman-docs: Docs should be published to the [Gal
 
 Agents and connectors that work with :superhuman-go: Go should be published to the [Store][store]. They can be discovered there, as well as within the product itself. See the following articles for more information:
 
-- [Listing & publishing][go_publishing]
+- [Publish to the Superhuman Store][go_publishing]
 
 
 [gallery]: https://coda.io/gallery?filter=packs
 [sharing_publishing]: https://help.coda.io/hc/en-us/articles/39555880940557-Share-or-publish-a-Pack
-[store]: https://superhuman.com/store/connectors
-[go_publishing]: https://docs.superhuman.com/@hector/go-agent-development-guide/listing-publishing-7
+[store]: https://superhuman.com/store
+[go_publishing]: store.md
