@@ -4,6 +4,8 @@ This changelog keeps track of all changes to the Packs SDK. We follow convention
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-17
+
 ### Added
 
 - Agents can call `addSuggestedAction()`, which takes the same fields as `addSuggestedPrompt()` and an optional `contextual` flag for an action that needs on-screen content. An agent can have at most three suggested actions, and a fourth call throws.
@@ -1226,7 +1228,8 @@ await myHelper(context);
 
 - Beginning of alpha versioning.
 
-[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.24.0...HEAD
+[Unreleased]: https://github.com/superhuman/plugins-sdk/compare/v1.25.0...HEAD
+[1.25.0]: https://github.com/superhuman/plugins-sdk/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/superhuman/plugins-sdk/compare/v1.23.1...v1.24.0
 [1.23.1]: https://github.com/superhuman/plugins-sdk/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/superhuman/plugins-sdk/compare/v1.22.0...v1.23.0
